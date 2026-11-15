@@ -1,0 +1,6 @@
+---
+description: Motion Studio — criar vídeos em código (regras-mestras)
+alwaysApply: true
+---
+Leia e siga INTEGRALMENTE `AGENTS.md` (a lei: contrato de render, fluxo com portões, loop de crítica) e `docs/api.md` (API do motor: Film, M, D, Synth e ferramentas) antes de escrever qualquer código de vídeo.
+Copie o exemplo mais próximo de `examples/` em vez de começar do zero. Proibido no código do projeto: Math.random, Date, performance.now, setTimeout, setInterval, requestAnimationFrame, CSS transition/animation.

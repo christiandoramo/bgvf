@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>__TITLE__</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../engine/fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../engine/runtime/motion.js"></script>
+<script src="../../engine/runtime/draw.js"></script>
+<script src="../../engine/runtime/synth.js"></script>
+<script src="../../engine/runtime/stage.js"></script>
+<script>
+/* __TITLE__  —  __W__x__H__ · __DUR__s · __BPM__ BPM
+   REGRAS: tudo é função PURA do tempo. Proibido: Math.random, Date, setTimeout, requestAnimationFrame, CSS transition/animation.
+   Use M.rng/M.hash (semente), M.sp/M.track (molas), D.* (desenho), Film.cue (som). Veja docs/api.md. */
+const W = __W__, H = __H__, BPM = __BPM__, B = 60 / BPM;
+const P = __PALETTE__;                         // paleta do preset "__PRESET__" (troque pelas cores do style_guide.md)
+Film.config({ w: W, h: H, fps: __FPS__, dur: __DUR__, bpm: BPM, bg: P.bg, title: '__SLUG__' });
+const F = D.FONT;
+
+// ---- CENA 1: gancho (0–__T1__s). Algo NOVO a cada 2–4s. Nada de fade: entre com mola/esmagamento/puff. ----
+Film.scene(0, __T1__, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, c.dur, { amt: 0.03 });                 // câmera sempre se mexe 2–4%
+  D.paper(g, W, H, { base: P.bg });
+  const p = M.sp(t - 0.1, 'slam');
+  g.save(); g.translate(W / 2, H / 2); g.scale(M.lerp(1.5, 1, p), M.lerp(1.5, 1, p)); g.globalAlpha = M.clamp(p * 3);
+  D.text(g, 'SEU GANCHO AQUI', 0, 0, { size: D.fit(g, 'SEU GANCHO AQUI', W * 0.86, { size: Math.min(W, H) * 0.12, weight: 900, family: F.display }), weight: 900, family: F.display, fill: P.ink, align: 'center' }); g.restore();
+  g.restore();
+}, 'gancho');
+
+// ---- CENA 2: troque por sua história (shotlist.md manda aqui) ----
+Film.scene(__T1__, __DUR__, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, c.dur, { amt: 0.03, out: true });
+  D.paper(g, W, H, { base: P.alt });
+  const bar = M.sp(t - 0.05, 'heavy'); D.rr(g, W * 0.1, H * 0.62, W * 0.8 * bar, 14, 7, P.accent);   // sempre tem algo se mexendo
+  D.typed(g, 'escreva as cenas do shotlist', W / 2, H / 2, t, 0.3, { size: Math.min(W, H) * 0.05, weight: 400, family: F.mono, fill: P.ink, align: 'center', cps: 22 });
+  g.restore();
+}, 'cena-2');
+
+Film.cut(__T1__);
+Film.overlay((g, T) => { D.grain(g, W, H, T, 0.04, 12); });
+
+// ---- SOM: música sintetizada + efeitos colocados nos beats/palavras ----
+Film.music({ bpm: BPM, bars: Math.ceil(__DUR__ / (B * 4)), style: '__STYLE__', root: 'A', scale: '__SCALE__', seed: 1, fadeOut: 1.5 });
+Film.cue(0.1, 'thump'); Film.cue(__T1__ - 0.1, 'whoosh'); Film.typeCues('escreva as cenas do shotlist', __T1__ + 0.3, 22, 'key', { gain: 0.6 });
+Film.start();
+</script></body></html>

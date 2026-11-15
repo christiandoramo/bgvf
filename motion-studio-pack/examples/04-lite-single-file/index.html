@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meu vídeo</title>
+<style>html,body{margin:0;height:100%;background:#16161a;color:#ddd;font:14px system-ui,Segoe UI,Arial}#w{display:flex;flex-direction:column;height:100%}#s{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}#c{max-width:100%;max-height:100%;background:#000;box-shadow:0 8px 40px #0008}#b{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#101014}#b button{background:#2b2b33;color:#eee;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}#b input{flex:1}#m{padding:0 14px 8px;color:#9a9aa6;font-size:12px;min-height:16px}</style></head>
+<body><div id="w"><div id="s"><canvas id="c"></canvas></div>
+<div id="b"><button id="p">▶ Play</button><input id="r" type="range" min="0" max="1000" value="0"><span id="t">0.00</span><button id="a">🔇 Sem som</button><button id="g">⏺ Gravar WebM</button></div><div id="m"></div></div>
+<script>
+/* ============ MINI-MOTOR (arquivo único, modo chat). NÃO MEXA nesta seção. Tudo é função PURA de t. ============ */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,inv=(a,b,x)=>clamp((x-a)/(b-a));
+const spring=(t,k=170,d=26)=>{if(t<=0)return 0;const w=Math.sqrt(k),z=d/(2*w);if(z<1){const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))}return 1-Math.exp(-w*t)*(1+w*t)};
+const SP={snappy:[320,30],def:[170,26],heavy:[90,20],playful:[220,14],slam:[400,22]},sp=(t,n='def')=>spring(t,...SP[n]);
+const track=(t,ks,k=170,d=26)=>{let v=ks[0][1];for(let i=1;i<ks.length;i++)v+=(ks[i][1]-ks[i-1][1])*spring(t-ks[i][0],k,d);return v};
+const rng=s=>()=>{s=(s+0x6d2b79f5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=(i,s=0)=>rng(i*374761393+s*668265263)(),hold=(t,f=12)=>Math.floor(t*f+1e-6)/f,onBeat=(t,bpm,d=8)=>Math.exp(-((t*bpm/60)%1)*d);
+const out3=x=>1-Math.pow(1-clamp(x),3);
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const rr=(x,y,w,h,r,f)=>{r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(f){g.fillStyle=f;g.fill()}};
+const circ=(x,y,r,f)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);g.fillStyle=f;g.fill()};
+const txt=(s,x,y,o={})=>{g.font=(o.w||800)+' '+(o.s||60)+'px '+(o.f||'Arial Black,Arial,sans-serif');g.textAlign=o.a||'center';g.textBaseline='alphabetic';g.fillStyle=o.c||'#111';if(o.st){g.strokeStyle=o.st;g.lineWidth=o.sw||6;g.lineJoin='round';g.strokeText(s,x,y)}g.fillText(s,x,y)};
+const fit=(s,mw,o)=>{let z=o.s||60;g.font=(o.w||800)+' '+z+'px '+(o.f||'Arial Black,Arial,sans-serif');while(z>10&&g.measureText(s).width>mw){z-=2;g.font=(o.w||800)+' '+z+'px '+(o.f||'Arial Black,Arial,sans-serif')}return z};
+const typed=(s,x,y,t,t0,o={})=>{const cps=o.cps||28;g.font=(o.w||800)+' '+(o.s||48)+'px '+(o.f||'Arial,sans-serif');g.textAlign='left';const tot=g.measureText(s).width;let x0=o.a==='center'?x-tot/2:x;g.fillStyle=o.c||'#222';for(let i=0;i<s.length;i++){const ag=t-t0-i/cps;if(ag<0)break;const k=out3(ag/.18),sc=1.45-.45*k,dx=.7*(o.s||48)*(1-k),px=x0+g.measureText(s.slice(0,i)).width,cw=g.measureText(s[i]).width;g.save();g.translate(px+cw/2+dx,y-(o.s||48)*.3);g.scale(sc,sc);g.fillText(s[i],-cw/2,(o.s||48)*.3);g.restore()}};
+/* ---- cenas e som ---- */
+const SCENES=[],CUES=[],CUTS=[];const scene=(a,b,fn)=>{SCENES.push({a,b,fn});CUTS.push(a)};const cue=(t,type,gain=1)=>CUES.push({t,type,gain});
+const OVER=[];const overlay=fn=>OVER.push(fn);
+let CFG={w:1080,h:1920,fps:30,dur:15,bpm:120,bg:'#F0EEE6',title:'video',style:'hype'};
+function paint(t,sc=1){const {w,h}=CFG;if(cv.width!==Math.round(w*sc)){cv.width=Math.round(w*sc);cv.height=Math.round(h*sc)}g.setTransform(sc,0,0,sc,0,0);g.globalAlpha=1;g.fillStyle=CFG.bg;g.fillRect(0,0,w,h);for(const s of SCENES)if(t>=s.a&&t<s.b){g.save();g.beginPath();g.rect(0,0,w,h);g.clip();s.fn(t-s.a,t,s.b-s.a);g.restore()}for(const o of OVER){g.save();o(t);g.restore()}return true}
+/* ---- áudio WebAudio (música simples + efeitos), renderizado offline ---- */
+async function makeAudio(){const SR=44100,ctx=new OfflineAudioContext(2,SR*CFG.dur,SR),B=60/CFG.bpm;const env=(gn,t,a,d,pk)=>{gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(pk,t+a);gn.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+const osc=(type,f0,f1,t,d,pk,dest=ctx.destination)=>{const o=ctx.createOscillator(),gn=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);env(gn,t,.003,d,pk);o.connect(gn);gn.connect(dest);o.start(t);o.stop(t+d+.05)};
+const nz=(t,d,pk,f0,f1)=>{const n=SR*d,bf=ctx.createBuffer(1,n,SR),dt=bf.getChannelData(0),r=rng(7);for(let i=0;i<n;i++)dt[i]=r()*2-1;const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),gn=ctx.createGain();s.buffer=bf;fl.type='bandpass';fl.Q.value=1.1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(pk,t+d*.4);gn.gain.linearRampToValueAtTime(0,t+d);s.connect(fl);fl.connect(gn);gn.connect(ctx.destination);s.start(t)};
+const root=[110,87.3,130.8,98],mv=.5;
+for(let k=0;k<CFG.dur/B;k++){const t=k*B;if(CFG.style!=='none'){if(k%1===0)osc('sine',140,45,t,.22,.5*mv);if(k%2===1)nz(t,.12,.25*mv,2200,3000);osc('triangle',root[Math.floor(k/4)%4],root[Math.floor(k/4)%4]*.99,t,B*.9,.25*mv);osc('square',root[Math.floor(k/4)%4]*4,root[Math.floor(k/4)%4]*4,t+B/2,.12,.04*mv)}}
+for(const c of CUES){const t=c.t,gn=.5*(c.gain||1);switch(c.type){case'pop':osc('sine',1300,350,t,.12,gn);break;case'click':case'key':case'tick':osc('square',1800,900,t,.04,gn*.5);break;case'thump':case'hit':case'stamp':osc('sine',160,38,t,.45,gn*1.4);nz(t,.1,gn*.5,900,200);break;case'whoosh':case'swish':nz(t,.5,gn*1.2,300,4500);break;case'ding':case'chime':osc('sine',1320,1320,t,1,gn*.6);osc('sine',2640,2640,t,.7,gn*.25);break;case'riser':nz(t,1.8,gn,300,7000);break;case'boom':osc('sine',70,28,t,1.8,gn*1.6);nz(t,1.2,gn,500,60);break;default:osc('sine',900,500,t,.1,gn)}}
+return ctx.startRendering()}
+/* ---- exposição para as ferramentas do pack + player ---- */
+function start(cfg){CFG=Object.assign(CFG,cfg);window.seek=paint;window.FILM={w:CFG.w,h:CFG.h,fps:CFG.fps,dur:CFG.dur,bpm:CFG.bpm,title:CFG.title,cues:CUES,cuts:CUTS.slice(),scenes:SCENES.map((s,i)=>({name:'cena'+i,from:s.a,to:s.b})),music:{bpm:CFG.bpm,bars:Math.ceil(CFG.dur/(60/CFG.bpm*4)),style:CFG.style}};window.END=CFG.dur;Promise.resolve(document.fonts&&document.fonts.ready).then(()=>{window.READY=true});
+ const q=new URLSearchParams(location.search);if(q.has('t')){paint(parseFloat(q.get('t')));return}if(navigator.webdriver||q.has('render'))return;
+ const $=id=>document.getElementById(id);let playing=false,t0=0,base=0,actx,buf,src,sound=false,dest,rec,chunks=[],recording=false;paint(0);
+ const now=()=>actx&&sound?actx.currentTime:performance.now()/1e3,T=()=>playing?now()-t0+base:base;
+ const stop=()=>{try{src&&src.stop()}catch(e){}src=null};
+ const go=at=>{stop();if(sound&&buf){src=actx.createBufferSource();src.buffer=buf;src.connect(actx.destination);if(dest)src.connect(dest);src.start(0,at)}};
+ async function ens(){if(buf)return;$('m').textContent='Sintetizando áudio…';actx=new AudioContext();const r=await makeAudio();buf=actx.createBuffer(2,r.length,r.sampleRate);for(let c=0;c<2;c++)buf.getChannelData(c).set(r.getChannelData(c));dest=actx.createMediaStreamDestination();$('m').textContent=''}
+ const play=()=>{if(base>=CFG.dur-.01)base=0;playing=true;t0=now();go(base);$('p').textContent='⏸ Pausa'},pause=()=>{base=T();playing=false;stop();$('p').textContent='▶ Play'};
+ $('p').onclick=()=>playing?pause():play();$('r').oninput=e=>{base=e.target.value/1000*CFG.dur;if(playing){t0=now();go(base)}paint(base)};
+ $('a').onclick=async()=>{const was=playing;if(was)base=T();playing=false;sound=!sound;$('a').textContent=sound?'🔊 Com som':'🔇 Sem som';if(sound){await ens();await actx.resume()}playing=was;t0=now();if(was)go(base);else stop()};
+ $('g').onclick=async()=>{if(recording)return;sound=true;$('a').textContent='🔊 Com som';await ens();await actx.resume();const st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(x=>st.addTrack(x));const mt=['video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:12e6});chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download=CFG.title+'.webm';a.click();recording=false;$('g').textContent='⏺ Gravar WebM';$('m').textContent='WebM salvo. Para MP4: ffmpeg -i video.webm -c:v libx264 -crf 16 -c:a aac video.mp4'};recording=true;$('g').textContent='⏺ Gravando…';$('m').textContent='Gravando em tempo real — não troque de aba.';pause();base=0;rec.start();play()};
+ (function L(){if(playing){const t=T();if(t>=CFG.dur){if(recording)rec.stop();pause();base=recording?0:CFG.dur-.001;paint(base)}else paint(t);$('r').value=Math.round(T()/CFG.dur*1000);$('t').textContent=T().toFixed(2)}requestAnimationFrame(L)})();
+ document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();$('p').click()}})}
+/* ============ FIM DO MINI-MOTOR ============ */
+
+/* ============ SEU VÍDEO COMEÇA AQUI ============ */
+const W=1080,H=1920,BPM=120,B=60/BPM;
+scene(0,3,(t,T,dur)=>{ // gancho: título com mola, câmera se mexe
+  const p=sp(t-.1,'slam'),z=1+.03*out3(t/dur)+.006*Math.sin(t*2.2);g.translate(W/2,H/2);g.scale(z,z);g.rotate(.004*Math.sin(t*1.3));g.translate(-W/2,-H/2);
+  g.save();g.translate(W/2,H/2);g.scale(lerp(1.5,1,p),lerp(1.5,1,p));g.globalAlpha=clamp(p*3);const s=fit('SEU GANCHO',W*.86,{s:260,f:'Arial Black,Arial'});txt('SEU GANCHO',0,s*.35,{s,c:'#141413'});g.restore();
+  rr(90,1500,900*sp(t-.8,'heavy'),20,10,'#D97757')});
+scene(3,6,(t)=>{ // cena 2 (sempre algo se mexendo: respiração)
+  const p=sp(t-.1,'playful');circ(W/2,H/2,(300+10*Math.sin(t*3))*p,'#D97757');typed('segunda cena',W/2,1500,t,.4,{s:70,a:'center',f:'Consolas,monospace',w:400,c:'#141413'})});
+cue(.1,'thump');cue(2.8,'whoosh');cue(3.2,'pop');
+for(let i=0;i<12;i++)cue(3.4+i/22,'key',.6);
+start({w:W,h:H,fps:30,dur:6,bpm:BPM,bg:'#F0EEE6',title:'meu-video',style:'hype'});
+</script></body></html>

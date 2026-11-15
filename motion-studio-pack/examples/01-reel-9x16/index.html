@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reel 9:16 — Motion Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../engine/fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../engine/runtime/motion.js"></script>
+<script src="../../engine/runtime/draw.js"></script>
+<script src="../../engine/runtime/synth.js"></script>
+<script src="../../engine/runtime/stage.js"></script>
+<script>
+/* EXEMPLO 01 — reel vertical 9:16, 15s, 120 BPM. Tipografia cinética + UI morph + contador + logo.
+   Cada beat = 0.5s. Cortes e efeitos sonoros caem em beats. Tudo é função pura de t. */
+const W = 1080, H = 1920, BPM = 120, B = 60 / BPM;
+const P = { cream: '#F0EEE6', clay: '#D97757', ink: '#141413', sand: '#E4DFD2', white: '#FFFFFF' };
+Film.config({ w: W, h: H, fps: 30, dur: 15, bpm: BPM, bg: P.cream, title: 'reel-9x16' });
+const F = D.FONT;
+
+// ---------- cena 1: gancho (0–3s) ----------
+Film.scene(0, 3, (g, t, c) => {
+  D.paper(g, W, H, { base: P.cream });
+  const words = [['VÍDEOS', P.ink], ['100%', P.clay], ['CÓDIGO', P.ink]];
+  words.forEach(([w, col], i) => {
+    const p = M.sp(t - i * B + (i === 0 ? 0.22 : 0), 'slam'); if (p <= 0.001) return;
+    const pulse = 1 + 0.025 * M.onBeat(t, BPM, 9);
+    g.save(); g.translate(W / 2, 640 + i * 340); g.rotate((i - 1) * 0.025 * (1 - p)); g.scale(M.lerp(1.7, 1, p) * pulse, M.lerp(1.7, 1, p) * pulse); g.globalAlpha = M.clamp(p * 3);
+    const fs = D.fit(g, w, 900, { size: i === 1 ? 330 : 250, weight: 900, family: F.display }); D.text(g, w, 0, 110, { size: fs, weight: 900, family: F.display, fill: col, align: 'center' }); g.restore();
+  });
+  const bar = M.sp(t - 1.6, 'heavy'); D.rr(g, 90, 1640, 900 * bar, 22, 11, P.clay);
+  D.text(g, 'tudo renderizado a partir de código', W / 2, 1735, { size: 46, weight: 400, family: F.mono, fill: P.ink, align: 'center' });
+}, 'gancho');
+
+// ---------- cena 2: grade que ondula + código digitado (3–6s) ----------
+Film.scene(3, 6, (g, t, c) => {
+  D.paper(g, W, H, { base: P.cream, seed: 2 });
+  D.text(g, 'cada frame é', 90, 250, { size: 96, weight: 400, family: F.serif, fill: P.ink });
+  const pw = M.sp(t - 0.2, 'playful');
+  g.save(); g.translate(90, 500); g.scale(M.lerp(0.5, 1, pw), M.lerp(0.5, 1, pw)); D.text(g, 'f(t)', 0, 0, { size: 230, weight: 900, family: F.display, fill: P.clay }); g.restore();
+  for (let i = 0; i < 42; i++) {
+    const cx = i % 6, cy = Math.floor(i / 6), p = M.sp(t - 0.35 - (cx + cy) * 0.045, 'playful'); if (p <= 0.001) continue;
+    const wave = Math.sin(t * 5 - (cx + cy) * 0.7) * 0.08, s = 128 * p * (1 + wave);
+    D.rr(g, 150 + cx * 142 - s / 2 + 64, 650 + cy * 138 - s / 2 + 64, s, s, 22 * p, (cx + cy) % 3 === 0 ? P.clay : (cx + cy) % 3 === 1 ? P.ink : P.sand);
+  }
+  D.rr(g, 70, 1640, 940, 150, 26, P.ink);
+  D.typed(g, 'window.seek(t)', 120, 1738, t, 1.1, { size: 64, weight: 400, family: F.mono, fill: P.cream, cps: 14 });
+}, 'grade');
+
+// ---------- cena 3: UI morph — um objeto nunca corta (6–9s) ----------
+Film.scene(6, 9, (g, t, c) => {
+  D.paper(g, W, H, { base: P.cream, seed: 3 });
+  const T = t;                                    // keys: [tempo, valor]
+  const w = M.track(T, [[0, 560], [0.9, 160], [1.7, 860]], 300, 28);
+  const h = M.track(T, [[0, 160], [0.9, 160], [1.7, 980]], 300, 28);
+  const r = M.track(T, [[0, 80], [0.9, 80], [1.7, 56]], 300, 28);
+  const press = 1 - 0.07 * Math.exp(-Math.max(0, T - 0.45) * 14) * (T > 0.45 && T < 0.9 ? 1 : 0);
+  const cx = W / 2, cy = M.track(T, [[0, 900], [1.7, 860]], 170, 26);
+  g.save(); g.translate(cx, cy); g.scale(press, press); D.rr(g, -w / 2 + 6, -h / 2 + 14, w, h, r, 'rgba(20,20,19,.12)'); D.rr(g, -w / 2, -h / 2, w, h, r, P.ink);
+  const a1 = M.clamp((0.4 - T) / 0.15) , a2 = M.clamp((T - 0.95) / 0.15) * M.clamp((1.6 - T) / 0.15), a3 = M.clamp((T - 1.95) / 0.2);
+  if (a1 > 0) { g.globalAlpha = a1; D.text(g, 'Gerar vídeo', 0, 24, { size: 62, weight: 800, family: F.head, fill: P.cream, align: 'center' }); }
+  if (a2 > 0) { g.globalAlpha = a2; g.strokeStyle = P.clay; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 52, T * 9, T * 9 + 4.2); g.stroke(); }
+  if (a3 > 0) { g.globalAlpha = a3; const k = M.sp(T - 1.95, 'playful'); D.circle(g, 0, -250, 96 * k, P.clay); g.save(); g.translate(0, -250); g.scale(k, k); D.icon(g, 'check', 0, 0, 110, P.cream); g.restore(); D.text(g, 'Renderizado', 0, 0, { size: 92, weight: 900, family: F.display, fill: P.cream, align: 'center' }); D.text(g, '1080 x 1920 · 30 fps · MP4', 0, 90, { size: 44, weight: 400, family: F.mono, fill: P.sand, align: 'center' });
+    for (let i = 0; i < 4; i++) { const bp = M.sp(T - 2.1 - i * 0.12, 'default'); D.rr(g, -330, 190 + i * 70, 660 * bp * (0.55 + 0.15 * i), 26, 13, i === 3 ? P.clay : 'rgba(240,238,230,.25)'); } }
+  g.restore();
+  // cursor percorre e clica
+  const cxp = M.track(T, [[0, 900], [0.35, W / 2 + 120]], 140, 24), cyp = M.track(T, [[0, 1250], [0.35, 930]], 140, 24), cs = 1 - 0.18 * (T > 0.45 && T < 0.62 ? 1 : 0);
+  if (T < 1.4) D.cursor(g, cxp, cyp, 2.6 * cs, P.cream, P.ink);
+}, 'morph');
+
+// ---------- cena 4: contador (9–12s) ----------
+Film.scene(9, 12, (g, t, c) => {
+  D.paper(g, W, H, { base: P.clay, seed: 4 });
+  const n = Math.round(M.counter(t, 0.15, 1.7, 0, 60)), pw = M.sp(t - 0.1, 'heavy');
+  g.save(); g.translate(W / 2, 900); g.scale(M.lerp(0.7, 1, pw), M.lerp(0.7, 1, pw));
+  D.text(g, String(n), 0, 0, { size: 620, weight: 900, family: F.display, fill: P.cream, align: 'center' }); g.restore();
+  D.text(g, 'QUADROS POR SEGUNDO', W / 2, 1090, { size: 56, weight: 900, family: F.head, fill: P.ink, align: 'center', ls: 3 });
+  D.rr(g, 120, 1250, 840, 36, 18, 'rgba(20,20,19,.18)'); D.rr(g, 120, 1250, 840 * M.ease.outCubic(M.inv(0.15, 1.7, t)), 36, 18, P.ink);
+  const sp = M.sp(t - 1.4, 'playful');
+  D.words(g, ['mesmo', 'frame.'], W / 2, 1500, t, 1.5, 0.18, { size: 110, weight: 900, family: F.display, fill: P.cream, align: 'center' });
+  D.words(g, ['toda', 'vez.'], W / 2, 1640, t, 1.85, 0.18, { size: 110, weight: 900, family: F.display, fill: P.ink, align: 'center' });
+}, 'contador');
+
+// ---------- cena 5: logo lockup (12–15s) ----------
+Film.scene(12, 15, (g, t, c) => {
+  D.paper(g, W, H, { base: P.cream, seed: 5 });
+  const k = M.sp(t - 0.1, 'playful'), k2 = M.sp(t - 0.35, 'heavy');
+  g.save(); g.translate(W / 2, 800); g.scale(k, k); D.circle(g, 0, 0, 220, P.clay); D.circle(g, -70, -60, 44, P.cream); D.circle(g, 70, -60, 44, P.cream); D.circle(g, -70, -60, 18, P.ink); D.circle(g, 70, -60, 18, P.ink); g.strokeStyle = P.ink; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.arc(0, 30, 90, 0.2, Math.PI - 0.2); g.stroke(); g.restore();
+  g.save(); g.translate(W / 2, 1180); g.scale(M.lerp(0.8, 1, k2), M.lerp(0.8, 1, k2)); g.globalAlpha = M.clamp(k2 * 2); D.text(g, 'MOTION', 0, 0, { size: 190, weight: 900, family: F.display, fill: P.ink, align: 'center' }); D.text(g, 'STUDIO', 0, 190, { size: 190, weight: 900, family: F.display, fill: P.clay, align: 'center' }); g.restore();
+  D.typed(g, 'vídeos feitos de código', W / 2, 1560, t, 1.1, { size: 54, weight: 400, family: F.mono, fill: P.ink, align: 'center', cps: 22 });
+}, 'logo');
+
+// ---------- wipes (barra terracota, troca no meio) ----------
+[2.75, 5.75, 8.75, 11.75].forEach((t0) => Film.overlay(t0, t0 + 0.5, (g, T) => { const p = M.inv(t0, t0 + 0.5, T), x = M.lerp(W, -W, M.ease.inOutCubic(p)); g.fillStyle = P.clay; g.fillRect(x, 0, W, H); g.fillStyle = P.ink; g.fillRect(x + W, 0, 36, H); }));
+Film.overlay((g, T) => { D.grain(g, W, H, T, 0.05, 12); });
+
+// ---------- som: trilha sintetizada + efeitos nos beats ----------
+Film.music({ bpm: BPM, bars: 8, style: 'hype', root: 'A', scale: 'minor', seed: 7, fadeOut: 1.2 });
+[0, 1, 2].forEach((i) => Film.cue(i * B, 'thump', { gain: 0.9 }));
+Film.cue(0, 'hit', { gain: 0.8 });
+Film.cue(1.6, 'whoosh', { gain: 0.7 });
+[2.75, 5.75, 8.75, 11.75].forEach((t0) => Film.cue(t0, 'whoosh'));
+Film.cue(3.2, 'pop'); Film.cue(3.35, 'sparkle', { gain: 0.6 });
+Film.typeCues('window.seek(t)', 4.1, 14, 'key', { gain: 0.8 });
+Film.cue(6.45, 'click'); Film.cue(7.65, 'pop'); Film.cue(7.95, 'ding');
+Film.cue(9.1, 'riser', { dur: 1.5, gain: 0.6 }); Film.cue(10.7, 'stamp');
+Film.cue(12.1, 'pop'); Film.cue(12.35, 'thump'); Film.cue(12.45, 'sparkle', { gain: 0.5 });
+Film.typeCues('vídeos feitos de código', 13.1, 22, 'key', { gain: 0.6 });
+Film.start();
+</script></body></html>

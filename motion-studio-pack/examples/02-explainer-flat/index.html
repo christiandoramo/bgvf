@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Explainer vetor plano — Mar Morto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../engine/fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../engine/runtime/motion.js"></script>
+<script src="../../engine/runtime/draw.js"></script>
+<script src="../../engine/runtime/synth.js"></script>
+<script src="../../engine/runtime/stage.js"></script>
+<script>
+/* EXEMPLO 02 — explainer em vetor plano 16:9 (estilo "canal de animação infográfica").
+   Sem contornos, cores chapadas + UMA sombra plana por forma, texto só em objetos do mundo (placa, quadro-negro),
+   X vermelho na ideia errada, cartão de data/lugar, contador, wipe splat entre seções, câmera sempre derivando.
+   Tema: o Mar Morto (≈34% de sal vs ≈3,5% do oceano; ≈430 m abaixo do nível do mar). */
+const W = 1920, H = 1080;
+const C = { sky: '#a9bccb', sky2: '#c6d3dd', sea: '#3d6b75', sea2: '#33585f', sand: '#e8d5b7', sand2: '#d9c3a0', navy: '#243b55', purple: '#8b7bb8', ink: '#2b2d42', red: '#d62828', orange: '#f4a261', head: '#e2552f', head2: '#5b3fa6', wood: '#8a6a4f', wood2: '#6f523b', board: '#ffffff', chalk: '#f1f1ea', green: '#4f8a6b' };
+Film.config({ w: W, h: H, fps: 30, dur: 25, bpm: 100, bg: C.sky, title: 'explainer-mar-morto' });
+const F = D.FONT, GROUND = 830;
+
+// ---- cenários (lugar completo, desenhado em código; placas e telas ficam em BRANCO para escrever por cima) ----
+function beach(g, t, o = {}) {
+  D.rr(g, -50, -50, W + 100, 640, 0, C.sky); D.rr(g, -50, 300, W + 100, 300, 0, C.sky2);
+  D.circle(g, 1560, 200, 95, '#f7d9a0'); D.circle(g, 1590, 215, 80, '#f2cf8d');
+  [[240, 170, 1], [700, 120, 0.8], [1250, 240, 1.1]].forEach(([x, y, s], i) => { const dx = Math.sin(t * 0.2 + i) * 14; D.rr(g, x + dx, y, 220 * s, 46 * s, 23 * s, '#e6edf2'); D.rr(g, x + dx + 40 * s, y - 24 * s, 110 * s, 44 * s, 22 * s, '#e6edf2'); });
+  D.rr(g, -50, 560, W + 100, 200, 0, C.sea); D.rr(g, -50, 560 + 110, W + 100, 100, 0, C.sea2);
+  for (let i = 0; i < 9; i++) { const x = ((i * 260 + t * 18) % (W + 260)) - 130; D.rr(g, x, 600 + (i % 3) * 36, 120, 10, 5, 'rgba(255,255,255,.35)'); }
+  D.poly(g, [[-50, 740], [W + 50, 715], [W + 50, 1130], [-50, 1130]], C.sand); D.poly(g, [[-50, 900], [W + 50, 880], [W + 50, 1130], [-50, 1130]], C.sand2);
+  if (!o.noPost) { // placa em branco
+    D.rr(g, 1240, 470, 40, 360, 6, C.wood); D.rr(g, 1262, 470, 18, 360, 6, C.wood2); D.rr(g, 970, 270, 600, 330, 22, C.wood2); D.rr(g, 986, 286, 568, 298, 14, C.board);
+  }
+}
+const sign = { x: 986, y: 286, w: 568, h: 298 };
+
+// ---------- 1. gancho (0–3.2s): vira o que o espectador assume ----------
+Film.scene(0, 3.2, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 3.2, { amt: 0.035, px: -40 }); beach(g, t);
+  D.typed(g, 'VOCÊ AFUNDA', sign.x + 40, sign.y + 130, t, 0.25, { size: 92, weight: 800, family: F.head, fill: C.ink, cps: 20 });
+  D.typed(g, 'NA ÁGUA SALGADA?', sign.x + 40, sign.y + 235, t, 0.8, { size: 60, weight: 800, family: F.head, fill: C.ink, cps: 24 });
+  D.xmark(g, sign.x + sign.w / 2, sign.y + sign.h / 2, 260, t, 2.0);
+  const k = M.sp(t - 0.05, 'playful'); D.character(g, { x: 560, y: GROUND + 10, s: 1.4 * M.lerp(0.9, 1, k), t, skin: C.skin || D.SKIN[0], hair: '#3a2d2a', hairStyle: 'short', top: '#6f8fb0', bottom: '#2b2d42', look: [1, 0], brows: -1, mouth: t > 2.0 ? 'o' : 'flat', arms: { r: { tx: 150, ty: -250, hand: 'point' } } });
+  g.restore();
+  D.puff(g, 560, GROUND - 200, t, 0.05, { r: 90 });
+}, 'gancho');
+
+// ---------- 2. apostas (3.2–6.5s): número chocante + ícones por palavra ----------
+Film.scene(3.2, 6.5, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 3.3, { amt: 0.03, out: true });
+  D.rr(g, 0, 0, W, H, 0, C.navy); D.rr(g, 0, 640, W, 440, 0, '#1d3149');
+  for (let i = 0; i < 14; i++) D.circle(g, 140 + i * 130, 120 + (i % 4) * 70 + Math.sin(t + i) * 8, 6, 'rgba(255,255,255,.25)');
+  const pb = M.sp(t - 0.1, 'playful'); g.save(); g.translate(960, 400); g.scale(M.lerp(0.5, 1, pb), M.lerp(0.5, 1, pb));
+  const n = M.counter(t, 0.2, 1.5, 0, 34); D.text(g, Math.round(n) + '%', 0, 120, { size: 360, weight: 900, family: F.display, fill: C.orange, align: 'center' }); g.restore();
+  D.typed(g, 'DE SAL NA ÁGUA', 960, 640, t, 1.2, { size: 84, weight: 800, family: F.head, fill: '#fff', align: 'center', cps: 22 });
+  ['globe', 'bolt', 'star'].forEach((ic, i) => { const p = M.sp(t - 1.9 - i * 0.28, 'playful'); if (p > 0.001) { g.save(); g.translate(660 + i * 300, 830); g.scale(p, p); D.circle(g, 0, 0, 78, C.purple); D.icon(g, ic, 0, 0, 84, '#fff'); g.restore(); } });
+  D.typed(g, 'O OCEANO TEM 3,5%', 960, 960, t, 2.5, { size: 54, weight: 700, family: F.head, fill: '#9fb4c9', align: 'center', cps: 26 });
+  g.restore();
+}, 'apostas');
+
+// ---------- 3. sujeito revelado (6.5–10s): holofote + nome digitado na placa ----------
+Film.scene(6.5, 10, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 3.5, { amt: 0.04, px: 60 }); beach(g, t);
+  const sp = M.sp(t - 0.15, 'default'); g.save(); g.globalAlpha = 0.28 * sp; g.fillStyle = '#fff6d5'; g.beginPath(); g.moveTo(1060, -20); g.lineTo(1460, -20); g.lineTo(1780, 700); g.lineTo(740, 700); g.closePath(); g.fill(); g.restore();
+  D.typed(g, 'MAR MORTO', sign.x + 36, sign.y + 150, t, 0.5, { size: 96, weight: 900, family: F.head, fill: C.ink, cps: 16 });
+  D.typed(g, 'JORDÂNIA · ISRAEL', sign.x + 40, sign.y + 235, t, 1.5, { size: 46, weight: 700, family: F.head, fill: '#5a6b7b', cps: 24 });
+  D.character(g, { x: 480, y: GROUND + 10, s: 1.4, t, skin: D.SKIN[2], hair: '#1f1a1a', hairStyle: 'long', top: '#c9697a', bottom: '#3b4a63', look: [1, -0.3], arms: { r: { tx: 130, ty: -300, hand: 'point' } }, talk: t > 0.6 && t < 2.8 });
+  g.restore();
+  D.dateCard(g, '−430 m', t, 1.2, 40, 40, 'globe');
+}, 'revelacao');
+
+// ---------- 4. mecanismo (10–16s): quadro-negro com barras e contador ----------
+Film.scene(10, 16, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 6, { amt: 0.03, px: 40, py: -20 });
+  D.rr(g, 0, 0, W, H, 0, '#cfd9e0'); D.rr(g, 0, 780, W, 320, 0, '#b9a583'); D.rr(g, 0, 780, W, 18, 0, '#a08c6c');
+  D.rr(g, 520, 90, 1300, 640, 28, C.wood); D.rr(g, 548, 118, 1244, 584, 14, '#27414f'); D.rr(g, 548, 118, 1244, 584, 14, 'rgba(0,0,0,0)');
+  D.text(g, 'POR QUE BOIA?', 600, 220, { size: 76, weight: 900, family: F.head, fill: C.chalk });
+  const row = (label, val, y, col, t0) => { D.typed(g, label, 600, y, t, t0, { size: 44, weight: 700, family: F.head, fill: '#cfe0e8', cps: 24 }); const k = M.ease.outCubic(M.inv(t0 + 0.4, t0 + 1.6, t)); D.rr(g, 600, y + 24, 1100, 46, 23, 'rgba(255,255,255,.12)'); D.rr(g, 600, y + 24, Math.max(2, 1100 * (val / 34) * k), 46, 23, col); D.text(g, M.counter(t, t0 + 0.4, t0 + 1.6, 0, val).toFixed(val < 10 ? 1 : 0).replace('.', ',') + '%', 1700, y + 62, { size: 56, weight: 900, family: F.head, fill: '#fff', align: 'right' }); };
+  row('OCEANO', 3.5, 360, '#6fb3c9', 0.8); row('MAR MORTO', 34, 520, C.orange, 2.4);
+  D.typed(g, 'ÁGUA MAIS DENSA = VOCÊ BOIA', 600, 670, t, 4.1, { size: 46, weight: 800, family: F.head, fill: '#f7e29a', cps: 26 });
+  D.character(g, { x: 330, y: GROUND + 20, s: 1.25, t, skin: D.SKIN[1], hair: '#2b2d42', hairStyle: 'bun', top: '#5e9c76', bottom: '#2b2d42', glasses: true, talk: t > 0.4 && t < 5.6, arms: { r: { tx: 330, ty: -340, hand: 'point' } } });
+  g.restore();
+  const lab = D.dateCard; // cartão de lugar no topo esquerdo (reaproveitado)
+}, 'mecanismo');
+
+// ---------- 5. consequência (16–21s): personagem ANDA até a água e boia lendo ----------
+Film.scene(16, 21, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 5, { amt: 0.03, px: -50 }); beach(g, t, { noPost: true });
+  const walkEnd = 2.8, wt = Math.min(t, walkEnd), cycles = wt * 1.05, x = 200 + 1.22 * D.walkX(cycles);
+  if (t < 3.0) D.character(g, { x, y: GROUND + 30, s: 1.22, t, walk: cycles % 1, skin: D.SKIN[3], hair: '#1b1b1b', hairStyle: 'cap', capColor: C.red, top: '#e3b04b', bottom: '#2b2d42' });
+  const sit = M.sp(t - 3.0, 'playful'), bob = Math.sin(t * 2) * 5;
+  if (t >= 2.9) { g.save(); g.translate(0, (1 - M.clamp(sit * 1.2)) * -40); D.rr(g, x - 190, 600 + bob + 70, 470, 26, 13, '#2a4d55'); D.character(g, { x: x + 40, y: 600 + bob + 80, s: 1.22, t, pose: 'sit', skin: D.SKIN[3], hair: '#1b1b1b', hairStyle: 'cap', capColor: C.red, top: '#e3b04b', bottom: '#2b2d42', noShadow: true, arms: { l: { tx: 70, ty: -250, hand: 'fist' }, r: { tx: 95, ty: -240, hand: 'fist' } } }); D.rr(g, x + 40 + 36, 600 + bob - 330, 90, 120, 8, '#fff'); D.rr(g, x + 40 + 36, 600 + bob - 330, 18, 120, 8, '#d9d9d2'); g.restore(); }
+  g.restore();
+  const ex = M.sp(t - 3.2, 'playful'); if (ex > 0.001) { g.save(); g.translate(x + 40, 330 + Math.sin(t * 6) * 4); g.scale(ex, ex); D.circle(g, 0, 0, 62, C.head); D.icon(g, 'exclaim', 0, 0, 88, '#fff'); g.restore(); }
+}, 'consequencia');
+
+// ---------- 6. virada + pergunta ao espectador (21–25s) ----------
+Film.scene(21, 25, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 4, { amt: 0.035 });
+  D.headline(g, 'E VOCÊ, ENTRARIA?', 960, 300, t, 0.1, { color: C.head2, gears: true, full: true, size: 120, ty: 250 });
+  D.character(g, { x: 960, y: 1010, s: 1.5, t, skin: D.SKIN[0], hair: '#3a2d2a', hairStyle: 'short', top: '#6f8fb0', bottom: '#2b2d42', mouth: t > 1 ? 'o' : 'flat', brows: 1, arms: { l: { tx: -110, ty: -520, wave: true }, r: { tx: 130, ty: -330, hand: 'open' } }, look: [0, -0.5] });
+  g.restore();
+}, 'pergunta');
+
+// ---------- wipes splat branco (0.2s entra / 0.2s sai) entre seções grandes ----------
+[3.2, 10, 21].forEach((t0) => { Film.cut(t0); Film.overlay(t0 - 0.2, t0 + 0.2, (g, T) => { const p = T < t0 ? M.inv(t0 - 0.2, t0, T) : 1 - M.inv(t0, t0 + 0.2, T); D.splat(g, W, H, p, '#ffffff', Math.round(t0)); }); });
+Film.cut(6.5); Film.cut(16);   // cortes secos
+
+// ---------- som: cama de documentário + efeitos ----------
+Film.music({ bpm: 100, bars: 16, style: 'doc', root: 'D', scale: 'major', seed: 11, gain: 0.5, fadeOut: 1.5 });
+Film.typeCues('VOCÊ AFUNDA', 0.25, 20, 'key'); Film.typeCues('NA ÁGUA SALGADA?', 0.8, 24, 'key');
+Film.cue(2.0, 'stamp'); Film.cue(2.11, 'hit', { gain: 0.5 }); Film.cue(2.9, 'whoosh');
+Film.cue(3.3, 'thump'); Film.cue(4.9, 'pop'); Film.cue(5.18, 'pop'); Film.cue(5.46, 'pop'); Film.typeCues('DE SAL NA ÁGUA', 4.4, 22, 'key', { gain: 0.6 });
+Film.cue(6.4, 'swish'); Film.typeCues('MAR MORTO', 7.0, 16, 'key'); Film.cue(7.7, 'sparkle'); Film.cue(9.9, 'whoosh');
+Film.typeCues('OCEANO', 10.8, 24, 'key', { gain: 0.6 }); Film.typeCues('MAR MORTO', 12.4, 24, 'key', { gain: 0.6 }); Film.cue(13.3, 'ding'); Film.cue(14.1, 'chime');
+Film.cue(15.9, 'swish'); Film.cue(19.0, 'pop'); Film.cue(19.2, 'bell', { gain: 0.5 }); Film.cue(20.9, 'whoosh');
+Film.cue(21.15, 'thump'); Film.cue(21.25, 'sparkle', { gain: 0.6 });
+Film.overlay((g, T) => { D.vignette(g, W, H, 0.12); D.grain(g, W, H, T, 0.035, 8); });
+Film.start();
+</script></body></html>

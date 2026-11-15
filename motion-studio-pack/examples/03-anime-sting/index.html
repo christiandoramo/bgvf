@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Anime sting — arpão</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../engine/fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../engine/runtime/motion.js"></script>
+<script src="../../engine/runtime/draw.js"></script>
+<script src="../../engine/runtime/synth.js"></script>
+<script src="../../engine/runtime/stage.js"></script>
+<script>
+/* EXEMPLO 03 — "sting" cinematográfico estilo anime teatral (11s, 24fps, tempo "em dois" via M.hold).
+   Mostra a caixa de FX: céu em cel, cumulus de sombra lavanda, mar em faixas, linhas de velocidade, onda de choque,
+   relâmpago de núcleo branco, faíscas, flash, letterbox. Paleta SEMPRE alta, saturada e clara (nunca cinza/lama).
+   Aviso honesto: isto é o teto do Canvas 2D "puro". Para anime nível longa-metragem use a rota three.js (ver docs/10-anime-kaiju.md). */
+const W = 1920, H = 1080;
+const A = { skyTop: '#2a67e0', skyMid: '#6db3ff', skyLow: '#d4efff', shade: '#b7b4f0', seaTop: '#18c0d8', seaBot: '#0b4fc2', hull: '#2a4466', red: '#e2453c', white: '#ffffff', ink: '#14213d', cyan: '#4fd4ff', deep: '#07123a' };
+Film.config({ w: W, h: H, fps: 24, dur: 11, bpm: 70, bg: A.skyMid, title: 'anime-sting' });
+const F = D.FONT, tw = (t) => M.hold(t, 12);   // personagens/objetos "em dois"; água/FX em três (8)
+
+function ship(g, x, y, s, t, seed) {
+  g.save(); g.translate(x, y + Math.sin(t * 1.3 + seed) * 4 * s); g.scale(s, s);
+  const cols = ['#e2453c', '#f2b134', '#2f9fd8', '#3bb273', '#f0f0f0', '#e2453c', '#7c5cd6'];
+  D.poly(g, [[-300, 0], [300, 0], [270, 46], [-330, 46]], A.hull); D.poly(g, [[-326, 34], [270, 34], [268, 46], [-330, 46]], A.red);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 11; c++) { const col = cols[(c * 3 + r * 5 + seed) % cols.length], cx = -270 + c * 44, cy = -r * 30 - 30; D.rr(g, cx, cy, 42, 28, 2, col); D.rr(g, cx + 30, cy, 12, 28, 2, M.mix(col, '#6a5acd', 0.35)); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 1.5; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(cx + k * 8, cy + 2); g.lineTo(cx + k * 8, cy + 26); g.stroke(); } }
+  D.rr(g, 230, -120, 50, 120, 3, '#ffffff'); D.rr(g, 262, -120, 18, 120, 3, '#d7d8f2'); D.rr(g, 222, -130, 66, 18, 3, '#ffffff'); for (let k = 0; k < 4; k++) D.rr(g, 238 + k * 10, -108, 6, 8, 1, A.ink);
+  g.restore();
+}
+
+// ---- A. plano geral: nuvens, mar de escala de quilômetro, navios e a sombra colossal (0–3.2s) ----
+Film.scene(0, 3.2, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 3.2, { amt: 0.07, px: -60, py: 20 });
+  D.sky(g, W, 640, [[0, A.skyTop], [0.55, A.skyMid], [1, A.skyLow]], -80, 640);
+  [[260, 470, 150, 1], [820, 430, 200, 2], [1450, 480, 175, 3], [1800, 390, 120, 4], [60, 380, 110, 5], [1100, 330, 90, 6]].forEach(([x, y, s, sd]) => D.cumulus(g, x + Math.sin(t * 0.15 + sd) * 18, y, s, { seed: sd, shade: A.shade }));
+  D.sea(g, W, H, 600, t, { top: A.seaTop, bottom: A.seaBot, seed: 8, fps: 8 });
+  const k = M.sp(t - 0.4, 'heavy'); g.save(); g.globalAlpha = 0.55 * k; g.fillStyle = '#073a8c'; g.beginPath(); g.ellipse(1100, 760, 900 * k, 90 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();  // sombra colossal sob os navios
+  ship(g, 560, 700, 0.55, t, 1); ship(g, 1250, 735, 0.7, t, 3); ship(g, 1720, 690, 0.42, t, 5);
+  g.restore();
+}, 'plano-geral');
+
+// ---- B. carga do arpão: close, linhas de energia entrando (3.2–5.6s) ----
+Film.scene(3.2, 5.6, (g, t, c) => {
+  g.save(); D.driftCam(g, W, H, t, 2.4, { amt: 0.05 });
+  D.sky(g, W, H, [[0, '#1d54d6'], [1, '#5fc4ff']]);
+  const ch = M.ease.inCubic(M.inv(0, 2.2, t)), tt = tw(t);
+  D.speedLines(g, W, H, t, { n: 90, color: 'rgba(255,255,255,.85)', inner: 0.22 + 0.2 * (1 - ch), fps: 12, seed: 4 });
+  g.save(); g.translate(W / 2, H / 2); g.rotate(-0.12);
+  D.rr(g, -700, -9, 1100, 18, 9, '#cfd6e6'); D.rr(g, -700, 2, 1100, 7, 3, '#8d97b5');            // haste (luz + sombra dura)
+  for (let i = 0; i < 12; i++) { const x = -660 + ((i * 95 + tt * 520) % 1060), a = M.clamp(Math.sin(((x + 700) / 1100) * Math.PI)) * ch; g.fillStyle = M.rgba(A.cyan, a); g.fillRect(x, -7, 60, 14); } // energia correndo na haste
+  const R = 150 + 25 * ch; D.glow(g, 420, 0, 380 * (0.4 + ch), A.cyan, 0.9 * ch);
+  D.poly(g, [[420 - R, 0], [420, -R * 0.55], [420 + R * 1.2, 0], [420, R * 0.55]], '#eaf9ff'); D.poly(g, [[420, -R * 0.55], [420 + R * 1.2, 0], [420, 0]], '#8fdcff'); D.poly(g, [[420 - R, 0], [420, 0], [420, R * 0.55]], '#3ea6e8');
+  D.poly(g, [[420 - R, 0], [420, -R * 0.55], [420 + R * 1.2, 0], [420, R * 0.55]], null, '#14213d', 6);
+  g.restore();
+  D.sparks(g, W / 2 + 420, H / 2 - 50, (t * 1.7) % 1, { n: 18, r: 260, len: 60, color: '#fff', seed: Math.floor(t * 4) });
+  g.restore(); D.letterbox(g, W, H, 96);
+}, 'carga');
+
+// ---- C. disparo: flash, onda de choque no mar, tremor (5.6–7.2s) ----
+Film.scene(5.6, 7.2, (g, t, c) => {
+  const sh = M.shake(M.hold(t, 24), 26 * Math.exp(-t * 4), 1, 3); g.save(); g.translate(sh.x, sh.y);
+  D.sky(g, W, 640, [[0, A.skyTop], [0.6, A.skyMid], [1, A.skyLow]], -80, 640); D.cumulus(g, 420, 520, 210, { seed: 7, shade: A.shade }); D.cumulus(g, 1500, 500, 250, { seed: 9, shade: A.shade }); D.cumulus(g, 960, 420, 120, { seed: 3, shade: A.shade });
+  D.sea(g, W, H, 600, t, { top: A.seaTop, bottom: A.seaBot, seed: 8, fps: 8 });
+  D.shock(g, 520, 700, M.inv(0, 1.1, t), { r: 1400, squash: 0.18, w: 40, color: '#ffffff' }); D.shock(g, 520, 700, M.inv(0.15, 1.2, t), { r: 1000, squash: 0.18, w: 22, color: '#bfe9ff' });
+  D.speedLines(g, W, H, t, { cx: 520, cy: 620, n: 60, inner: 0.12, color: 'rgba(255,255,255,.9)', fps: 12, seed: 2 });
+  g.restore(); D.flash(g, W, H, 1 - M.inv(0, 0.3, t)); D.letterbox(g, W, H, 96);
+}, 'disparo');
+
+// ---- D. subida: nuvens rasgadas, céu vira espaço, relâmpago (7.2–11s) ----
+Film.scene(7.2, 11, (g, t, c) => {
+  const u = M.inv(0, 3.4, t), e = M.ease.inOutCubic(u);
+  D.sky(g, W, H, [[0, M.mix('#2a67e0', '#050c2e', e)], [0.6, M.mix('#6db3ff', '#1a3d9c', e)], [1, M.mix('#d4efff', '#7fd0ff', e)]]);
+  for (let i = 0; i < 60; i++) { const a = M.clamp((e - 0.35) * 2); g.fillStyle = M.rgba('#ffffff', a * (0.4 + 0.6 * M.hash(i, 1))); g.fillRect(M.hash(i, 2) * W, M.hash(i, 3) * H * 0.7, 3, 3); }
+  const open = M.sp(t - 0.2, 'heavy'); [-1, 1].forEach((side) => { for (let k = 0; k < 4; k++) D.cumulus(g, W / 2 + side * (240 + open * 520 + k * 60), 860 - k * 230 + e * 380, 320 + k * 30, { seed: 20 + k + (side > 0 ? 5 : 0), shade: A.shade }); });
+  const y = H + 100 - M.ease.outCubic(M.inv(0, 1.4, t)) * (H + 500);
+  D.line(g, W / 2, H + 40, W / 2, y + 40, 'rgba(255,255,255,.85)', 4); D.glow(g, W / 2, y, 160, A.cyan, 0.9); D.poly(g, [[W / 2, y - 80], [W / 2 - 18, y + 30], [W / 2 + 18, y + 30]], '#ffffff', A.ink, 3);
+  if (t > 1.4 && t < 2.2) { const f = Math.floor(t * 12); D.lightning(g, W / 2 - 300, -20, W / 2, 560, f, { w: 12, jag: 0.1 }); D.lightning(g, W / 2 + 380, -20, W / 2 + 20, 540, f + 50, { w: 9 }); D.flash(g, W, H, 0.5 * ((f % 3 === 0) ? 1 : 0.25)); }
+  const tp = M.sp(t - 2.3, 'slam'); if (tp > 0.001) { g.save(); g.translate(W / 2, 560); g.scale(M.lerp(1.4, 1, tp), M.lerp(1.4, 1, tp)); g.globalAlpha = M.clamp(tp * 2); D.text(g, 'LEVIATÃ', 0, 0, { size: 220, weight: 900, family: F.display, fill: '#ffffff', stroke: A.ink, strokeW: 14, align: 'center', ls: 14 }); g.restore(); }
+  D.letterbox(g, W, H, 96);
+}, 'subida');
+
+Film.cut(3.2); Film.cut(5.6); Film.cut(7.2);
+Film.overlay((g, T) => { D.vignette(g, W, H, 0.14, '10,20,60'); D.grain(g, W, H, T, 0.03, 12); });
+
+// ---- som: trilha cinematográfica + efeitos cronometrados ----
+Film.music({ bpm: 70, bars: 4, style: 'cinematic', root: 'D', scale: 'minor', seed: 5, gain: 0.7, fadeOut: 1.2 });
+Film.cue(0.2, 'whale', { dur: 4.5, gain: 0.7 }); Film.cue(1.0, 'creak', { dur: 1.4, gain: 0.5 });
+Film.cue(3.2, 'charge', { dur: 2.4, gain: 0.8 }); Film.cue(3.2, 'sub', { dur: 2.4, f: 40, gain: 0.8 });
+Film.cue(5.55, 'boom', { gain: 1 }); Film.cue(5.6, 'whoosh', { dur: 1.2, f0: 200, f1: 6000 }); Film.cue(6.0, 'thunder', { dur: 3.2, gain: 0.8 });
+Film.cue(7.3, 'riser', { dur: 2.0, gain: 0.5 }); Film.cue(8.6, 'zap'); Film.cue(8.7, 'thunder', { dur: 2.5, gain: 0.7 }); Film.cue(9.5, 'hit');
+Film.start();
+</script></body></html>
