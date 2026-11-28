@@ -2,7 +2,7 @@ node_modules/
 out/
 .env
 *.log
-__pycache__/
+__pycache__/l
 
 *.mp4
 *.webm
