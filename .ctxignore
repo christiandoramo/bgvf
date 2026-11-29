@@ -1,0 +1,13 @@
+# .ctxignore - Arquivo de configuração de ignorados do Context Manager
+node_modules/
+.git/
+.venv/
+__pycache__/
+dist/
+build/
+Library/
+Temp/
+Obj/
+Logs/
+*.log
+*.lock
