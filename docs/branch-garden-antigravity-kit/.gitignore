@@ -1,0 +1,22 @@
+node_modules/
+.npm/
+.cache/
+.remotion/
+.vite/
+out/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Gravações vocais são arquivos locais e não devem ser commitadas por padrão.
+voice-recordings/raw/*
+!voice-recordings/raw/.gitkeep
+voice-recordings/selected/*
+!voice-recordings/selected/.gitkeep
+voice-recordings/processed/*
+!voice-recordings/processed/.gitkeep

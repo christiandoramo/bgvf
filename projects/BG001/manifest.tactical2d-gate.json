@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "title": "The Door That Shouldn't Exist — Tactical 2D Gate",
+  "template": "BG-150-STORY",
+  "scope": "validation_2d",
+  "format": "BG-150",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 450,
+  "showMascotBadge": true,
+  "audio": {
+    "musicAssetId": "mus_mystery_ps1_drone_loop_v1",
+    "musicVolume": 0.24,
+    "narrationClips": []
+  },
+  "beats": [
+    {
+      "beatId": "b01_hook_title",
+      "mode": "tactical_2d",
+      "startFrame": 0,
+      "endFrame": 90,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "02:00 AM",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 4, "volume": 0.55 }
+      ],
+      "tactical2d": {
+        "component": "title_card",
+        "eyebrow": "CASE 01 • BG001",
+        "headline": "NEW DOOR",
+        "subline": "SECOND FLOOR",
+        "badgeIconAssetId": "svg_door_anomaly_icon_v1",
+        "accentTone": "amber"
+      }
+    },
+    {
+      "beatId": "b02_floorplan_void",
+      "mode": "tactical_2d",
+      "startFrame": 90,
+      "endFrame": 180,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "HOUSE PLAN",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_footstep_wood_01", "offsetFrame": 8, "volume": 0.6 },
+        { "assetId": "sfx_floor_creak_01", "offsetFrame": 38, "volume": 0.5 }
+      ],
+      "tactical2d": {
+        "component": "cutaway_floorplan",
+        "floorLabel": "2ND FLOOR PLAN",
+        "rooms": [
+          { "id": "void_zone", "label": "EMPTY AIR", "x": 28, "y": 8, "width": 44, "height": 22, "variant": "void_air" },
+          { "id": "hallway_2f", "label": "HALL", "x": 36, "y": 30, "width": 28, "height": 58, "variant": "corridor" },
+          { "id": "room_left", "label": "ROOM A", "x": 8, "y": 36, "width": 28, "height": 42, "variant": "normal" },
+          { "id": "closet_right", "label": "CLOSET", "x": 64, "y": 44, "width": 24, "height": 30, "variant": "normal" }
+        ],
+        "markers": [
+          { "id": "mk_you", "role": "protagonist", "x": 50, "y": 74, "rotationDeg": 0, "label": "YOU" },
+          { "id": "mk_door", "role": "door_anomaly", "x": 50, "y": 30, "rotationDeg": 0, "label": "DOOR" },
+          { "id": "mk_stairs", "role": "stairs", "x": 50, "y": 88, "rotationDeg": 0, "label": "STAIRS" }
+        ],
+        "pathPoints": [
+          [50, 82],
+          [50, 62],
+          [50, 38]
+        ]
+      }
+    },
+    {
+      "beatId": "b03_rule_check",
+      "mode": "tactical_2d",
+      "startFrame": 180,
+      "endFrame": 270,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "RULE 01",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_door_knock_three_01", "offsetFrame": 10, "volume": 0.65 }
+      ],
+      "tactical2d": {
+        "component": "rule_card",
+        "ruleNumber": 1,
+        "totalRules": 4,
+        "completedRules": 0,
+        "severity": "critical",
+        "keyword": "STAY BACK",
+        "summaryShort": "NO ROOM BEHIND",
+        "iconAssetId": "svg_threat_entity_marker_v1"
+      }
+    },
+    {
+      "beatId": "b04_gap_counter",
+      "mode": "tactical_2d",
+      "startFrame": 270,
+      "endFrame": 360,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "GAP DETECTED",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_radio_static_short_01", "offsetFrame": 12, "volume": 0.45 }
+      ],
+      "tactical2d": {
+        "component": "kinetic_counter",
+        "label": "WALL CHECK",
+        "fromValue": 1,
+        "toValue": 5,
+        "missingValue": 3,
+        "unit": "DOORS",
+        "tone": "crimson"
+      }
+    },
+    {
+      "beatId": "b05_clue_hub",
+      "mode": "tactical_2d",
+      "startFrame": 360,
+      "endFrame": 450,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "EVIDENCE",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_door_creak_01", "offsetFrame": 6, "volume": 0.55 }
+      ],
+      "tactical2d": {
+        "component": "clue_diagram",
+        "centralLabel": "NEW DOOR",
+        "centralIconAssetId": "svg_door_anomaly_icon_v1",
+        "nodes": [
+          { "id": "n1", "label": "COLD KEY", "iconAssetId": "svg_clue_key_icon_v1", "angleDeg": 45, "highlight": false },
+          { "id": "n2", "label": "NO SIGNAL", "iconAssetId": "svg_prop_phone_icon_v1", "angleDeg": 135, "highlight": true },
+          { "id": "n3", "label": "FLASHLIGHT", "iconAssetId": "svg_prop_flashlight_icon_v1", "angleDeg": 225, "highlight": false },
+          { "id": "n4", "label": "PEEK SLAT", "iconAssetId": "svg_hud_eye_observation_v1", "angleDeg": 315, "highlight": true }
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "cueId": "cue_s01_01",
+      "startFrame": 0,
+      "endFrame": 90,
+      "translations": {
+        "en": "You know every room in your house.",
+        "zh-CN": "你熟悉自己家里的每一个房间。",
+        "hi": "तुम अपने घर के हर कमरे को जानते हो।",
+        "ar": "أنت تعرف كل غرفة في منزلك.",
+        "tr": "Evindeki her odayı ezbere biliyorsun.",
+        "id": "Kamu kenal setiap ruangan di rumahmu.",
+        "vi": "Bạn biết rõ từng căn phòng trong nhà.",
+        "ja": "自宅の部屋ならすべて知っている。",
+        "ko": "당신은 집 안의 모든 방을 알고 있습니다.",
+        "th": "คุณรู้จักทุกห้องในบ้านของตัวเองดี",
+        "pl": "Znasz każdy pokój w swoim domu.",
+        "ru": "Ты знаешь каждую комнату в доме.",
+        "de": "Du kennst jedes Zimmer im Haus.",
+        "fr": "Tu connais chaque pièce de ta maison.",
+        "es-419": "Conoces cada cuarto de tu casa.",
+        "pt-BR": "Você conhece cada cômodo da sua casa."
+      }
+    },
+    {
+      "cueId": "cue_s01_02",
+      "startFrame": 90,
+      "endFrame": 180,
+      "translations": {
+        "en": "Now look at the house plan.",
+        "zh-CN": "现在仔细看看房屋平面图。",
+        "hi": "अब घर के नक्शे को ध्यान से देखो।",
+        "ar": "انظر الآن إلى مخطط المنزل.",
+        "tr": "Şimdi evin planına dikkatlice bak.",
+        "id": "Sekarang lihat denah rumah ini.",
+        "vi": "Giờ hãy nhìn vào sơ đồ ngôi nhà.",
+        "ja": "ここで家の間取り図を見てほしい。",
+        "ko": "이제 집의 평면도를 살펴보세요.",
+        "th": "ทีนี้ลองดูแผนผังของบ้านหลังนี้",
+        "pl": "Spójrz teraz na plan domu.",
+        "ru": "А теперь взгляни на план дома.",
+        "de": "Sieh dir jetzt den Grundriss an.",
+        "fr": "Regarde maintenant le plan de la maison.",
+        "es-419": "Ahora mira el plano de la casa.",
+        "pt-BR": "Agora olhe para a planta da casa."
+      }
+    },
+    {
+      "cueId": "cue_s01_03",
+      "startFrame": 180,
+      "endFrame": 270,
+      "translations": {
+        "en": "Behind that wall, there is no room.",
+        "zh-CN": "那堵墙后面根本没有房间。",
+        "hi": "उस दीवार के पीछे कोई कमरा नहीं है।",
+        "ar": "خلف ذلك الجدار لا توجد أي غرفة.",
+        "tr": "O duvarın arkasında hiçbir oda yok.",
+        "id": "Di balik dinding itu tidak ada kamar.",
+        "vi": "Sau bức tường đó không hề có phòng.",
+        "ja": "あの壁の向こうに部屋はない。",
+        "ko": "저 벽 뒤에는 방이 없습니다.",
+        "th": "หลังกำแพงนั้นไม่มีห้องอยู่เลย",
+        "pl": "Za tą ścianą nie ma żadnego pokoju.",
+        "ru": "За этой стеной нет никакой комнаты.",
+        "de": "Hinter dieser Wand ist kein Raum.",
+        "fr": "Derrière ce mur, il n'y a aucune pièce.",
+        "es-419": "Detrás de esa pared no hay cuarto.",
+        "pt-BR": "Atrás daquela parede, não há cômodo."
+      }
+    },
+    {
+      "cueId": "cue_s01_04",
+      "startFrame": 270,
+      "endFrame": 360,
+      "translations": {
+        "en": "There is only empty air above the yard.",
+        "zh-CN": "院子上方只有空荡荡的空气。",
+        "hi": "आँगन के ऊपर सिर्फ़ खुली हवा है।",
+        "ar": "لا يوجد سوى الهواء الفارغ فوق الفناء.",
+        "tr": "Bahçenin üstünde sadece boş hava var.",
+        "id": "Hanya ada udara kosong di atas halaman.",
+        "vi": "Chỉ có khoảng không phía trên sân.",
+        "ja": "庭の上には何もない空間だけがある。",
+        "ko": "마당 위에는 빈 공기뿐입니다.",
+        "th": "มีเพียงอากาศว่างเปล่าเหนือลานบ้าน",
+        "pl": "Nad podwórkiem jest tylko puste powietrze.",
+        "ru": "Над двором только пустой воздух.",
+        "de": "Über dem Hof ist nur leere Luft.",
+        "fr": "Il n'y a que du vide au-dessus du jardin.",
+        "es-419": "Solo hay aire vacío sobre el patio.",
+        "pt-BR": "Há apenas ar vazio acima do quintal."
+      }
+    },
+    {
+      "cueId": "cue_s01_05",
+      "startFrame": 360,
+      "endFrame": 450,
+      "translations": {
+        "en": "This door should not be here.",
+        "zh-CN": "这扇门根本不该出现在这里。",
+        "hi": "यह दरवाज़ा यहाँ नहीं होना चाहिए।",
+        "ar": "هذا الباب لا ينبغي أن يكون هنا.",
+        "tr": "Bu kapı burada olmamalı.",
+        "id": "Pintu ini seharusnya tidak ada di sini.",
+        "vi": "Cánh cửa này không nên ở đây.",
+        "ja": "この扉はここにあるはずがない。",
+        "ko": "이 문은 여기에 있어서는 안 됩니다.",
+        "th": "ประตูบานนี้ไม่ควรอยู่ที่นี่",
+        "pl": "Tych drzwi nie powinno tu być.",
+        "ru": "Этой двери здесь быть не должно.",
+        "de": "Diese Tür dürfte nicht hier sein.",
+        "fr": "Cette porte ne devrait pas être ici.",
+        "es-419": "Esta puerta no debería estar aquí.",
+        "pt-BR": "Esta porta não deveria estar aqui."
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,1446 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-11-29",
+  "assets": [
+    {
+      "assetId": "brand_palette_ps1_tactical_v1",
+      "name": "Paleta Oficial Branch Garden PS1 + Tactical 2D",
+      "category": "brand",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "fee969787e55a4a04c71de3a92d626eef5b955dc3b87b34b1cf506e31ff18fd1",
+      "byteSize": 583,
+      "localPath": "asset-vault/brand/palette.json",
+      "modifications": "Definição original de cores de alto contraste para palco e 16 legendas.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "brand",
+        "palette",
+        "ps1",
+        "tactical-2d"
+      ]
+    },
+    {
+      "assetId": "char_mascot_bg_v1",
+      "name": "Mascote Original Branch Garden (Low-Poly PS1 + FaceSwapPlane)",
+      "category": "character_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "1d4d688e34a403cb0b4fe916859e13e8dcd0b58efd93ffcefae8c98e9dd775a5",
+      "byteSize": 19716,
+      "localPath": "asset-vault/characters/char_mascot_bg_v1.glb",
+      "modifications": "Gerado proceduralmente via Three.js/GLTFExporter com nó face_swap_plane.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "character",
+        "mascot",
+        "ps1-3d",
+        "faceswap"
+      ]
+    },
+    {
+      "assetId": "char_pov_hands_rig_v1",
+      "name": "Rig POV de Mãos e Antebraços (FirstPersonRig)",
+      "category": "character_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "7c11c80df63b46446d8a8ef3f2e3a15582bfcf3e1ceafc6f9c26af4dc2fd8e00",
+      "byteSize": 12172,
+      "localPath": "asset-vault/characters/char_pov_hands_rig_v1.glb",
+      "modifications": "Gerado proceduralmente com pivots hand_left_pivot, hand_right_pivot e prop_grip_socket.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "character",
+        "pov",
+        "hands",
+        "ps1-3d"
+      ]
+    },
+    {
+      "assetId": "env_interior_modular_kit_v1",
+      "name": "Kit Modular de Interior PS1 (Parede, Corredor, Porta, Armário, Escada, Janela)",
+      "category": "environment_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "edb465a81976c971eb6bb1b4fd96b70c961237acb3b76025ab3c3cd20a58dfe7",
+      "byteSize": 67316,
+      "localPath": "asset-vault/environments/env_interior_modular_kit_v1.glb",
+      "modifications": "Gerado proceduralmente com 6 módulos nomeados reutilizáveis em estilo 32-bit.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "environment",
+        "interior",
+        "modular",
+        "hallway",
+        "closet"
+      ]
+    },
+    {
+      "assetId": "env_exterior_yard_night_v1",
+      "name": "Ambiente Externo Noturno (Quintal + Parede Lisa do 2º Andar)",
+      "category": "environment_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "c4c16c24d598d6392da57e1eab1744f2f0128c1ead3bb5015b79affd13f5f8b3",
+      "byteSize": 11804,
+      "localPath": "asset-vault/environments/env_exterior_yard_night_v1.glb",
+      "modifications": "Gerado proceduralmente para comprovar ausência de porta externa no 2º andar.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "environment",
+        "exterior",
+        "yard",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "prop_door_anomaly_v1",
+      "name": "Porta Anômala do 2º Andar (com pivot de dobradiça e fresta inferior)",
+      "category": "prop_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "87dab6683bedf3d7daf3dc8974194d3c3cd0aa892dcb5a23c4efc2853bbc7099",
+      "byteSize": 9980,
+      "localPath": "asset-vault/props/prop_door_anomaly_v1.glb",
+      "modifications": "Gerado proceduralmente com door_hinge_pivot e underlight_strip.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "prop",
+        "door",
+        "anomaly",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "prop_doorknob_brass_v1",
+      "name": "Maçaneta de Latão Envelhecido (com pivot de rotação Z)",
+      "category": "prop_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "756a8062aca1ba061bb30c8edaa11cd6e7ae141fca450b649862bbcfd89ea59e",
+      "byteSize": 10740,
+      "localPath": "asset-vault/props/prop_doorknob_brass_v1.glb",
+      "modifications": "Gerado proceduralmente com knob_turn_pivot para rotação por frame.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "prop",
+        "doorknob",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "prop_phone_diegetic_v1",
+      "name": "Telefone Celular Diegético Low-Poly",
+      "category": "prop_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "61e872034de52ffb24bff07f3e5e3fdc43937d77871e82dcca0b24898c61ae00",
+      "byteSize": 3524,
+      "localPath": "asset-vault/props/prop_phone_diegetic_v1.glb",
+      "modifications": "Gerado proceduralmente com plano frontal screen_plane.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "prop",
+        "phone",
+        "diegetic",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "prop_flashlight_v1",
+      "name": "Lanterna Tática Low-Poly",
+      "category": "prop_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "e9a9d32b33a5e6a6b0078e26e1966a4e3e1af4e18aa88c512c56d118652c62bd",
+      "byteSize": 9444,
+      "localPath": "asset-vault/props/prop_flashlight_v1.glb",
+      "modifications": "Gerado proceduralmente com nó lens_emitter_origin para flashlight_cone.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "prop",
+        "flashlight",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "prop_clue_key_v1",
+      "name": "Chave Antiga de Metal Frio (Pista da Cena 3)",
+      "category": "prop_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "1c66c41e2177d24b7fca16d7a278f00dc9bea787fdcf44a5625c390ebde5413c",
+      "byteSize": 10132,
+      "localPath": "asset-vault/props/prop_clue_key_v1.glb",
+      "modifications": "Gerado proceduralmente em malha facetada 32-bit.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "prop",
+        "key",
+        "clue",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "prop_clue_floorplan_board_v1",
+      "name": "Prancheta de Planta Baixa / Objeto de Pista",
+      "category": "prop_3d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-3d-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "d9784edb4840fcf0d986322058b10048096500dd3fc24231c9d5e5eb8b885a81",
+      "byteSize": 6208,
+      "localPath": "asset-vault/props/prop_clue_floorplan_board_v1.glb",
+      "modifications": "Gerado proceduralmente com marcador vermelho de anomalia.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "prop",
+        "clue",
+        "floorplan",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "tex_wall_plaster_ps1_v1",
+      "name": "Textura PS1 Reboco Noturno com Rodapé (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "490b34305a385eb95e0528b6ef9be73113e006d007f009accd62089c592d2b0e",
+      "byteSize": 509,
+      "localPath": "asset-vault/materials-textures/tex_wall_plaster_ps1.png",
+      "modifications": "Síntese determinística RGBA 64x64 com dithering Bayer 4x4 e quantização RGB555.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "texture",
+        "ps1",
+        "wall"
+      ]
+    },
+    {
+      "assetId": "tex_door_anomaly_wood_ps1_v1",
+      "name": "Textura PS1 Madeira Escura da Porta Anômala (64x128)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "e80ec48aa4d127a0ff9821dfd34c750ee10eae73aa892615b19d34235f059037",
+      "byteSize": 2426,
+      "localPath": "asset-vault/materials-textures/tex_door_anomaly_wood_ps1.png",
+      "modifications": "Síntese determinística RGBA 64x128 com painéis rebaixados e dithering Bayer.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "texture",
+        "ps1",
+        "door",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "tex_floor_carpet_runner_ps1_v1",
+      "name": "Textura PS1 Piso de Madeira e Passadeira do Corredor (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "dfc0807a9a99b5c189265a8bd7702f955561f939f08feb6de99b410b80e9f183",
+      "byteSize": 356,
+      "localPath": "asset-vault/materials-textures/tex_floor_carpet_runner_ps1.png",
+      "modifications": "Síntese determinística RGBA 64x64.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "texture",
+        "ps1",
+        "floor",
+        "carpet"
+      ]
+    },
+    {
+      "assetId": "tex_closet_slats_ps1_v1",
+      "name": "Textura PS1 Veneziana do Armário com Frestas (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "ba27ccce9bd6f5a9b95e0b8755a84826c091855de8004cd247766b542fa6eb8e",
+      "byteSize": 279,
+      "localPath": "asset-vault/materials-textures/tex_closet_slats_ps1.png",
+      "modifications": "Síntese determinística RGBA 64x64 para preset peek_slat.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "texture",
+        "ps1",
+        "closet",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "tex_exterior_brick_ps1_v1",
+      "name": "Textura PS1 Tijolo Noturno Externo (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "24801c859e90997e8de8c0c5a1ddc9ddaabfe531d45f814cb79537443daea63f",
+      "byteSize": 280,
+      "localPath": "asset-vault/materials-textures/tex_exterior_brick_ps1.png",
+      "modifications": "Síntese determinística RGBA 64x64.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "texture",
+        "ps1",
+        "brick",
+        "exterior"
+      ]
+    },
+    {
+      "assetId": "tex_face_00_neutral_v1",
+      "name": "FaceSwapPlane Índice 0 — Neutral (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "0dd92c508c3ef2956f882e367634557bc8117605dd7aac650976d1aec0b1f973",
+      "byteSize": 434,
+      "localPath": "asset-vault/materials-textures/face_00_neutral.png",
+      "modifications": "Textura facial pixelada original (estado neutral).",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "texture",
+        "faceswap",
+        "neutral"
+      ]
+    },
+    {
+      "assetId": "tex_face_01_wide_eyes_v1",
+      "name": "FaceSwapPlane Índice 1 — Wide Eyes (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "f936aa9e66787f285a3583714fd28aad9a5676bf97361e62406feca2846396b8",
+      "byteSize": 478,
+      "localPath": "asset-vault/materials-textures/face_01_wide_eyes.png",
+      "modifications": "Textura facial pixelada original (estado wide_eyes).",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "texture",
+        "faceswap",
+        "wide_eyes"
+      ]
+    },
+    {
+      "assetId": "tex_face_02_fear_v1",
+      "name": "FaceSwapPlane Índice 2 — Fear (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "382dc1bb47f32d9c6f8fc48c6b63c1d671e429f671cfb926e1b92b1c92a13ac1",
+      "byteSize": 527,
+      "localPath": "asset-vault/materials-textures/face_02_fear.png",
+      "modifications": "Textura facial pixelada original (estado fear).",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "texture",
+        "faceswap",
+        "fear"
+      ]
+    },
+    {
+      "assetId": "tex_face_03_uncanny_smile_v1",
+      "name": "FaceSwapPlane Índice 3 — Uncanny Smile (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "79f779e8382f33a978b770ebd12a71106ba5c4bb17c3a6a3a58f12bb7eeeceec",
+      "byteSize": 525,
+      "localPath": "asset-vault/materials-textures/face_03_uncanny_smile.png",
+      "modifications": "Textura facial pixelada original (estado uncanny_smile).",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "texture",
+        "faceswap",
+        "uncanny_smile"
+      ]
+    },
+    {
+      "assetId": "tex_face_04_wide_mouth_v1",
+      "name": "FaceSwapPlane Índice 4 — Wide Mouth (64x64)",
+      "category": "material_texture",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "6190b1a9cdcfb65c070b9f99b68c9a7141731046a276aaddb850c647d532a163",
+      "byteSize": 501,
+      "localPath": "asset-vault/materials-textures/face_04_wide_mouth.png",
+      "modifications": "Textura facial pixelada original (estado wide_mouth).",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "texture",
+        "faceswap",
+        "wide_mouth"
+      ]
+    },
+    {
+      "assetId": "svg_mascot_silhouette_v1",
+      "name": "Silhueta Vetorial do Mascote Branch Garden",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "aab86f4c67f7e74f0e0c5bffe142216bed88c1af2b30cb12599444fe9f0241d9",
+      "byteSize": 445,
+      "localPath": "asset-vault/svg/svg_mascot_silhouette.svg",
+      "modifications": "SVG vetorial tático original 64x64.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "svg",
+        "mascot",
+        "tactical-2d"
+      ]
+    },
+    {
+      "assetId": "svg_protagonist_marker_v1",
+      "name": "Marcador de Posição e Campo de Visão do Protagonista (CutawayFloorplan)",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "b17906100fa436b63134c09247b4e9ac2382ad481a8edb65298722f67b166e6c",
+      "byteSize": 268,
+      "localPath": "asset-vault/svg/svg_protagonist_marker.svg",
+      "modifications": "SVG vetorial para planta baixa tática.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "svg",
+        "floorplan",
+        "protagonist"
+      ]
+    },
+    {
+      "assetId": "svg_threat_entity_marker_v1",
+      "name": "Marcador de Ameaça / Anomalia (CutawayFloorplan)",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "2e24bfa743a9d161f35c3a7590abfccb745c44ae01f2738bf5fbc2525e413919",
+      "byteSize": 393,
+      "localPath": "asset-vault/svg/svg_threat_entity_marker.svg",
+      "modifications": "SVG vetorial de alerta para diagramas.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "svg",
+        "floorplan",
+        "threat",
+        "anomaly"
+      ]
+    },
+    {
+      "assetId": "svg_door_anomaly_icon_v1",
+      "name": "Ícone Tático da Porta Anômala",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "06547ce5d05e4809b25939b6beb963ecd0d732281b9136b0bebebed1607dedda",
+      "byteSize": 388,
+      "localPath": "asset-vault/svg/svg_door_anomaly_icon.svg",
+      "modifications": "SVG vetorial para ClueDiagram e CutawayFloorplan.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "svg",
+        "door",
+        "clue",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "svg_clue_key_icon_v1",
+      "name": "Ícone Vetorial da Chave de Pista",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "b51665d1d36b14fc5d95eb49a3504a27ca02b8d50832bf7afa005ff24c8d2f2a",
+      "byteSize": 297,
+      "localPath": "asset-vault/svg/svg_clue_key_icon.svg",
+      "modifications": "SVG vetorial para ClueDiagram.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "svg",
+        "key",
+        "clue"
+      ]
+    },
+    {
+      "assetId": "svg_prop_flashlight_icon_v1",
+      "name": "Ícone Vetorial de Lanterna e Cone de Luz",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "15c7393a07232fde2f58e81660a9a9cfe940371b19a5e4b55d34cdeb5d463b75",
+      "byteSize": 362,
+      "localPath": "asset-vault/svg/svg_prop_flashlight_icon.svg",
+      "modifications": "SVG vetorial para diagramas táticos.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "svg",
+        "flashlight",
+        "prop"
+      ]
+    },
+    {
+      "assetId": "svg_prop_phone_icon_v1",
+      "name": "Ícone Vetorial de Telefone Sem Sinal",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "b5b7aa655f8504f00350d7dbd853a94044a48fcd15141982eb2ba8ee169e1b70",
+      "byteSize": 445,
+      "localPath": "asset-vault/svg/svg_prop_phone_icon.svg",
+      "modifications": "SVG vetorial para alertas diegéticos.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "svg",
+        "phone",
+        "alert"
+      ]
+    },
+    {
+      "assetId": "svg_exit_stairs_icon_v1",
+      "name": "Ícone Arquitetônico de Escada / Saída",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "112caed145076ade0b2eb157ea622e760cabceeee98e14507334c16d246be13c",
+      "byteSize": 331,
+      "localPath": "asset-vault/svg/svg_exit_stairs_icon.svg",
+      "modifications": "SVG vetorial para CutawayFloorplan.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "svg",
+        "stairs",
+        "exit",
+        "floorplan"
+      ]
+    },
+    {
+      "assetId": "svg_void_hatch_tile_v1",
+      "name": "Padrão Hachurado de Área Sem Cômodo / Ar Vazio",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "b02ac803fb36c9dfc872345ae20cc51f3e303cc0cedd4b051c93edafc4786a8b",
+      "byteSize": 275,
+      "localPath": "asset-vault/svg/svg_void_hatch_tile.svg",
+      "modifications": "Tile SVG 64x64 para indicar vazio externo no CutawayFloorplan.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "svg",
+        "hatch",
+        "floorplan",
+        "void"
+      ]
+    },
+    {
+      "assetId": "svg_hud_eye_observation_v1",
+      "name": "Ícone HUD de Observação / Fresta",
+      "category": "vector_2d",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-textures-and-svg.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "3e14c12e8dfb90cc21fb5691cb366864e25bc5c9c5fbf4a8e3cb41b20dd039b0",
+      "byteSize": 325,
+      "localPath": "asset-vault/svg/svg_hud_eye_observation.svg",
+      "modifications": "SVG vetorial reutilizável em beats de espiar (BG001) e tempo de observação (BG003).",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "svg",
+        "hud",
+        "observation"
+      ]
+    },
+    {
+      "assetId": "mus_mystery_ps1_drone_loop_v1",
+      "name": "Trilha Base de Mistério PS1 (Loop 16s, 48 kHz Estéreo)",
+      "category": "music",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "adb9048dcbd5f2c75b0d7fc852523ac6437e28379d3f9aee9ad61aec402257ae",
+      "byteSize": 3072044,
+      "localPath": "asset-vault/audio/music/mus_mystery_ps1_drone_loop_v1.wav",
+      "modifications": "Síntese FM/ambiental original em Ré menor, preservando faixa média livre para a voz.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "music",
+        "mystery",
+        "ps1",
+        "loop"
+      ]
+    },
+    {
+      "assetId": "mus_neutral_tactical_pulse_loop_v1",
+      "name": "Trilha Base Neutra Tática (Loop 12s @ 100 BPM, 48 kHz Estéreo)",
+      "category": "music",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "2c7204566655947c446adbd177536871433689f59db392a1b372cf6222e11ad0",
+      "byteSize": 2304044,
+      "localPath": "asset-vault/audio/music/mus_neutral_tactical_pulse_loop_v1.wav",
+      "modifications": "Síntese rítmica suave original para diagramas 2D e puzzles.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "music",
+        "neutral",
+        "tactical",
+        "loop"
+      ]
+    },
+    {
+      "assetId": "sfx_footstep_wood_01",
+      "name": "SFX Passo em Piso de Madeira",
+      "category": "sfx",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "caecbd2ef39614effb132438da504d900f53e1625d7f0aa7256a0495b520a822",
+      "byteSize": 124844,
+      "localPath": "asset-vault/audio/sfx/sfx_footstep_wood_01.wav",
+      "modifications": "Síntese modal determinística 48 kHz estéreo.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "sfx",
+        "footstep",
+        "wood",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "sfx_floor_creak_01",
+      "name": "SFX Rangido de Tábua do Corredor",
+      "category": "sfx",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "a48b7a4836cd23e8d19f1e9ed84f8665cb7f0bccb3a3956824f4b099b1391f5d",
+      "byteSize": 268844,
+      "localPath": "asset-vault/audio/sfx/sfx_floor_creak_01.wav",
+      "modifications": "Síntese stick-slip determinística 48 kHz estéreo.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "sfx",
+        "creak",
+        "floor",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "sfx_door_creak_01",
+      "name": "SFX Rangido Lento de Abertura da Porta",
+      "category": "sfx",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "ced71f88cdd907bfb3721615d7f30dc6e27f9e8345eebad0534f8406abcb9cfb",
+      "byteSize": 422444,
+      "localPath": "asset-vault/audio/sfx/sfx_door_creak_01.wav",
+      "modifications": "Síntese de dobradiça/madeira determinística 48 kHz estéreo.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "sfx",
+        "creak",
+        "door",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "sfx_door_knock_three_01",
+      "name": "SFX Três Batidas Ocas na Porta",
+      "category": "sfx",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "6e2dd2d17573dd808bb7088054581dad2d808ce7043bb32561a38cdc590b12a8",
+      "byteSize": 460844,
+      "localPath": "asset-vault/audio/sfx/sfx_door_knock_three_01.wav",
+      "modifications": "Síntese percussiva de madeira oca determinística 48 kHz estéreo.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "sfx",
+        "knock",
+        "door",
+        "bg001"
+      ]
+    },
+    {
+      "assetId": "sfx_radio_static_short_01",
+      "name": "SFX Estática Curta de Telefone / Interferência",
+      "category": "sfx",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "ff1952ae1e82cd1e1b8492dd496e49f401de1dfc2d0bc42a1014b4a5e66e4884",
+      "byteSize": 230444,
+      "localPath": "asset-vault/audio/sfx/sfx_radio_static_short_01.wav",
+      "modifications": "Ruído filtrado determinístico com seed fixa, 48 kHz estéreo.",
+      "usedInProjects": [
+        "BG001"
+      ],
+      "tags": [
+        "sfx",
+        "static",
+        "phone",
+        "cctv"
+      ]
+    },
+    {
+      "assetId": "sfx_tactical_click_01",
+      "name": "SFX Clique Tático de Lanterna / HUD",
+      "category": "sfx",
+      "origin": "procedural_internal",
+      "author": "Branch Garden Video Factory (procedural local)",
+      "sourceReference": "scripts/build-audio-assets.mjs",
+      "licenseId": "LicenseRef-BGVF-Internal-Original",
+      "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "6ed7143170c9fd12ddb2d1284f0b43f651be1fa31bd0e3bd8ff23582931dd204",
+      "byteSize": 48044,
+      "localPath": "asset-vault/audio/sfx/sfx_tactical_click_01.wav",
+      "modifications": "Transiente mecânico duplo determinístico, 48 kHz estéreo.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "sfx",
+        "click",
+        "ui",
+        "flashlight"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_regular_v1",
+      "name": "Noto Sans Regular (Latim Estendido, Vietnamita, Turco, Polonês, Cirílico)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "byteSize": 512672,
+      "localPath": "asset-vault/fonts/NotoSans-Regular.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSans-Regular.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "latin",
+        "cyrillic",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_bold_v1",
+      "name": "Noto Sans Bold (Latim Estendido e Cirílico)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5",
+      "byteSize": 515752,
+      "localPath": "asset-vault/fonts/NotoSans-Bold.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSans-Bold.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "latin",
+        "cyrillic",
+        "bold",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_arabic_regular_v1",
+      "name": "Noto Sans Arabic Regular (Árabe Padrão Moderno RTL)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "504d7407d86875acf7d04dfaa0fd7524d0b8797723bc4aa18022f29db25b0b6e",
+      "byteSize": 244072,
+      "localPath": "asset-vault/fonts/NotoSansArabic-Regular.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "arabic",
+        "rtl",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_arabic_bold_v1",
+      "name": "Noto Sans Arabic Bold (Árabe Padrão Moderno RTL)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "ded6fc7359ca36d15d7aab9ef0c066e21ce48b26a069994d6602fa2cb9a1b952",
+      "byteSize": 252940,
+      "localPath": "asset-vault/fonts/NotoSansArabic-Bold.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "arabic",
+        "rtl",
+        "bold",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_devanagari_regular_v1",
+      "name": "Noto Sans Devanagari Regular (Hindi)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+      "byteSize": 229336,
+      "localPath": "asset-vault/fonts/NotoSansDevanagari-Regular.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "devanagari",
+        "hindi",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_devanagari_bold_v1",
+      "name": "Noto Sans Devanagari Bold (Hindi)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "77ad688cfe1dc55185bf4edb4db3c614202c65dd23a1463ad0e23fc52bcc9a5c",
+      "byteSize": 237660,
+      "localPath": "asset-vault/fonts/NotoSansDevanagari-Bold.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "devanagari",
+        "hindi",
+        "bold",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_thai_regular_v1",
+      "name": "Noto Sans Thai Regular (Tailandês)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "dfbd5ed0f1e68c3cbc51aa08f646d1ab0e68e7c4ceab70a69e465225ff701f93",
+      "byteSize": 37744,
+      "localPath": "asset-vault/fonts/NotoSansThai-Regular.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSansThai-Regular.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "thai",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_thai_bold_v1",
+      "name": "Noto Sans Thai Bold (Tailandês)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-core (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "97bbc8ea98328325285f2f552228c7aac1db39d8f38f0096a61ba7df1f1f780e",
+      "byteSize": 37788,
+      "localPath": "asset-vault/fonts/NotoSansThai-Bold.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "thai",
+        "bold",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_cjk_sc_regular_v1",
+      "name": "Noto Sans CJK SC Regular (Chinês Simplificado zh-CN)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-cjk (https://github.com/notofonts/noto-cjk)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-cjk-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "4450adb1c0e115a31257aefbbfe82c43623cd8455a6da8f969b241108be1d1f0",
+      "byteSize": 16437340,
+      "localPath": "asset-vault/fonts/NotoSansCJKsc-Regular.otf",
+      "modifications": "Face #2 (NotoSansCJKsc-Regular) extraída sem alteração de glifos de NotoSansCJK-Regular.ttc para suporte direto em @font-face.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "cjk",
+        "zh-CN",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_cjk_jp_regular_v1",
+      "name": "Noto Sans CJK JP Regular (Japonês ja)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-cjk (https://github.com/notofonts/noto-cjk)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-cjk-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "8651a35aa3c6997a47c75bfa0e3a5847667775b6e207c55379e6da27439db270",
+      "byteSize": 16467712,
+      "localPath": "asset-vault/fonts/NotoSansCJKjp-Regular.otf",
+      "modifications": "Face #0 (NotoSansCJKjp-Regular) extraída sem alteração de glifos de NotoSansCJK-Regular.ttc para suporte direto em @font-face.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "cjk",
+        "ja",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_sans_cjk_kr_regular_v1",
+      "name": "Noto Sans CJK KR Regular (Coreano ko)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-cjk (https://github.com/notofonts/noto-cjk)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-cjk-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "37b4568d3a1b9f799e6137d0da38d9245f54e84a29f6d9ebb791ea48b4c17229",
+      "byteSize": 16433088,
+      "localPath": "asset-vault/fonts/NotoSansCJKkr-Regular.otf",
+      "modifications": "Face #1 (NotoSansCJKkr-Regular) extraída sem alteração de glifos de NotoSansCJK-Regular.ttc para suporte direto em @font-face.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "cjk",
+        "ko",
+        "ofl-1.1"
+      ]
+    },
+    {
+      "assetId": "font_noto_mono_regular_v1",
+      "name": "Noto Mono Regular (HUD Timecode e Rótulos Táticos)",
+      "category": "font",
+      "origin": "licensed_local_package",
+      "author": "Google LLC / Noto Project Authors",
+      "sourceReference": "Ubuntu package fonts-noto-mono (https://github.com/googlei18n/noto-fonts)",
+      "licenseId": "OFL-1.1",
+      "licenseFile": "asset-vault/licenses/OFL-1.1-noto-core-copyright.txt",
+      "obtainedAt": "2026-11-29",
+      "version": "1.0.0",
+      "sha256": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+      "byteSize": 107848,
+      "localPath": "asset-vault/fonts/NotoMono-Regular.ttf",
+      "modifications": "Cópia íntegra sem modificação de /usr/share/fonts/truetype/noto/NotoMono-Regular.ttf.",
+      "usedInProjects": [
+        "BG001",
+        "BG003"
+      ],
+      "tags": [
+        "font",
+        "monospace",
+        "hud",
+        "ofl-1.1"
+      ]
+    }
+  ],
+  "languageFontBindings": [
+    {
+      "languageCode": "en",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "This door should not be here at 02:00 A.M."
+    },
+    {
+      "languageCode": "zh-CN",
+      "primaryFontAssetId": "font_noto_sans_cjk_sc_regular_v1",
+      "boldFontAssetId": null,
+      "direction": "ltr",
+      "scriptTag": "hani",
+      "lineBreakStrategy": "cjk_grapheme",
+      "validationSample": "这扇门不该出现在二楼走廊尽头。"
+    },
+    {
+      "languageCode": "hi",
+      "primaryFontAssetId": "font_noto_sans_devanagari_regular_v1",
+      "boldFontAssetId": "font_noto_sans_devanagari_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "deva",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "यह दरवाज़ा यहाँ बिल्कुल नहीं होना चाहिए।"
+    },
+    {
+      "languageCode": "ar",
+      "primaryFontAssetId": "font_noto_sans_arabic_regular_v1",
+      "boldFontAssetId": "font_noto_sans_arabic_bold_v1",
+      "direction": "rtl",
+      "scriptTag": "arab",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "هذا الباب لا ينبغي أن يكون هنا إطلاقاً."
+    },
+    {
+      "languageCode": "tr",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Bu kapı dün gece burada değildi, olmamalı."
+    },
+    {
+      "languageCode": "id",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Pintu ini seharusnya tidak ada di sini."
+    },
+    {
+      "languageCode": "vi",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Cánh cửa này lẽ ra không thể ở đây được."
+    },
+    {
+      "languageCode": "ja",
+      "primaryFontAssetId": "font_noto_sans_cjk_jp_regular_v1",
+      "boldFontAssetId": null,
+      "direction": "ltr",
+      "scriptTag": "kana",
+      "lineBreakStrategy": "cjk_grapheme",
+      "validationSample": "この扉はここにあるはずがない。"
+    },
+    {
+      "languageCode": "ko",
+      "primaryFontAssetId": "font_noto_sans_cjk_kr_regular_v1",
+      "boldFontAssetId": null,
+      "direction": "ltr",
+      "scriptTag": "hang",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "이 문은 여기에 있어서는 안 됩니다."
+    },
+    {
+      "languageCode": "th",
+      "primaryFontAssetId": "font_noto_sans_thai_regular_v1",
+      "boldFontAssetId": "font_noto_sans_thai_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "thai",
+      "lineBreakStrategy": "thai_cluster",
+      "validationSample": "ประตูบานนี้ไม่ควรอยู่ที่นี่เลย"
+    },
+    {
+      "languageCode": "pl",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Tych drzwi w ogóle nie powinno tu być."
+    },
+    {
+      "languageCode": "ru",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "cyrl",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Этой двери здесь быть не должно."
+    },
+    {
+      "languageCode": "de",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Diese Tür dürfte hier überhaupt nicht sein."
+    },
+    {
+      "languageCode": "fr",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Cette porte ne devrait pas être là ce soir."
+    },
+    {
+      "languageCode": "es-419",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Esta puerta no debería estar aquí jamás."
+    },
+    {
+      "languageCode": "pt-BR",
+      "primaryFontAssetId": "font_noto_sans_regular_v1",
+      "boldFontAssetId": "font_noto_sans_bold_v1",
+      "direction": "ltr",
+      "scriptTag": "latn",
+      "lineBreakStrategy": "space_delimited",
+      "validationSample": "Esta porta não deveria estar aqui agora."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 **Interactive Stories, Mysteries & Game Discoveries.**
 
-A **Branch Garden Video Factory** é uma fábrica local e determinística de produção audiovisual para vídeos verticais curtos (9:16), narrados em inglês por voz humana real, com **16 legendas simultâneas** e identidade visual inspirada nos videogames da era **PS1/32-bit** combinada com motion graphics 2D táticos.
+A **Branch Garden Video Factory** é uma fábrica local (utilizada pela IA generativa como o Antigravity, não é usado apenas pelo humano, e sim feito de forma colaborativa, principalmente a IA com praticamente todo o trabalho sabendo usar essa fábrica (NADA de usar Blender)) e determinística de produção audiovisual para vídeos verticais curtos (9:16), narrados em inglês por voz humana real, com **16 legendas simultâneas** e identidade visual inspirada nos videogames da era **PS1/32-bit** combinada com motion graphics 2D táticos.
 
 ---
 

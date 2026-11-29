@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BG001 · Treinador Privado de Pronúncia (Cena 1)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101018;
+      --panel: #191927;
+      --border: #34344a;
+      --accent: #f0c75e;
+      --text: #ececf4;
+      --muted: #a4a4bc;
+      --danger: #ff6b6b;
+      --ok: #6be6a8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .banner {
+      border: 1px solid var(--accent);
+      background: rgba(240, 199, 94, 0.08);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    select, button {
+      background: #252538;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #14141c;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .block {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .line {
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+    }
+    .en { font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .dir { font-family: monospace; font-size: 0.88rem; color: var(--accent); margin-top: 4px; }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+    .approx { color: var(--ok); font-weight: 600; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    audio { height: 32px; }
+    .filename { font-family: monospace; color: var(--accent); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BG001 — Treinador Privado de Pronúncia (Cena 1 · 20–30 s)</h1>
+    <div class="banner">
+      <strong>ESTUDO PRIVADO APENAS (D-009):</strong> Use este painel somente para ouvir o ritmo/pronúncia e ensaiar sem pressão.
+      A gravação real do vídeo deve ser feita com a sua voz humana no Samsung Galaxy A14, bloco por bloco.
+    </div>
+
+    <div class="controls">
+      <label>Voz do navegador (EN): <select id="voiceSelect"></select></label>
+      <label>Velocidade:
+        <select id="rateSelect">
+          <option value="0.72">0.72× (Estudo lento)</option>
+          <option value="0.88" selected>0.88× (Ritmo calmo recomendado)</option>
+          <option value="1.0">1.00× (Natural)</option>
+        </select>
+      </label>
+      <button type="button" id="stopBtn">Parar áudio</button>
+    </div>
+
+    <div id="blocks"></div>
+  </div>
+
+  <script>
+    const BLOCKS = [
+      {
+        blockId: "BG001_s01_b01",
+        takeHint: "BG001_s01_b01_take01.m4a",
+        title: "Bloco b01 — Casa e parada às 02:00 AM",
+        lines: [
+          {
+            id: "BG001_s01_l01",
+            en: "You know every room in your house.",
+            directed: "[SLOWER] You know [EMPHASIS: every] room in your house. [PAUSE]",
+            pt: "Você conhece cada cômodo da sua casa.",
+            groups: "You know every room / in your house.",
+            approx: "iu NÔU ÉV-ri RUM / in iór RÁUS",
+            tip: "every = 2 sílabas (ÉV-ri); house termina em SS surdo (RÁUS); room fecha os lábios no M.",
+            wav: "audio/BG001_s01_l01.wav"
+          },
+          {
+            id: "BG001_s01_l02",
+            en: "But tonight, at two A.M., you stop in the hall.",
+            directed: "But tonight, [PAUSE] at [EMPHASIS: two] A.M., you stop in the hall. [PAUSE]",
+            pt: "Mas esta noite, às duas da manhã, você para no corredor.",
+            groups: "But tonight, / at two A.M., / you stop in the hall.",
+            approx: "bât tchu-NÁIT, / ét TU EI-ÉM, / iu STÓP in dâ RÓL",
+            tip: "stop sem 'i' antes nem depois (ssss-TÓP); hall com língua no céu da boca no L final.",
+            wav: "audio/BG001_s01_l02.wav"
+          }
+        ]
+      },
+      {
+        blockId: "BG001_s01_b02",
+        takeHint: "BG001_s01_b02_take01.m4a",
+        title: "Bloco b02 — A porta nova no segundo andar",
+        lines: [
+          {
+            id: "BG001_s01_l03",
+            en: "There is a new door on the second floor.",
+            directed: "There is a [EMPHASIS: new] door on the second floor. [PAUSE]",
+            pt: "Há uma porta nova no segundo andar.",
+            groups: "There is a new door / on the second floor.",
+            approx: "dér iz â NIU DÓR / ón dâ SÉ-kând FLÓR",
+            tip: "Respire de leve depois de door; apoie NEW DOOR e SEC-ond FLOOR.",
+            wav: "audio/BG001_s01_l03.wav"
+          },
+          {
+            id: "BG001_s01_l04",
+            en: "That door was not here yesterday.",
+            directed: "[LOWER] That door was [EMPHASIS: not] here yesterday. [PAUSE]",
+            pt: "Essa porta não estava aqui ontem.",
+            groups: "That door / was not here / yesterday.",
+            approx: "DÉT dór / uóz NÓT rír / IÉS-ter-dei",
+            tip: "not seco (NÓT, sem 'nótchi'); here com sopro suave (RÍR).",
+            wav: "audio/BG001_s01_l04.wav"
+          }
+        ]
+      },
+      {
+        blockId: "BG001_s01_b03",
+        takeHint: "BG001_s01_b03_take01.m4a",
+        title: "Bloco b03 — A planta da casa",
+        lines: [
+          {
+            id: "BG001_s01_l05",
+            en: "Now look at the house plan.",
+            directed: "[FASTER] Now [EMPHASIS: look] at the house plan. [PAUSE]",
+            pt: "Agora olhe para a planta da casa.",
+            groups: "Now look / at the house plan.",
+            approx: "náu LUK / ét dâ RÁUS PLÉN",
+            tip: "look curto (LUK); plan termina fechando a língua no N (PLÉN, não 'plã').",
+            wav: "audio/BG001_s01_l05.wav"
+          },
+          {
+            id: "BG001_s01_l06",
+            en: "Behind that wall, there is no room.",
+            directed: "[SLOWER] Behind that wall, [PAUSE] there is [EMPHASIS: no] room. [PAUSE]",
+            pt: "Atrás daquela parede, não existe cômodo.",
+            groups: "Behind that wall, / there is no room.",
+            approx: "bi-RÁIND dét UÓL, / dér iz NÔU RUM",
+            tip: "wall termina com L no céu da boca (UÓL); destaque NO antes de room.",
+            wav: "audio/BG001_s01_l06.wav"
+          }
+        ]
+      },
+      {
+        blockId: "BG001_s01_b04",
+        takeHint: "BG001_s01_b04_take01.m4a",
+        title: "Bloco b04 — Ar vazio e frase final do gancho",
+        lines: [
+          {
+            id: "BG001_s01_l07",
+            en: "There is only empty air above the yard.",
+            directed: "There is only [EMPHASIS: empty] air above the yard. [PAUSE]",
+            pt: "Existe apenas ar vazio acima do quintal.",
+            groups: "There is only empty air / above the yard.",
+            approx: "dér iz ÔUN-li ÉMP-ti ÉR / â-BÂV dâ IÁRD",
+            tip: "above termina no V suave (â-BÂV, sem 'abôvi'); yard começa com som de I (IÁRD).",
+            wav: "audio/BG001_s01_l07.wav"
+          },
+          {
+            id: "BG001_s01_l08",
+            en: "This door should not be here.",
+            directed: "[LOWER] [SLOWER] This door should [EMPHASIS: not] be here. [PAUSE]",
+            pt: "Esta porta não deveria estar aqui.",
+            groups: "This door / should not / be here.",
+            approx: "DÍS dór / CHUD NÓT / bi RÍR",
+            tip: "O L de should é 100% mudo (CHUD); separe bem CHUD · NÓT · bi RÍR.",
+            wav: "audio/BG001_s01_l08.wav"
+          }
+        ]
+      }
+    ];
+
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSelect = document.getElementById("rateSelect");
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+      voiceSelect.innerHTML = "";
+      if (voices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Padrão do navegador (en-US)";
+        voiceSelect.appendChild(opt);
+        return;
+      }
+      voices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Síntese local não disponível neste navegador; use o player WAV offline ao lado.");
+        return;
+      }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = Number(rateSelect.value || 0.88);
+      const voices = speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+      const chosen = voices[Number(voiceSelect.value)];
+      if (chosen) u.voice = chosen;
+      speechSynthesis.speak(u);
+    }
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    });
+
+    const container = document.getElementById("blocks");
+    BLOCKS.forEach((block) => {
+      const div = document.createElement("div");
+      div.className = "block";
+      div.innerHTML = `
+        <div class="block-header">
+          <div>
+            <strong>${block.title}</strong>
+            <div class="filename">Arquivo alvo no A14: ${block.takeHint}</div>
+          </div>
+          <button class="primary" type="button">Ouvir bloco inteiro</button>
+        </div>
+      `;
+      div.querySelector("button.primary").addEventListener("click", () => {
+        speakText(block.lines.map((l) => l.en).join(" ... "));
+      });
+
+      block.lines.forEach((line) => {
+        const l = document.createElement("div");
+        l.className = "line";
+        l.innerHTML = `
+          <div class="en">${line.en}</div>
+          <div class="dir">${line.directed}</div>
+          <div class="meta"><strong>PT-BR:</strong> ${line.pt}</div>
+          <div class="meta"><strong>Grupos:</strong> ${line.groups} · <strong>Aproximação:</strong> <span class="approx">${line.approx}</span></div>
+          <div class="meta"><strong>Atenção:</strong> ${line.tip}</div>
+          <div class="btn-row">
+            <button type="button" class="speak-btn">Ouvir frase (Navegador)</button>
+            <audio controls preload="none" src="${line.wav}" title="WAV offline local (gere com node scripts/generate-study-audio.mjs)"></audio>
+          </div>
+        `;
+        l.querySelector(".speak-btn").addEventListener("click", () => speakText(line.en));
+        div.appendChild(l);
+      });
+
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
+

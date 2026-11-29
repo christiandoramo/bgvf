@@ -1,35 +1,32 @@
 ---
-id: SPRINT-3
+id: SPRINT-4
 priority: 1
 tags:
-  - fase-3
-  - motor-2d
+  - fase-4
+  - ps1-3d
+  - threejs
   - remotion
-  - cli
   - determinismo
 ---
 #### Detalhes
 
-**Objetivo**: Construir a base determinística da engine em Remotion (9:16), os contratos de dados em Zod (`BeatManifest`), a CLI operacional e a biblioteca de componentes SVG/React (*Tactical Motion Graphics 2D*), validando a geração de um MP4 vertical a partir de um manifesto sem edição manual de código.
+**Objetivo**: Construir o motor 3D procedural com estética PS1/32-bit integrado diretamente ao Remotion (`@remotion/three`), garantindo atuação legível via controladores matemáticos, presets de câmera/iluminação e renderização 100% determinística em conjunto com os beats 2D.
 
 #### Tasks
 
-- [ ] **Task 1: Composição Remotion 9:16 e Schemas Zod**
-	- [ ] Configurar a composição principal 1080×1920 @ 30 FPS em `apps/renderer/`.
-	- [ ] Criar os schemas Zod em `packages/schemas/` para configuração de projeto e `BeatManifest` (validando `startFrame`/`endFrame`, IDs, modos e referências).
-	- [ ] Escrever testes unitários em Vitest para garantir rejeição de manifestos inválidos ou com sobreposição indevida de frames.
-- [ ] **Task 2: Implementação da CLI local**
-	- [ ] Criar os comandos base em `scripts/`: `doctor` (checagem de ambiente), `new` (scaffold de projeto) e `validate` (validação de schema e integridade).
-	- [ ] Implementar os comandos de visualização e exportação: `preview`, `stills`, `render-draft`, `render-final` e `package`.
-- [ ] **Task 3: Timeline determinística e pré-carregamento**
-	- [ ] Implementar o resolvedor de timeline por frames (`useCurrentFrame()` / `useVideoConfig()`), garantindo ausência total de `Math.random()`, `Date.now()` ou timers.
-	- [ ] Implementar pré-carregamento local de fontes, imagens e mídias (sem dependência de CDN durante o render).
-	- [ ] Configurar timecode e seeds pseudoaleatórias fixas derivadas do ID do beat/asset.
-- [ ] **Task 4: Componentes Tactical 2D / SVG (`packages/components-2d/`)**
-	- [ ] Implementar elementos base: títulos, painéis, barra de progresso e cartões.
-	- [ ] Implementar `CutawayFloorplan` (planta baixa/corte transversal parametrizado por dados).
-	- [ ] Implementar `RuleCard`, `RuleProgressDots`, `KineticCounter`, `ClueDiagram` e `TapeHeaderHUD` (com timecode por frame).
-- [ ] **Task 5: Gate de validação da Fase 3 (Determinismo 2D)**
-	- [ ] Criar um manifesto 2D de teste exercitando os componentes criados.
-	- [ ] Executar renderizações repetidas e *seek* aleatório de frames para comprovar determinismo absoluto.
-	- [ ] Confirmar que o manifesto válido gera o MP4 vertical final sem necessidade de alterar manualmente os componentes React.
+- [ ] **Task 1: Integração `@remotion/three` e carregamento de assets GLB**
+	- [ ] Integrar Three.js, React Three Fiber e `@remotion/three` via `ThreeCanvas` com `width` e `height` explícitos.
+	- [ ] Implementar loader determinístico de modelos `GLB` locais (sem CDN) com validação de materiais e texturas low-poly.
+	- [ ] Garantir controle de tempo absoluto para animações exportadas do Blender (ex.: `AnimationMixer.setTime()` baseado em `useCurrentFrame()`), proibindo o uso de `useFrame()` para ditar a imagem final.
+- [ ] **Task 2: Módulos de PS1 Puppetry Procedural (`packages/components-3d/` e `packages/animations/`)**
+	- [ ] Implementar `FirstPersonRig` (mãos/braços presos à câmera) com as 4 poses reutilizáveis: `empty`, `hold_phone`, `hold_flashlight` e `push_door`.
+	- [ ] Implementar `FaceSwapPlane` (plano facial pixelado por índice) com os estados: `neutral`, `wide_eyes`, `fear`, `uncanny_smile` e `wide_mouth`.
+	- [ ] Implementar ações procedurais matemáticas: `idleBreath`, `headTrack(target)`, `walkBob` (quantizado em stepped frames, 12–15 FPS visuais dentro do master de 30 FPS) e `uncannyStretch`.
+- [ ] **Task 3: Presets de Câmera e Iluminação (`packages/scene-presets/`)**
+	- [ ] Implementar presets de câmera controlados por frame: `static_tension`, `slow_dolly_in`, `whip_pan`, `handheld_run` e `peek_slat`.
+	- [ ] Implementar presets de luz e ambiente: `hallway_night`, `door_underlight`, `flashlight_cone`, `emergency_red` e `cctv_feed` (tratamento 4:3 em 320×240, nearest-neighbor e scanlines composto na área central).
+- [ ] **Task 4: Integração híbrida (2D + 3D na mesma Composition)**
+	- [ ] Conectar o `story-engine` para alternar e sobrepor beats `ps1_3d` e `tactical_2d` (como `OnomatopoeiaBadge`, `DiegeticPhone` e `TapeHeaderHUD`) na mesma timeline do Remotion.
+- [ ] **Task 5: Gate de validação da Fase 4 (Determinismo 3D)**
+	- [ ] Montar uma cena de teste de 10 segundos combinando POV (`FirstPersonRig`), personagem com `FaceSwapPlane`, interação e transição 2D/3D.
+	- [ ] Renderizar frames fora de ordem e em execuções repetidas para comprovar ausência de divergência visual e zero dependência de simulação em tempo real.

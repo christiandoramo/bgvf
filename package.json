@@ -1,0 +1,49 @@
+{
+  "name": "branch-garden-video-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": ">=26.13.0 <27.0.0",
+    "npm": "12.2.3"
+  },
+  "scripts": {
+    "setup": "npm run doctor && npm install && npx remotion browser ensure",
+    "dev": "remotion studio apps/renderer/src/index.ts",
+    "render:smoke": "remotion render apps/renderer/src/index.ts FactorySmokeTest out/smoke-test.mp4 --codec=h264",
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:smoke": "node scripts/verify-video.mjs out/smoke-test.mp4",
+    "verify": "npm run doctor && npm run typecheck && npm test && npm run render:smoke && npm run verify:smoke",
+    "voice:study": "node scripts/generate-study-audio.mjs",
+    "voice:process": "node scripts/voice-process.mjs",
+    "voice:inspect": "node scripts/voice-inspect.mjs",
+    "assets:build": "node scripts/build-textures-and-svg.mjs && node scripts/build-3d-assets.mjs && node scripts/build-audio-assets.mjs && node scripts/build-font-assets.mjs && node scripts/build-asset-registry.mjs",
+    "assets:validate": "node scripts/validate-assets.mjs",
+    "cli": "node scripts/cli.mjs",
+    "verify:2d": "node scripts/verify-determinism-2d.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/three": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
