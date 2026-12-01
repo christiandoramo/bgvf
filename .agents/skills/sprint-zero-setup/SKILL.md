@@ -7,11 +7,11 @@ description: Configura o ambiente local Branch Garden Video Factory, fixa depend
 
 ## Objetivo
 
-Concluir a Sprint 0 conforme `docs/SPRINT-0.md`, sem iniciar a produção editorial do BG001 e sem adiantar funcionalidades fora do escopo.
+Concluir a Sprint 0 conforme `docs/sprints/SPRINT-0.md`, sem iniciar a produção editorial do BG001 e sem adiantar funcionalidades fora do escopo.
 
 ## Procedimento
 
-1. Ler `AGENTS.md`, `GEMINI.md`, `docs/DECISIONS.md`, `docs/SPRINT-0.md`, `docs/STACK.md` e os arquivos de origem relevantes.
+1. Ler `AGENTS.md`, `GEMINI.md`, `docs/architecture/DECISIONS.md`, `docs/sprints/SPRINT-0.md` e `docs/architecture/STACK.md`.
 2. Inspecionar a raiz, o Git, o sistema operacional, `node --version`, `npm --version`, `ffmpeg -version` e `ffprobe -version`.
 3. Se já houver código, comparar antes de editar. Preservar o conteúdo do usuário. Não sobrescrever configuração existente sem diff e justificativa.
 4. Conferir Node.js 26.13.x LTS. Se ausente, preferir um gerenciador de versões já instalado. Não substituir Node globalmente sem autorização; documentar o procedimento se exigir ação do usuário.
@@ -20,7 +20,7 @@ Concluir a Sprint 0 conforme `docs/SPRINT-0.md`, sem iniciar a produção editor
 7. Baixar o browser compatível do Remotion com `npx remotion browser ensure`.
 8. Executar `npm run doctor`, `npm run typecheck`, `npm test`, `npm run render:smoke` e `npm run verify:smoke`.
 9. Abrir Remotion Studio com `npm run dev` e verificar que `FactorySmokeTest` aparece; encerrar o processo de forma limpa.
-10. Atualizar `docs/SPRINT-0.md` somente com checkboxes realmente comprovados e salvar relatório em `docs/reports/SPRINT-0-REPORT.md`.
+10. Atualizar `docs/sprints/SPRINT-0.md` somente com checkboxes realmente comprovados e salvar relatório em `docs/reports/SPRINT-0-REPORT.md`.
 
 ## Não fazer
 

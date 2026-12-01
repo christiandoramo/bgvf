@@ -12,7 +12,7 @@ import {
 
 const sampleManifestPath = resolve(
   process.cwd(),
-  "projects/BG001/voice-manifest.sample.json",
+  "projects/BG001/manifests/voice-manifest.sample.json",
 );
 const sampleManifestRaw = JSON.parse(
   readFileSync(sampleManifestPath, "utf8"),

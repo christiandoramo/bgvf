@@ -11,6 +11,7 @@ import { spawnSync } from "node:child_process";
 import process from "node:process";
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
+import { webpackOverride } from "../apps/renderer/webpack-override.mjs";
 import { AssetRegistrySchema } from "../packages/schemas/src/asset-registry.ts";
 import { BeatManifestSchema } from "../packages/schemas/src/beat-manifest.ts";
 import { ALL_LANGUAGE_CODES } from "../packages/schemas/src/video-spec.ts";
@@ -44,14 +45,16 @@ function resolveManifestPath(targetArg) {
     return direct;
   }
   const candidates = [
+    resolve(root, "projects", targetArg, "manifests", "episode.manifest.json"),
     resolve(root, "projects", targetArg, "manifest.json"),
-    resolve(root, "projects", targetArg, "manifest.tactical2d-gate.json"),
+    resolve(root, "projects", targetArg, "manifests", "validation-3d-hybrid.manifest.json"),
+    resolve(root, "projects", targetArg, "manifests", "validation-2d.manifest.json"),
   ];
   for (const c of candidates) {
     if (existsSync(c)) return c;
   }
   console.error(
-    `Manifesto não encontrado para '${targetArg}'. Esperado em projects/${targetArg}/manifest.json.`,
+    `Manifesto não encontrado para '${targetArg}'. Esperado em projects/${targetArg}/manifests/.`,
   );
   process.exit(1);
 }
@@ -99,6 +102,9 @@ function loadAndValidateManifest(manifestPath) {
     }
     if (beat.ps13d) {
       referencedIds.add(beat.ps13d.environmentAssetId);
+      for (const actor of beat.ps13d.actors) {
+        referencedIds.add(actor.modelAssetId);
+      }
     }
   }
 
@@ -199,8 +205,8 @@ const { positional, flags } = parseFlags(restArgs);
 
 switch (subcommand) {
   case "doctor": {
-    runSubprocess("node", ["scripts/doctor.mjs"]);
-    runSubprocess("node", ["scripts/validate-assets.mjs"]);
+    runSubprocess("node", ["scripts/env/doctor.mjs"]);
+    runSubprocess("node", ["scripts/assets/validate.mjs"]);
     break;
   }
 
@@ -214,8 +220,8 @@ switch (subcommand) {
       flags.template === "BG-150-PUZZLE" ? "BG-150-PUZZLE" : "BG-150-STORY";
     const scope = flags.scope === "validation_2d" ? "validation_2d" : "episode";
     const durationInFrames = scope === "episode" ? 2700 : 300;
-    const projectDir = resolve(root, "projects", projectId);
-    const outManifest = join(projectDir, "manifest.json");
+    const manifestsDir = resolve(root, "projects", projectId, "manifests");
+    const outManifest = join(manifestsDir, "episode.manifest.json");
 
     if (existsSync(outManifest) && !flags.force) {
       console.error(
@@ -281,7 +287,7 @@ switch (subcommand) {
       ],
     });
 
-    mkdirSync(projectDir, { recursive: true });
+    mkdirSync(manifestsDir, { recursive: true });
     writeFileSync(outManifest, `${JSON.stringify(starter, null, 2)}\n`, "utf8");
     console.log(`[OK] Projeto inicializado em ${relative(root, outManifest)}`);
     break;
@@ -334,12 +340,14 @@ switch (subcommand) {
       : manifest.beats.map((b) => Math.floor((b.startFrame + b.endFrame) / 2));
 
     console.log(`Empacotando bundle Remotion para extrair ${framesToRender.length} still(s)...`);
-    const serveUrl = await bundle({ entryPoint });
+    const serveUrl = await bundle({ entryPoint, webpackOverride });
     const inputProps = { manifest };
+    const chromiumOptions = { gl: "swangle" };
     const composition = await selectComposition({
       serveUrl,
       id: "Bg150Video",
       inputProps,
+      chromiumOptions,
     });
 
     const generatedPngs = [];
@@ -353,6 +361,7 @@ switch (subcommand) {
         frame: f,
         inputProps,
         imageFormat: "png",
+        chromiumOptions,
       });
       generatedPngs.push(pngPath);
 

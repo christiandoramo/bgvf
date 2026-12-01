@@ -35,5 +35,5 @@ Durante a inspeção visual dos stills extraídos na primeira passagem (`out/BG0
 
 ## 4. Status Final da Sprint 3
 
-**APROVADA** — O motor 2D determinístico, os contratos `BeatManifest`, a CLI completa e os 16 idiomas simultâneos operam sem edição manual de componentes React e sem dependência de rede/CDN. A revisão estética/humana do preview permanece agendada na Task 4 de [SPRINT-5.md](file:///home/christiandoramo/projects/bgvf/docs/SPRINT-5.md).
+**APROVADA** — O motor 2D determinístico, os contratos `BeatManifest`, a CLI completa e os 16 idiomas simultâneos operam sem edição manual de componentes React e sem dependência de rede/CDN. A revisão estética/humana do preview permanece agendada na Task 4 de [SPRINT-4.5.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-4.5.md).
 

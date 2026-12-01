@@ -5,7 +5,7 @@ import {
   type BeatManifest,
 } from "../../../packages/schemas/src/beat-manifest.ts";
 import { BG_150_SPEC, SMOKE_TEST_SPEC } from "../../../packages/schemas/src/video-spec.ts";
-import defaultGateManifestJson from "../../../projects/BG001/manifest.tactical2d-gate.json";
+import defaultGateManifestJson from "../../../projects/BG001/manifests/validation-3d-hybrid.manifest.json";
 import { Bg150Composition, type Bg150CompositionProps } from "./Bg150Composition.tsx";
 import { FactorySmokeTest } from "./FactorySmokeTest.tsx";
 

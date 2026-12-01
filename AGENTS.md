@@ -12,20 +12,19 @@ Não amplie a meta para um lote de vídeos, uma plataforma de publicação, uma 
 
 ## Fonte de verdade
 
-Antes de qualquer alteração estrutural, leia `docs/DECISIONS.md`, `docs/SPRINT-0.md` e `docs/STACK.md`. Em caso de conflito, siga `docs/DECISIONS.md` e registre a resolução. As cópias em `docs/source/` são fontes originais e não devem ser sobrescritas.
+Antes de qualquer alteração estrutural, leia `docs/README.md`, `docs/architecture/DECISIONS.md` e `docs/architecture/STACK.md`. Em caso de conflito, siga `docs/architecture/DECISIONS.md` e registre a resolução.
 
 ## Limites de produto
 
 - Formato oficial: `BG-150`, 9:16, 1080×1920, 30 FPS, 90–150 segundos.
-- 16 idiomas simultâneos, conforme `docs/LANGUAGE_SPEC.md`.
-- Remotion é o único motor de composição/render. Three.js/R3F é integrado dentro dele; React/SVG atende o 2D.
+- 16 idiomas simultâneos, conforme `docs/specs/LANGUAGE_SPEC.md`.
+- Remotion é o único motor de composição/render. Three.js/R3F é integrado dentro dele (`@remotion/three`); React/SVG atende o 2D.
 - Toda animação final é determinística e derivada do frame atual.
 - Narração final é a voz humana real do criador, em inglês. Não usar TTS, clonagem, dublagem automática ou serviços de voz.
 - Não criar assets de vídeo que não sejam necessários aos dois vídeos de prova.
 - `asset-vault/` é destinado apenas aos recursos desta produção audiovisual. Não adicionar plano de integração ou reaproveitamento em jogos.
 - Não construir ferramentas de publicação, distribuição ou analytics.
-- A fábrica é operada principalmente pela IA, em colaboração com o criador. Prefira fluxos executáveis por código e linha de comando; não torne ferramentas gráficas (ex.: Blender) requisito sem decisão registrada em `docs/DECISIONS.md`.
-- `docs/branch-garden-antigravity-kit/` e `docs/exemplo motion-studio-pack/` são apenas referência; não importe código deles no build, testes ou render.
+- A fábrica é operada principalmente pela IA, em colaboração com o criador. Prefira fluxos executáveis por código e linha de comando; não torne ferramentas gráficas (ex.: Blender) requisito sem decisão registrada em `docs/architecture/DECISIONS.md`.
 
 ## Política de custo e segurança
 
@@ -37,7 +36,7 @@ Antes de qualquer alteração estrutural, leia `docs/DECISIONS.md`, `docs/SPRINT
 
 ## Disciplina de engenharia
 
-- Use versões exatas de `docs/STACK.md` e `package.json`. Não usar `latest`, `*`, `^` ou `~` em dependências diretas.
+- Use versões exatas de `docs/architecture/STACK.md` e `package.json`. Não usar `latest`, `*`, `^` ou `~` em dependências diretas.
 - Remotion e todos os pacotes `@remotion/*` devem permanecer na mesma versão exata.
 - Não adicionar uma segunda engine de renderização (Canvas/Playwright como renderizador, editor de vídeo paralelo ou serviço online).
 - Faça mudanças pequenas, teste cada etapa e informe comandos executados e resultados reais.

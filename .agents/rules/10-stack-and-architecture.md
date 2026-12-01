@@ -5,7 +5,7 @@ description: Apply when installing packages, changing TypeScript/React/Remotion 
 
 # Stack e arquitetura
 
-- Siga `docs/STACK.md` e as versões exatas declaradas em `package.json`.
+- Siga `docs/architecture/STACK.md` e as versões exatas declaradas em `package.json`.
 - Não use tags `latest`, dependências sem versão, curingas, ranges `^` ou `~` para dependências diretas.
 - Não altere versão de Node, npm, React, Remotion, Three.js, R3F, TypeScript, Zod, Vite ou Vitest sem um registro de decisão e justificativa de compatibilidade.
 - `remotion`, `@remotion/cli`, `@remotion/renderer` e `@remotion/three` devem ter exatamente a mesma versão.

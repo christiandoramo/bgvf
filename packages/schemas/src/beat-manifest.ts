@@ -3,7 +3,11 @@ import { ASSET_ID_REGEX } from "./asset-registry.ts";
 import { ALL_LANGUAGE_CODES, BG_150_SPEC } from "./video-spec.ts";
 
 export const TEMPLATE_IDS = ["BG-150-STORY", "BG-150-PUZZLE"] as const;
-export const MANIFEST_SCOPES = ["episode", "validation_2d"] as const;
+export const MANIFEST_SCOPES = [
+  "episode",
+  "validation_2d",
+  "validation_3d_hybrid",
+] as const;
 export const VISUAL_MODES = ["tactical_2d", "ps1_3d"] as const;
 export const BEAT_ID_REGEX = /^[a-z0-9]+(?:_[a-z0-9]+)+$/;
 export const CUE_ID_REGEX = /^[a-z0-9]+(?:_[a-z0-9]+)+$/;
@@ -121,25 +125,107 @@ export const Tactical2DPayloadSchema = z.discriminatedUnion("component", [
   ClueDiagramPayloadSchema,
 ]);
 
-// --- PS1 3D Placeholder Payload (implemented in Sprint 4) ---
+// --- Hybrid 2D Diegetic Overlays (OnomatopoeiaBadge & DiegeticPhone) ---
+
+export const OnomatopoeiaOverlaySchema = z.object({
+  type: z.literal("onomatopoeia"),
+  text: DiegeticTriggerSchema,
+  tone: z.enum(["amber", "crimson", "moss"]).default("crimson"),
+  anchorX: z.number().min(10).max(90).default(50),
+  anchorY: z.number().min(12).max(88).default(38),
+  startOffsetFrame: z.number().int().min(0).default(0),
+  durationInFrames: z.number().int().min(6).default(45),
+});
+
+export const DiegeticPhoneOverlaySchema = z.object({
+  type: z.literal("diegetic_phone"),
+  header: DiegeticTriggerSchema,
+  alertText: DiegeticTriggerSchema,
+  tone: z.enum(["amber", "crimson"]).default("crimson"),
+  vibrate: z.boolean().default(true),
+  startOffsetFrame: z.number().int().min(0).default(0),
+  durationInFrames: z.number().int().min(12).default(60),
+});
+
+export const DiegeticOverlay2DSchema = z.discriminatedUnion("type", [
+  OnomatopoeiaOverlaySchema,
+  DiegeticPhoneOverlaySchema,
+]);
+
+// --- PS1 3D Procedural Stage Payload ---
+
+export const FACE_SWAP_STATES = [
+  "neutral",
+  "wide_eyes",
+  "fear",
+  "uncanny_smile",
+  "wide_mouth",
+] as const;
+
+export const CAMERA_PRESETS = [
+  "static_tension",
+  "slow_dolly_in",
+  "whip_pan",
+  "handheld_run",
+  "peek_slat",
+] as const;
+
+export const LIGHTING_PRESETS = [
+  "hallway_night",
+  "door_underlight",
+  "flashlight_cone",
+  "emergency_red",
+  "cctv_feed",
+] as const;
+
+export const POV_HAND_POSES = [
+  "empty",
+  "hold_phone",
+  "hold_flashlight",
+  "push_door",
+] as const;
+
+const Vec3Schema = z.tuple([z.number(), z.number(), z.number()]);
+
+export const Ps1ActorSchema = z.object({
+  actorId: z.string().trim().min(1),
+  modelAssetId: z.string().regex(ASSET_ID_REGEX).default("char_mascot_bg_v1"),
+  position: Vec3Schema,
+  rotationYDeg: z.number().min(-360).max(360).default(0),
+  faceState: z.enum(FACE_SWAP_STATES).default("neutral"),
+  idleBreath: z.boolean().default(true),
+  headTrackTarget: z.union([z.literal("camera"), z.literal("door"), Vec3Schema]).optional(),
+  walkBob: z
+    .object({
+      deltaZ: z.number().min(-5).max(5).default(0),
+      visualFps: z.number().int().min(8).max(20).default(12),
+    })
+    .optional(),
+  uncannyStretch: z
+    .object({
+      startOffsetFrame: z.number().int().min(0).default(0),
+      endOffsetFrame: z.number().int().min(1).default(45),
+      maxScaleY: z.number().min(1.0).max(2.2).default(1.38),
+    })
+    .optional(),
+});
 
 export const Ps13DPayloadSchema = z.object({
   environmentAssetId: z.string().regex(ASSET_ID_REGEX),
-  cameraPreset: z.enum([
-    "static_tension",
-    "slow_dolly_in",
-    "whip_pan",
-    "handheld_run",
-    "peek_slat",
-  ]),
-  lightingPreset: z.enum([
-    "hallway_night",
-    "door_underlight",
-    "flashlight_cone",
-    "emergency_red",
-    "cctv_feed",
-  ]),
-  povHands: z.enum(["empty", "hold_phone", "hold_flashlight", "push_door"]).default("empty"),
+  sceneVariant: z
+    .enum(["hallway_anomaly", "closet_hideout", "exterior_yard"])
+    .default("hallway_anomaly"),
+  cameraPreset: z.enum(CAMERA_PRESETS),
+  lightingPreset: z.enum(LIGHTING_PRESETS),
+  povHands: z.enum(POV_HAND_POSES).default("empty"),
+  doorOpenRange: z
+    .tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
+    .default([0, 0]),
+  knobTurnDegRange: z
+    .tuple([z.number().min(-180).max(180), z.number().min(-180).max(180)])
+    .default([0, 0]),
+  showClueKeyOnFloor: z.boolean().default(false),
+  actors: z.array(Ps1ActorSchema).default([]),
 });
 
 export const BeatEntrySchema = z
@@ -150,6 +236,7 @@ export const BeatEntrySchema = z
     endFrame: z.number().int().min(1),
     hud: TapeHudConfigSchema,
     sfxCues: z.array(SfxCueSchema).default([]),
+    overlay2d: DiegeticOverlay2DSchema.optional(),
     tactical2d: Tactical2DPayloadSchema.optional(),
     ps13d: Ps13DPayloadSchema.optional(),
   })

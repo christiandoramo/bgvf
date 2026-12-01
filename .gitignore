@@ -24,3 +24,20 @@ voice-recordings/processed/*
 # Áudios sintéticos locais apenas para estudo privado de pronúncia (nunca entram em render ou Git).
 projects/*/study-only/audio/*
 !projects/*/study-only/audio/.gitkeep
+
+# Arquivos pesados (guardado no google drive)
+*.mp4
+*.m4a
+*.wav
+*.mp3
+*.ogg
+*.png
+*.jpeg
+*.jpg
+*.gif
+*.bin
+*.gltf
+*.glb
+*.obj
+*.fbx
+*.mtl

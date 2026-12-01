@@ -1,6 +1,6 @@
 # Asset Vault — Biblioteca Local de Produção Audiovisual
 
-Biblioteca local versionada exclusivamente para as duas produções de prova de M0 (`BG001` e `BG003`), conforme `docs/ASSET_POLICY.md` e `docs/DECISIONS.md` (`D-011`, `D-019`).
+Biblioteca local versionada exclusivamente para as duas produções de prova de M0 (`BG001` e `BG003`), conforme `docs/specs/ASSET_POLICY.md` e `docs/architecture/DECISIONS.md` (`D-011`, `D-019`).
 
 ## Estrutura oficial
 

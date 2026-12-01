@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "title": "The Door That Shouldn't Exist — 10s Hybrid PS1 3D + 2D Gate",
+  "template": "BG-150-STORY",
+  "scope": "validation_3d_hybrid",
+  "format": "BG-150",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 300,
+  "showMascotBadge": true,
+  "audio": {
+    "musicAssetId": "mus_mystery_ps1_drone_loop_v1",
+    "musicVolume": 0.24,
+    "narrationClips": []
+  },
+  "beats": [
+    {
+      "beatId": "b01_pov_flashlight_hall",
+      "mode": "ps1_3d",
+      "startFrame": 0,
+      "endFrame": 60,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "02:00 AM",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 2, "volume": 0.6 },
+        { "assetId": "sfx_footstep_wood_01", "offsetFrame": 22, "volume": 0.55 }
+      ],
+      "overlay2d": {
+        "type": "diegetic_phone",
+        "header": "PHONE • 2F",
+        "alertText": "NO SIGNAL",
+        "tone": "crimson",
+        "vibrate": true,
+        "startOffsetFrame": 8,
+        "durationInFrames": 48
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "slow_dolly_in",
+        "lightingPreset": "flashlight_cone",
+        "povHands": "hold_flashlight",
+        "doorOpenRange": [0, 0],
+        "knobTurnDegRange": [0, 0],
+        "showClueKeyOnFloor": true,
+        "actors": []
+      }
+    },
+    {
+      "beatId": "b02_tactical_floorplan_cut",
+      "mode": "tactical_2d",
+      "startFrame": 60,
+      "endFrame": 120,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "HOUSE PLAN",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_door_knock_three_01", "offsetFrame": 6, "volume": 0.65 }
+      ],
+      "overlay2d": {
+        "type": "onomatopoeia",
+        "text": "KNOCK",
+        "tone": "crimson",
+        "anchorX": 74,
+        "anchorY": 24,
+        "startOffsetFrame": 8,
+        "durationInFrames": 44
+      },
+      "tactical2d": {
+        "component": "cutaway_floorplan",
+        "floorLabel": "2ND FLOOR PLAN",
+        "rooms": [
+          { "id": "void_zone", "label": "EMPTY AIR", "x": 28, "y": 8, "width": 44, "height": 22, "variant": "void_air" },
+          { "id": "hallway_2f", "label": "HALL", "x": 36, "y": 30, "width": 28, "height": 58, "variant": "corridor" },
+          { "id": "closet_right", "label": "CLOSET", "x": 64, "y": 44, "width": 24, "height": 30, "variant": "normal" }
+        ],
+        "markers": [
+          { "id": "mk_you", "role": "protagonist", "x": 50, "y": 68, "rotationDeg": 0, "label": "YOU" },
+          { "id": "mk_door", "role": "door_anomaly", "x": 50, "y": 30, "rotationDeg": 0, "label": "DOOR" }
+        ],
+        "pathPoints": [
+          [50, 78],
+          [50, 38]
+        ]
+      }
+    },
+    {
+      "beatId": "b03_pov_push_door_underlight",
+      "mode": "ps1_3d",
+      "startFrame": 120,
+      "endFrame": 180,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "UNDERLIGHT",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_door_creak_01", "offsetFrame": 6, "volume": 0.6 }
+      ],
+      "overlay2d": {
+        "type": "onomatopoeia",
+        "text": "CREAK",
+        "tone": "amber",
+        "anchorX": 50,
+        "anchorY": 20,
+        "startOffsetFrame": 10,
+        "durationInFrames": 45
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "static_tension",
+        "lightingPreset": "door_underlight",
+        "povHands": "push_door",
+        "doorOpenRange": [0.05, 0.58],
+        "knobTurnDegRange": [0, -55],
+        "showClueKeyOnFloor": true,
+        "actors": [
+          {
+            "actorId": "hall_mascot_beyond",
+            "modelAssetId": "char_mascot_bg_v1",
+            "position": [-0.08, 0, -2.55],
+            "rotationYDeg": 0,
+            "faceState": "wide_eyes",
+            "idleBreath": true,
+            "headTrackTarget": "camera"
+          }
+        ]
+      }
+    },
+    {
+      "beatId": "b04_cctv_hallway_feed",
+      "mode": "ps1_3d",
+      "startFrame": 180,
+      "endFrame": 240,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "CCTV 4:3",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_radio_static_short_01", "offsetFrame": 2, "volume": 0.5 },
+        { "assetId": "sfx_floor_creak_01", "offsetFrame": 18, "volume": 0.55 }
+      ],
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "whip_pan",
+        "lightingPreset": "cctv_feed",
+        "povHands": "empty",
+        "doorOpenRange": [0.58, 0.72],
+        "knobTurnDegRange": [-55, -55],
+        "showClueKeyOnFloor": false,
+        "actors": [
+          {
+            "actorId": "cctv_mascot_walker",
+            "modelAssetId": "char_mascot_bg_v1",
+            "position": [0, 0, -1.45],
+            "rotationYDeg": 0,
+            "faceState": "uncanny_smile",
+            "idleBreath": true,
+            "headTrackTarget": "camera",
+            "walkBob": {
+              "deltaZ": 0.85,
+              "visualFps": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "beatId": "b05_closet_peek_slat_stretch",
+      "mode": "ps1_3d",
+      "startFrame": 240,
+      "endFrame": 300,
+      "hud": {
+        "archiveCode": "BG-ARCHIVE",
+        "caseLabel": "CASE 01",
+        "statusTag": "HIDE",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_footstep_wood_01", "offsetFrame": 8, "volume": 0.6 }
+      ],
+      "overlay2d": {
+        "type": "onomatopoeia",
+        "text": "SHH",
+        "tone": "crimson",
+        "anchorX": 76,
+        "anchorY": 80,
+        "startOffsetFrame": 6,
+        "durationInFrames": 48
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "closet_hideout",
+        "cameraPreset": "peek_slat",
+        "lightingPreset": "emergency_red",
+        "povHands": "empty",
+        "doorOpenRange": [0.75, 0.85],
+        "knobTurnDegRange": [0, 0],
+        "showClueKeyOnFloor": false,
+        "actors": [
+          {
+            "actorId": "entity_outside_closet",
+            "modelAssetId": "char_mascot_bg_v1",
+            "position": [0, 0, -0.82],
+            "rotationYDeg": 0,
+            "faceState": "wide_mouth",
+            "idleBreath": false,
+            "headTrackTarget": "camera",
+            "uncannyStretch": {
+              "startOffsetFrame": 6,
+              "endOffsetFrame": 50,
+              "maxScaleY": 1.36
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "cueId": "cue_3d_01",
+      "startFrame": 0,
+      "endFrame": 60,
+      "translations": {
+        "en": "At two A.M., you stop in the hall.",
+        "zh-CN": "凌晨两点，你在走廊里停下脚步。",
+        "hi": "रात दो बजे तुम गलियारे में रुकते हो।",
+        "ar": "عند الثانية صباحاً تتوقف في الممر.",
+        "tr": "Gece saat ikide koridorda duruyorsun.",
+        "id": "Pukul dua pagi, kamu berhenti di lorong.",
+        "vi": "Lúc hai giờ sáng, bạn dừng ở hành lang.",
+        "ja": "午前二時、あなたは廊下で足を止める。",
+        "ko": "새벽 두 시, 복도에서 걸음을 멈춥니다.",
+        "th": "ตอนตีสอง คุณหยุดยืนอยู่ในโถงทางเดิน",
+        "pl": "O drugiej w nocy stajesz na korytarzu.",
+        "ru": "В два часа ночи ты замираешь в коридоре.",
+        "de": "Um zwei Uhr nachts hältst du im Flur.",
+        "fr": "À deux heures du matin, tu t'arrêtes.",
+        "es-419": "A las dos de la mañana te detienes.",
+        "pt-BR": "Às duas da manhã, você para no corredor."
+      }
+    },
+    {
+      "cueId": "cue_3d_02",
+      "startFrame": 60,
+      "endFrame": 120,
+      "translations": {
+        "en": "Behind that wall, there is no room.",
+        "zh-CN": "那堵墙后面根本没有房间。",
+        "hi": "उस दीवार के पीछे कोई कमरा नहीं है।",
+        "ar": "خلف ذلك الجدار لا توجد أي غرفة.",
+        "tr": "O duvarın arkasında hiçbir oda yok.",
+        "id": "Di balik dinding itu tidak ada kamar.",
+        "vi": "Sau bức tường đó không hề có phòng.",
+        "ja": "あの壁の向こうに部屋はない。",
+        "ko": "저 벽 뒤에는 방이 없습니다.",
+        "th": "หลังกำแพงนั้นไม่มีห้องอยู่เลย",
+        "pl": "Za tą ścianą nie ma żadnego pokoju.",
+        "ru": "За этой стеной нет никакой комнаты.",
+        "de": "Hinter dieser Wand ist kein Raum.",
+        "fr": "Derrière ce mur, il n'y a aucune pièce.",
+        "es-419": "Detrás de esa pared no hay cuarto.",
+        "pt-BR": "Atrás daquela parede, não há cômodo."
+      }
+    },
+    {
+      "cueId": "cue_3d_03",
+      "startFrame": 120,
+      "endFrame": 180,
+      "translations": {
+        "en": "Yellow light shines under the new door.",
+        "zh-CN": "黄色的光从新门底下透出来。",
+        "hi": "नए दरवाज़े के नीचे से पीली रोशनी आती है।",
+        "ar": "ضوء أصفر يتسلل من تحت الباب الجديد.",
+        "tr": "Yeni kapının altından sarı ışık sızıyor.",
+        "id": "Cahaya kuning bersinar di bawah pintu baru.",
+        "vi": "Ánh sáng vàng hắt ra dưới cánh cửa mới.",
+        "ja": "新しい扉の下から黄色い光が漏れている。",
+        "ko": "새 문 아래로 노란 불빛이 새어 나옵니다.",
+        "th": "แสงสีเหลืองลอดออกมาใต้ประตูบานใหม่",
+        "pl": "Spod nowych drzwi bije żółte światło.",
+        "ru": "Из-под новой двери пробивается жёлтый свет.",
+        "de": "Gelbes Licht scheint unter der neuen Tür.",
+        "fr": "Une lumière jaune filtre sous la porte.",
+        "es-419": "Una luz amarilla brilla bajo la puerta.",
+        "pt-BR": "Uma luz amarela brilha sob a porta nova."
+      }
+    },
+    {
+      "cueId": "cue_3d_04",
+      "startFrame": 180,
+      "endFrame": 240,
+      "translations": {
+        "en": "Something walks slowly down your hall.",
+        "zh-CN": "有什么东西正沿着走廊慢慢走来。",
+        "hi": "कोई चीज़ धीरे-धीरे गलियारे में चल रही है।",
+        "ar": "شيء ما يمشي ببطء في ممر منزلك.",
+        "tr": "Bir şey koridorda yavaşça yürüyor.",
+        "id": "Sesuatu berjalan pelan di lorongmu.",
+        "vi": "Có thứ gì đó đang bước chậm dọc hành lang.",
+        "ja": "何かが廊下をゆっくりと歩いてくる。",
+        "ko": "무언가가 복도를 따라 천천히 걸어옵니다.",
+        "th": "มีบางอย่างกำลังเดินช้าๆ มาตามโถงทางเดิน",
+        "pl": "Coś powoli idzie twoim korytarzem.",
+        "ru": "Что-то медленно идёт по коридору.",
+        "de": "Etwas geht langsam deinen Flur entlang.",
+        "fr": "Quelque chose marche lentement dans le couloir.",
+        "es-419": "Algo camina despacio por tu pasillo.",
+        "pt-BR": "Algo caminha devagar pelo seu corredor."
+      }
+    },
+    {
+      "cueId": "cue_3d_05",
+      "startFrame": 240,
+      "endFrame": 300,
+      "translations": {
+        "en": "This door should not be here.",
+        "zh-CN": "这扇门根本不该出现在这里。",
+        "hi": "यह दरवाज़ा यहाँ नहीं होना चाहिए।",
+        "ar": "هذا الباب لا ينبغي أن يكون هنا.",
+        "tr": "Bu kapı burada olmamalı.",
+        "id": "Pintu ini seharusnya tidak ada di sini.",
+        "vi": "Cánh cửa này không nên ở đây.",
+        "ja": "この扉はここにあるはずがない。",
+        "ko": "이 문은 여기에 있어서는 안 됩니다.",
+        "th": "ประตูบานนี้ไม่ควรอยู่ที่นี่",
+        "pl": "Tych drzwi nie powinno tu być.",
+        "ru": "Этой двери здесь быть не должно.",
+        "de": "Diese Tür dürfte nicht hier sein.",
+        "fr": "Cette porte ne devrait pas être ici.",
+        "es-419": "Esta puerta no debería estar aquí.",
+        "pt-BR": "Esta porta não deveria estar aqui."
+      }
+    }
+  ]
+}
+

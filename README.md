@@ -1,173 +1,160 @@
-![logo branch garden](docs/meu%20logo.png)
+![logo branch garden](docs/brand/logo.png)
 
 # Branch Garden Video Factory
 
 **Interactive Stories, Mysteries & Game Discoveries.**
 
-A **Branch Garden Video Factory** é uma fábrica local (utilizada pela IA generativa como o Antigravity, não é usado apenas pelo humano, e sim feito de forma colaborativa, principalmente a IA com praticamente todo o trabalho sabendo usar essa fábrica (NADA de usar Blender)) e determinística de produção audiovisual para vídeos verticais curtos (9:16), narrados em inglês por voz humana real, com **16 legendas simultâneas** e identidade visual inspirada nos videogames da era **PS1/32-bit** combinada com motion graphics 2D táticos.
+A **Branch Garden Video Factory** é uma fábrica local e determinística de produção audiovisual operada colaborativamente pela IA (Antigravity) junto ao criador — **100% orientada a código e manifestos, sem depender de Blender nem de serviços pagos** — para vídeos verticais curtos (`9:16`), narrados em inglês pela voz humana real do criador, com **16 legendas simultâneas (`8+8`)** e estética híbrida inspirada nos videogames da era **PS1/32-bit** (*Resident Evil*, *Digimon World 2*, *Silent Hill*) combinada com *Tactical Motion Graphics 2D*.
 
 ---
 
-## 🎯 Objetivo da Versão Inicial (M0)
+## 📊 Status Atual do Projeto (Sprints 0 a 4 Concluídas · Sprint 4.5 Ativa)
 
-Provar que a fábrica funciona de forma repetível, documentada e orientada a dados (manifestos), sem depender de serviços pagos de geração de vídeo, imagem, 3D ou voz.
-
-A validação ocorre em duas produções obrigatórias:
-1. **Vídeo 1 — `BG001` (*The Door That Shouldn't Exist*):** História animada de mistério. Serve para construir a fábrica, identificar gargalos reais e estabilizar a infraestrutura.
-2. **Vídeo 2 — `BG003` (*Find the Object That Doesn't Belong*):** Puzzle visual. Deve ser produzido reutilizando a mesma arquitetura, CLI e componentes aprovados, comprovando queda drástica no esforço de engenharia.
+| Fase / Sprint | Escopo | Status | Evidência / Relatório |
+| :--- | :--- | :--- | :--- |
+| **Sprint 0** | Ambiente reproduzível (`Node 26.13.0`, `npm 12.2.3`, `FFmpeg`), governança `.agents/` e `FactorySmokeTest` (`5 s`) | **Concluída** | [SPRINT-0-REPORT.md](docs/reports/SPRINT-0-REPORT.md) |
+| **Sprint 1** | Estrutura editorial do `BG001`, adaptação para inglês oral (`20–30 s`), guia fonético, treinador HTML, `VOICE_RECORDING_SOP` e `VoiceManifest` | **Infra Concluída** *(captação real do BG001 na Sprint 4.5)* | [SPRINT-1-REPORT.md](docs/reports/SPRINT-1-REPORT.md) |
+| **Sprint 2** | `asset-vault/` completo (`51` itens: `.glb` PS1 procedurais, texturas, SVGs, músicas/SFX `48 kHz` e `12` fontes locais `SIL OFL 1.1` cobrindo os 16 idiomas) | **Concluída** | [SPRINT-2-REPORT.md](docs/reports/SPRINT-2-REPORT.md) |
+| **Sprint 3** | Composição `Bg150Video` (`1080×1920 @ 30 FPS`), `BeatManifest`, CLI completa e biblioteca `packages/components-2d/` com determinismo comprovado | **Concluída** | [SPRINT-3-REPORT.md](docs/reports/SPRINT-3-REPORT.md) |
+| **Sprint 4** | Motor `PS1 3D` procedural (`@remotion/three`, `FirstPersonRig`, `FaceSwapPlane`, ações *stepped*, 5 câmeras, 5 luzes/`cctv_feed` `320×240` e cena híbrida `2D+3D` de `10 s` com `SSIM 0.999941`) | **Concluída** | [SPRINT-4-REPORT.md](docs/reports/SPRINT-4-REPORT.md) |
+| **Sprint 4.5** | Dry-run vocal real, realinhamento *Audio-First* (`voice:sync`), direção de arte PS1 (`PS1_STYLE_SPEC.md`) e checkpoints humanos finais para abrir o `BG001` completo | **Em Fechamento** *(aguardando takes finais originais do BG001 + revisão visual)* | [SPRINT-4.5-REPORT.md](docs/reports/SPRINT-4.5-REPORT.md) |
 
 ---
 
-## 📐 Especificação do Formato (`BG-150`)
+## 🔄 Fluxograma do Pipeline Completo (*Audio-First / Voice Lock* — `D-023`)
+
+Para resolver variações naturais de pronúncia, pausas e ritmo durante a gravação humana, **o roteiro pré-gravação é apenas um rascunho oral**. As traduções nos 16 idiomas e os frames exatos das cenas 2D/3D **só são gerados depois do `Voice Lock`**, quando a voz gravada já passou pelo gate, teve o texto conciliado com o que foi efetivamente falado e teve seus timestamps extraídos automaticamente em `30 FPS` (`npm run voice:sync`).
+
+```mermaid
+flowchart TD
+    E1["1. Ideia & Roteiro Rascunho Oral\nHumano: ideia PT-BR -> IA: EN oral + guia fonético + treino"]
+    E2["2. Gravação Humana em Blocos\nHumano no Galaxy A14: roomtone + takes b01..bNN em voice-recordings/raw/"]
+    E3["3. Processamento & Conciliação As-Spoken\nIA: voice:inspect + voice:process (-14 LUFS) + concilia texto realmente falado"]
+    G3{"Gate Vocal 1-5\nNotas >= 4, zero clipping,\nsentido preservado?"}
+    FIX3["Ajuste Pontual\nAtualiza texto se claro OU regrava só o bloco falho"]
+    E4["4. Voice Lock & Sync Automático\nIA: npm run voice:sync -> narration_master.wav + timing-map.json (30 FPS)"]
+    E5["5. 16 Idiomas (8+8) & BeatManifest\nIA: traduz do texto travado + monta cenas 2D/PS1 3D pelos frames reais"]
+    E6["6. Preview & Revisão Humana\nIA: cli validate + stills + render-draft -> Humano revisa"]
+    G6{"Visual 2D/3D e\n16 Legendas OK?"}
+    E7["7. Render Final & Empacotamento\nIA: cli render-final + verify-video + cli package -> MP4 + SHA-256"]
+
+    E1 --> E2 --> E3 --> G3
+    G3 -- "Não" --> FIX3 --> E2
+    G3 -- "Sim (VOICE LOCK)" --> E4 --> E5 --> E6 --> G6
+    G6 -- "Ajustar" --> E5
+    G6 -- "Sim" --> E7
+```
+
+### Contrato Claro de Entradas, Prompts para a IA e Saídas por Etapa
+
+| Etapa | Input do Humano | Prompt para acionar a IA | Processamento Técnico da Fábrica | Saída / Gate |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Pré-Produção** | Ideia da história/puzzle em PT-BR | *"Prepare a Etapa 1 de `<PROJ>`: brief PT-BR, roteiro oral simples (5–12 palavras), guia fonético e `voice:study`."* | Skill `english-voice-preproduction` + `npm run voice:study` | `editorial-brief.md`, `script-*.md`, `pronunciation-guide-*.md`, `practice-trainer.html` |
+| **2. Gravação** | Voz humana em blocos (`b01..bNN`) + `roomtone` (20–30 s) no Galaxy A14 | *(Sem prompt — etapa física em quarto silencioso, sem ventilador)* | Autoverificação opcional: `npm run voice:inspect -- voice-recordings/raw/...` | Takes originais imutáveis em `voice-recordings/raw/` + backup externo |
+| **3. Voice Lock** | Aviso de conclusão + caminho do backup | *"Gravei `<PROJ>` em `voice-recordings/raw/`. Rode `voice:inspect`, `voice:process`, concilie o texto falado e faça o Gate 1–5."* | `voice:inspect` + `voice:process` (`-14 LUFS`, `-1.5 dBTP`, `48 kHz`) + audição/conciliação *as-spoken* | `voice-manifest.json` aprovado (`>= 4/5`) + texto inglês canônico travado |
+| **4. Sync Temporal** | *(Automático após Gate 3)* | *(Executado pela IA em seguida ao Voice Lock)* | `npm run voice:sync -- --manifest ... --concat-out ... --out timing-map.json` | `narration_master.wav` + `timing-map.json` com `startFrame`/`endFrame` exatos |
+| **5. 16 Idiomas & Cena** | *(Automático; ajustes de direção são opcionais)* | *(Executado pela IA após `timing-map.json`)* | Tradução `8+8` do texto travado + assets conforme `PS1_STYLE_SPEC.md` + `BeatManifest` + `cli validate` | `projects/<PROJ>/manifests/<PROJ>.manifest.json` validado por Zod |
+| **6. Preview** | Assistir `contact-sheet.png` e draft MP4 | *"Revisei o preview de `<PROJ>`: `<ajustes ou aprovado para final>`."* | `npm run cli -- stills <PROJ>` + `npm run cli -- render-draft <PROJ>` | Direção visual, ritmo e legibilidade nos 16 idiomas aprovados |
+| **7. Render Final** | Liberação final | *"Prossiga para a Etapa 7 (render final, QA e package) de `<PROJ>`."* | `cli render-final` + `verify-video` (`FFprobe`) + `cli package` (`SHA-256`) | `out/<PROJ>/<PROJ>-final.mp4` (`1080×1920 @ 30 FPS`) + `package-report.json` |
+
+> Consulte o guia completo com os templates de prompt prontos para copiar e colar em [docs/guides/PRODUCTION_PIPELINE.md](docs/guides/PRODUCTION_PIPELINE.md).
+
+---
+
+## 🎯 Objetivo Imutável da Versão Inicial (`M0`)
+
+Provar que a fábrica produz vídeos com qualidade, determinismo e repetibilidade sem APIs pagas, validando exatamente duas produções:
+1. **Vídeo 1 — `BG001` (*The Door That Shouldn't Exist*):** História animada de mistério (construção, depuração e estabilização de todos os subsistemas).
+2. **Vídeo 2 — `BG003` (*Find the Object That Doesn't Belong*):** Puzzle visual (reutilização direta da CLI, schemas e componentes estabilizados no `BG001`, provando queda real no esforço de engenharia).
+
+---
+
+## 📐 Especificação Oficial (`BG-150`)
 
 | Parâmetro | Especificação |
 | :--- | :--- |
-| **Orientação / Proporção** | Vertical (`9:16`) |
-| **Resolução / FPS** | `1080 × 1920 px` @ `30 FPS` |
-| **Duração** | `90–150 segundos` (guiada pela narração aprovada) |
-| **Contêiner / Codecs** | `MP4` (Vídeo `H.264` \| Áudio `AAC` estéreo, `48 kHz`) |
-| **Áudio Master** | Referência ~`-14 LUFS` integrado, true peak até `-1.5 dBTP` |
-| **Narração** | Voz humana real do criador em inglês (sem TTS ou clonagem) |
-| **Renderizador** | Remotion (motor único para 2D/SVG e 3D procedural) |
+| **Orientação / Resolução / FPS** | Vertical `9:16` · `1080 × 1920 px` @ `30 FPS` constantes |
+| **Duração de Episódio** | `90–150 segundos` (`2700–4500 frames`, guiada pela narração aprovada) |
+| **Contêiner / Codecs** | `MP4` (`H.264` + `AAC` estéreo `48000 Hz`) |
+| **Áudio Master** | Referência `~ -14 LUFS` integrado · *True Peak* `≤ -1.5 dBTP` |
+| **Narração** | Voz humana real do criador em inglês (proibido TTS, clonagem ou dublagem) |
+| **Motor Único** | Remotion (`React/SVG` para `tactical_2d` + `Three.js/R3F/@remotion/three` para `ps1_3d`) |
 
-### Layout Visual (Composição 9:16)
-A tela é dividida respeitando as *safe zones* de plataformas verticais (incluindo o *gutter* de interação à direita e a área de descrição inferior):
-- **Faixa Superior de Legendas:** 8 células (`4 linhas × 2 colunas`).
-- **Área Central (Palco Principal):** Cena em estilo PS1/32-bit (3D low-poly procedural) ou Motion Graphics 2D tático, com o avatar/mascote interagindo diretamente com o espectador e UI diegética mínima (1–3 palavras ou ícones).
-- **Faixa Inferior de Legendas:** 8 células (`4 linhas × 2 colunas`).
-- **Barra de Progresso:** Indicador visual contínuo na base da área útil.
+### Os 16 Idiomas Simultâneos (`8+8`)
 
-### Os 16 Idiomas Simultâneos
+![Referência de layout](docs/brand/layout-reference.png)
 
-![Exemplo de layout](docs/layout%203.png)
-
-
-Todas as células são sincronizadas com a voz final, usando fontes locais licenciadas, suporte correto a RTL (árabe), shaping e quebra de linha específica para CJK (overflow bloqueia o render):
-
-- **Faixa Superior (8):** `en` (Inglês), `zh-CN` (Chinês Simplificado), `hi` (Hindi), `ar` (Árabe Padrão Moderno), `tr` (Turco), `id` (Indonésio), `vi` (Vietnamita), `ja` (Japonês).
+- **Faixa Superior (8):** `en` (Inglês), `zh-CN` (Chinês Simplificado), `hi` (Hindi), `ar` (Árabe Padrão Moderno — `RTL`), `tr` (Turco), `id` (Indonésio), `vi` (Vietnamita), `ja` (Japonês).
 - **Faixa Inferior (8):** `ko` (Coreano), `th` (Tailandês), `pl` (Polonês), `ru` (Russo), `de` (Alemão), `fr` (Francês), `es-419` (Espanhol Latino-Americano), `pt-BR` (Português Brasileiro).
 
 ---
 
-## 🛠️ Stack & Arquitetura
-
-| Camada | Tecnologia | Responsabilidade |
-| :--- | :--- | :--- |
-| **Runtime & Linguagem** | Node.js LTS + TypeScript | Orquestração, CLI, contratos e tipagem |
-| **Composição & Render** | Remotion + React | Timeline determinística, composição 9:16 e export |
-| **3D Procedural** | Three.js + R3F + `@remotion/three` | Cenas PS1 low-poly, câmeras, luzes e *puppetry* |
-| **Modelagem** | Blender | Assets-fonte editáveis e exportação `GLB` |
-| **Áudio & Vídeo** | FFmpeg + Audacity | Edição vocal, mixagem, loudness e validação |
-| **Validação & Testes** | Zod + Vitest | Validação de manifestos (`BeatManifest`) e testes |
-
-### Story Animation Engine (Dois Modos, Um Renderer)
-Os episódios são descritos por dados declarativos validados por Zod, permitindo alternar ou combinar dois modos visuais na mesma timeline:
-- **Modo A (`ps1_3d` — PS1 Puppetry Procedural):** `FirstPersonRig` (mãos POV reutilizáveis), `FaceSwapPlane` (expressões pixeladas por índice), ações matemáticas (`idleBreath`, `headTrack`, `walkBob` em stepped frames, `uncannyStretch`), presets de câmera e iluminação (`hallway_night`, `door_underlight`, `flashlight_cone`, `emergency_red`, `cctv_feed`).
-- **Modo B (`tactical_2d` — Tactical Motion Graphics):** Componentes SVG/React determinísticos (`CutawayFloorplan`, `RuleCard`, `RuleProgressDots`, `KineticCounter`, `ClueDiagram`, `TapeHeaderHUD`).
-
-### Contrato de Determinismo
-- Nenhum frame pode depender de `Math.random()`, `Date.now()`, timers ou loops independentes (`useFrame()`).
-- Toda animação 2D e 3D deriva estritamente de `useCurrentFrame()`, `useVideoConfig()` e seeds fixas.
-- Nenhuma fonte, imagem, áudio ou modelo pode depender de CDN durante o render.
-
----
-
-## 🎙️ Esteira Vocal (Gate Obrigatório)
-
-A voz humana em inglês é o primeiro ponto crítico da produção. A animação final só avança após a aprovação completa da narração:
-1. **Roteiro para a boca:** Intenção em português → adaptação para inglês oral simples (frases curtas de 5–12 palavras, sem trava-línguas) → tradução reversa de conferência.
-2. **Guia fonético e treino:** Folha de leitura frase a frase, referência auditiva apenas para estudo privado e treino de baixa pressão.
-3. **Gravação por blocos:** Captura local por blocos de 1–2 frases com *room tone* e preservação dos originais.
-4. **Gate de Inteligibilidade (1–5):** Aprovação exige nota ≥ 4 em inteligibilidade, pronúncia de palavras-chave, ritmo, estabilidade de volume e naturalidade. Sotaque brasileiro é aceito; falta de clareza não.
-
----
-
-## 📂 Estrutura do Repositório
+## 🗂️ Estrutura Organizada do Repositório
 
 ```text
 branch-garden-video-factory/
-├── AGENTS.md                 # Diretrizes e limites para agentes de IA
-├── GEMINI.md                 # Contexto operacional do Gemini
-├── README.md                 # Este documento
-├── CHANGELOG.md              # Histórico de versões da fábrica
-├── package.json
-├── tsconfig.json
-├── .agents/                  # Rules e skills do agente
-├── docs/                     # Harness documental (specs, arquitetura, QA, voz)
+├── AGENTS.md & GEMINI.md        # Governança permanente e contexto operacional do Antigravity
+├── .agents/                     # Rules (.agents/rules/) e Skills (.agents/skills/)
+├── remotion.config.ts           # Configuração WebGL determinística (swangle) e loader .glb
 ├── apps/
-│   └── renderer/             # Aplicação Remotion principal
+│   └── renderer/                # Entrypoint Remotion, Bg150Composition (9:16) e preloader zero-CDN
 ├── packages/
-│   ├── schemas/              # Contratos Zod (Projeto, BeatManifest, VoiceManifest)
-│   ├── components-2d/        # HUDs, diagramas e Tactical Motion Graphics
-│   ├── components-3d/        # PS1 Puppetry, câmeras e luzes em R3F
-│   ├── story-engine/         # Resolvedor declarativo de beats
-│   ├── scene-presets/        # Presets de ambiente e templates (BG-150)
-│   ├── animations/           # Funções matemáticas determinísticas
-│   ├── audio/                # Timeline de áudio, ducking e loudness
-│   ├── voice-pipeline/       # Intake vocal e manifestos de gravação
-│   ├── localization/         # Gestão e validação dos 16 idiomas
-│   ├── caption-layout/       # Grid 8+8, FontResolver, TextFitter, RTL/CJK
-│   └── validation/           # Gates técnicos e verificadores de integridade
-├── asset-vault/              # Biblioteca local versionada (modelos, áudio, fontes, licenças)
-├── content/                  # Roteiros, traduções e pesquisa editorial
-├── voice-recordings/         # Áudios brutos e processados por projeto
-├── projects/                 # Manifestos e builds específicos (ex: BG001, BG003)
-├── scripts/                  # CLI e utilitários de automação local
-└── tests/                    # Testes unitários e de integração (Vitest)
+│   ├── schemas/                 # Contratos Zod: BG-150, VoiceManifest, AssetRegistry e BeatManifest
+│   ├── story-engine/            # Timeline determinística, timecode SMPTE, seeds e voice-sync (Audio-First)
+│   ├── animations/              # Ações matemáticas: idleBreath, headTrack, walkBob (12 FPS), uncannyStretch
+│   ├── scene-presets/           # 5 presets de câmera e 5 de luz/ambiente (incluindo cctv_feed 320x240)
+│   ├── components-2d/           # CutawayFloorplan, RuleCard, KineticCounter, ClueDiagram, TapeHeaderHUD, Overlays
+│   └── components-3d/           # Loader GLB local, FirstPersonRig, FaceSwapPlane e Ps1Stage3D
+├── asset-vault/                 # 51 assets locais auditados por SHA-256/licença (+ pasta isolada de inspiração)
+├── projects/
+│   ├── BG001/                   # Editorial, manifestos (voz, 2D, híbrido 3D) e treinador privado de pronúncia
+│   └── BG003/                   # Reservado para a segunda prova após conclusão do BG001
+├── voice-recordings/            # Takes humanos locais (raw/, selected/, processed/ — ignorados no Git)
+├── scripts/
+│   ├── cli.mjs                  # CLI unificada da fábrica
+│   ├── env/                     # doctor.mjs (validação de runtime e ferramentas)
+│   ├── assets/                  # Geradores procedurais determinísticos e validador do asset-vault/
+│   ├── voice/                   # Processamento (-14 LUFS), inspeção, estudo e sync temporal (voice:sync)
+│   └── qa/                      # Verificadores FFprobe e provas de determinismo 2D e 3D
+├── tests/                       # 7 suítes automatizadas em Vitest
+└── docs/                        # Documentação categorizada (architecture/, specs/, guides/, sprints/, reports/)
 ```
 
 ---
 
-## ⚙️ Fluxo de Trabalho & CLI (Planejado)
-
-Os comandos centrais da fábrica serão orquestrados via Node.js:
+## ⚙️ Comandos Principais (Executados e Funcionais)
 
 ```bash
-# Verifica ambiente (Node, FFmpeg, fontes, dependências)
+# 1. Diagnóstico completo de ambiente + integridade dos 51 assets e 16 fontes
 npm run cli -- doctor
 
-# Cria um novo projeto a partir de um template (ex: BG-150-STORY ou BG-150-PUZZLE)
-npm run cli -- new <project-id>
+# 2. Checagem estática TypeScript e suíte completa de testes (Vitest)
+npm run typecheck
+npm test
 
-# Valida schemas Zod, assets, licenças, timestamps e overflow de legendas
-npm run cli -- validate <project-id>
+# 3. Esteira vocal humana Audio-First (estudo, processamento, inspeção e extração de frames)
+npm run voice:study
+npm run voice:process -- voice-recordings/raw/BG001_s01_b01_take01.m4a BG001_s01_b01
+npm run voice:inspect -- --manifest projects/BG001/manifests/voice-manifest.sample.json
+npm run voice:sync -- --manifest projects/BG001/manifests/voice-manifest.sample.json --out projects/BG001/manifests/timing-map.json
 
-# Abre o preview interativo no Remotion
-npm run cli -- preview <project-id>
+# 4. Validar manifesto, extrair stills (1080x1920, 540x960, 360x640 + contact sheet) e renderizar MP4
+npm run cli -- validate BG001
+npm run cli -- stills BG001
+npm run cli -- render-draft BG001
+npm run cli -- render-final BG001
+npm run cli -- package BG001
 
-# Gera stills, contact sheets e previews em escalas reduzidas (540x960, 360x640)
-npm run cli -- stills <project-id>
-
-# Renderização de rascunho (animatic / revisão) e render final (1080x1920)
-npm run cli -- render-draft <project-id>
-npm run cli -- render-final <project-id>
-
-# Empacota MP4 final, stems, manifesto e relatório de QA
-npm run cli -- package <project-id>
+# 5. Provas automatizadas de determinismo (seek fora de ordem + duplo render MP4)
+npm run verify:2d
+npm run verify:3d
 ```
 
 ---
 
-## ✅ Quality Gates
+## 📚 Documentação Completa e Próximo Passo
 
-Nenhum vídeo é considerado concluído sem passar por quatro camadas de verificação:
-- **Técnico:** Build limpo, manifesto válido, determinismo comprovado, 16 idiomas sem overflow, zero dependência de CDN, áudio dentro das especificações.
-- **Vocal e Linguístico:** Todos os blocos aprovados no gate vocal, traduções semanticamente equivalentes, voz clara sobre música/SFX.
-- **Editorial:** Hook imediato, progressão clara, payoff satisfatório (e tempo justo de observação em puzzles).
-- **Visual:** Legibilidade validada em movimento nas resoluções reduzidas, *safe zones* respeitadas e score mínimo `8/10` no scorecard interno.
-
----
-
-## 🚫 Fora de Escopo (M0)
-
-- Publicação automática ou gestão de contas em plataformas.
-- TTS, clonagem de voz, dublagem em outros idiomas ou elenco de dubladores.
-- Serviços pagos de geração de vídeo, imagem, 3D ou renderização em nuvem.
-- Editor visual *drag-and-drop* ou analytics proprietário.
-- Produção de um terceiro vídeo antes da validação comparativa entre `BG001` e `BG003`.
-
----
-
-## 📚 Documentação de Referência
-
-Consulte a pasta `docs/` para as especificações detalhadas (fonte da verdade), incluindo `ROADMAP.md`, `VIDEO_SPEC.md`, `LANGUAGE_SPEC.md`, `VOICE_RECORDING_SOP.md`, `STORY_ENGINE_SPEC.md` e `QUALITY_GATES.md`.
+- **Mapa completo de documentos:** [docs/README.md](docs/README.md)
+- **Pipeline completo e prompts por etapa:** [docs/guides/PRODUCTION_PIPELINE.md](docs/guides/PRODUCTION_PIPELINE.md)
+- **Direção de arte PS1/32-bit:** [docs/specs/PS1_STYLE_SPEC.md](docs/specs/PS1_STYLE_SPEC.md)
+- **Checkpoints humanos (Sprint 4.5):** [docs/sprints/SPRINT-4.5.md](docs/sprints/SPRINT-4.5.md)

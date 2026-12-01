@@ -59,7 +59,7 @@ export const TapeHeaderHUD: FC<TapeHeaderHUDProps> = ({
             style={{
               padding: "2px 10px",
               borderRadius: 4,
-              border: `1.5px solid ${TACTICAL_PALETTE.amberSignal}`,
+              border: `2px solid ${TACTICAL_PALETTE.amberSignal}`,
               color: TACTICAL_PALETTE.amberSignal,
               fontSize: 18,
             }}

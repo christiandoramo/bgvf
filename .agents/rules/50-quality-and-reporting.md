@@ -5,7 +5,7 @@ description: Apply when creating tests, running validation, exporting MP4, revie
 
 # Qualidade e relato
 
-- Use os comandos descritos em `docs/COMMANDS.md`.
+- Use os comandos descritos em `docs/guides/COMMANDS.md`.
 - Para concluir Sprint 0, exigir `doctor`, typecheck, Vitest, render de fumaça e inspeção FFprobe bem-sucedidos.
 - Não marcar um teste como aprovado se foi ignorado, simulado ou não executado.
 - Inspecione os streams reais do MP4: resolução, FPS, duração, codec de vídeo, codec de áudio, taxa de amostragem e canais.

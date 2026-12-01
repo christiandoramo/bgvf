@@ -7,7 +7,7 @@
 Seguindo a diretriz do `README.md` (fábrica operada por código via IA, sem uso de Blender) e mantendo compatibilidade total com o loader `GLB` previsto na Sprint 4:
 - Todos os modelos 3D (`.glb`), texturas low-poly (`.png`), ícones táticos (`.svg`), paleta (`.json`) e áudios base (`.wav`) foram construídos proceduralmente por scripts determinísticos locais em Node.js (`LicenseRef-BGVF-Internal-Original`, autoria própria, custo zero).
 - As 12 fontes tipográficas em `asset-vault/fonts/` pertencem à família **Google Noto** (`SIL Open Font License 1.1`), copiadas/extraídas dos pacotes oficiais do sistema (`fonts-noto-core`, `fonts-noto-cjk`, `fonts-noto-mono`) com os respectivos textos integrais de licença salvos em `asset-vault/licenses/`.
-- Eventual curadoria/substituição opcional de músicas ou SFX pelo criador foi documentada na Task 3 de [SPRINT-5.md](file:///home/christiandoramo/projects/bgvf/docs/SPRINT-5.md).
+- Eventual curadoria/substituição opcional de músicas ou SFX pelo criador foi documentada na Task 3 de [SPRINT-4.5.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-4.5.md).
 
 ## 2. Inventário Auditado no `asset-vault/` (51 itens, 0 órfãos)
 

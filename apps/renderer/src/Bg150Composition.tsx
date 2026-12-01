@@ -10,6 +10,7 @@ import {
 import {
   ClueDiagram,
   CutawayFloorplan,
+  DiegeticOverlayLayer,
   KineticCounter,
   ProgressBar,
   RuleCard,
@@ -18,6 +19,10 @@ import {
   TapeHeaderHUD,
   TitleCard,
 } from "../../../packages/components-2d/src/index.ts";
+import {
+  Ps1Stage3D,
+  usePreloaded3DVault,
+} from "../../../packages/components-3d/src/index.ts";
 import type { BeatManifest } from "../../../packages/schemas/src/beat-manifest.ts";
 import { LANGUAGE_BANDS } from "../../../packages/schemas/src/video-spec.ts";
 import {
@@ -62,7 +67,7 @@ const CaptionBandGrid: FC<{
             dir={isRtl ? "rtl" : "ltr"}
             style={{
               backgroundColor: TACTICAL_PALETTE.stageShadow,
-              border: `1.5px solid ${TACTICAL_PALETTE.slateGrid}`,
+              border: `2px solid ${TACTICAL_PALETTE.slateGrid}`,
               borderRadius: 8,
               padding: "7px 12px",
               display: "flex",
@@ -99,6 +104,29 @@ const CaptionBandGrid: FC<{
   );
 };
 
+const Ps1BeatMount: FC<{
+  beatId: string;
+  payload: NonNullable<BeatManifest["beats"][number]["ps13d"]>;
+  localFrame: number;
+  beatDuration: number;
+  fps: number;
+  monoFontFamily: string;
+}> = ({ beatId, payload, localFrame, beatDuration, fps, monoFontFamily }) => {
+  const vault = usePreloaded3DVault();
+  if (!vault) return null;
+  return (
+    <Ps1Stage3D
+      beatId={beatId}
+      payload={payload}
+      localFrame={localFrame}
+      beatDuration={beatDuration}
+      fps={fps}
+      vault={vault}
+      monoFontFamily={monoFontFamily}
+    />
+  );
+};
+
 export const Bg150Composition: FC<Bg150CompositionProps> = ({ manifest }) => {
   usePreloadLocalAssets();
   const frame = useCurrentFrame();
@@ -116,7 +144,7 @@ export const Bg150Composition: FC<Bg150CompositionProps> = ({ manifest }) => {
     : undefined;
 
   const beatBoundaries = manifest.beats.slice(1).map((b) => b.startFrame);
-  const mascotBobY = Math.sin(frame * 0.12) * 4;
+  const mascotBobY = Math.round(Math.sin(frame * 0.12) * 4);
 
   const renderStageBody = () => {
     if (beat.mode === "tactical_2d" && beat.tactical2d) {
@@ -174,22 +202,20 @@ export const Bg150Composition: FC<Bg150CompositionProps> = ({ manifest }) => {
       }
     }
 
-    // Fallback banner for ps1_3d beats prior to Sprint 4 integration
-    return (
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: monoFont,
-          fontSize: 28,
-          color: TACTICAL_PALETTE.amberSignal,
-        }}
-      >
-        PS1 3D STAGE ({beat.beatId})
-      </div>
-    );
+    if (beat.mode === "ps1_3d" && beat.ps13d) {
+      return (
+        <Ps1BeatMount
+          beatId={beat.beatId}
+          payload={beat.ps13d}
+          localFrame={localFrame}
+          beatDuration={beatDuration}
+          fps={fps}
+          monoFontFamily={monoFont}
+        />
+      );
+    }
+
+    return null;
   };
 
   return (
@@ -243,6 +269,14 @@ export const Bg150Composition: FC<Bg150CompositionProps> = ({ manifest }) => {
           }
         >
           {renderStageBody()}
+
+          <DiegeticOverlayLayer
+            beatId={beat.beatId}
+            overlay={beat.overlay2d}
+            localFrame={localFrame}
+            fps={fps}
+            monoFontFamily={monoFont}
+          />
 
           {manifest.showMascotBadge ? (
             <div

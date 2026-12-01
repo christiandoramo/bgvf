@@ -1,6 +1,6 @@
 # Voice Recordings — Estrutura e Convenções
 
-Consulte [VOICE_RECORDING_SOP.md](file:///home/christiandoramo/projects/bgvf/docs/VOICE_RECORDING_SOP.md) para o procedimento completo de captação, edição e gate vocal.
+Consulte [VOICE_RECORDING_SOP.md](file:///home/christiandoramo/projects/bgvf/docs/guides/VOICE_RECORDING_SOP.md) para o procedimento completo de captação, edição e gate vocal.
 
 ## Diretórios
 
