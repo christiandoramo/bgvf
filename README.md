@@ -17,13 +17,15 @@ A **Branch Garden Video Factory** é uma fábrica local e determinística de pro
 | **Sprint 2** | `asset-vault/` completo (`51` itens: `.glb` PS1 procedurais, texturas, SVGs, músicas/SFX `48 kHz` e `12` fontes locais `SIL OFL 1.1` cobrindo os 16 idiomas) | **Concluída** | [SPRINT-2-REPORT.md](docs/reports/SPRINT-2-REPORT.md) |
 | **Sprint 3** | Composição `Bg150Video` (`1080×1920 @ 30 FPS`), `BeatManifest`, CLI completa e biblioteca `packages/components-2d/` com determinismo comprovado | **Concluída** | [SPRINT-3-REPORT.md](docs/reports/SPRINT-3-REPORT.md) |
 | **Sprint 4** | Motor `PS1 3D` procedural (`@remotion/three`, `FirstPersonRig`, `FaceSwapPlane`, ações *stepped*, 5 câmeras, 5 luzes/`cctv_feed` `320×240` e cena híbrida `2D+3D` de `10 s` com `SSIM 0.999941`) | **Concluída** | [SPRINT-4-REPORT.md](docs/reports/SPRINT-4-REPORT.md) |
-| **Sprint 4.5** | Dry-run vocal real, realinhamento *Audio-First* (`voice:sync`), direção de arte PS1 (`PS1_STYLE_SPEC.md`) e checkpoints humanos finais para abrir o `BG001` completo | **Em Fechamento** *(aguardando takes finais originais do BG001 + revisão visual)* | [SPRINT-4.5-REPORT.md](docs/reports/SPRINT-4.5-REPORT.md) |
+| **Sprint 4.5** | Dry-run vocal real, realinhamento *Audio-First* (`voice:sync`) e direção de arte PS1 (`PS1_STYLE_SPEC.md`) | **Concluída** | [SPRINT-4.5-REPORT.md](docs/reports/SPRINT-4.5-REPORT.md) |
+| **Sprint 5** | **Fase 5 — Legendas (`src/captions/`) e Pipeline de Áudio (`src/audio/`):** `FontResolver`, `CaptionTimeline`, `TextFitter` (overflow gate), `AudioTimeline` com *ducking*, alinhamento acústico sem ASR (`blocks` + `continuous > 1 min`) e reorganização limpa sob `src/` | **Concluída** | [SPRINT-5-REPORT.md](docs/reports/SPRINT-5-REPORT.md) |
+| **Fases 6–9** | Fase 6 (Templates `BG-150` e QA Scorecard) → Fase 7 (`BG001` completo) → Fase 8 (Estabilização `factory-v1.0`) → Fase 9 (`BG003` + relatório comparativo) | **Próximas Fases** | [ROADMAP.md](docs/sprints/ROADMAP.md) |
 
 ---
 
-## 🔄 Fluxograma do Pipeline Completo (*Audio-First / Voice Lock* — `D-023`)
+## 🔄 Fluxograma do Pipeline Completo (*Audio-First* sem ASR — `D-023` & `D-025`)
 
-Para resolver variações naturais de pronúncia, pausas e ritmo durante a gravação humana, **o roteiro pré-gravação é apenas um rascunho oral**. As traduções nos 16 idiomas e os frames exatos das cenas 2D/3D **só são gerados depois do `Voice Lock`**, quando a voz gravada já passou pelo gate, teve o texto conciliado com o que foi efetivamente falado e teve seus timestamps extraídos automaticamente em `30 FPS` (`npm run voice:sync`).
+O roteiro em inglês **já existe antes da gravação**, mas os tempos exatos de cada frase vêm **diretamente dos dados sonoros do seu áudio gravado** (`npm run voice:sync`) — **sem usar IA de transcrição (ASR) nem APIs pagas**. A fábrica aceita tanto **blocos curtos separados** (recomendado para evitar erros de dicção) quanto **take contínuo > 1 minuto** (alinhamento acústico adaptativo por envelope RMS + vales reais de pausa). Só depois do `Voice Lock` (áudio limpo + `timing-map.json` em `30 FPS`) são geradas as 16 traduções sincronizadas e o `BeatManifest`.
 
 ```mermaid
 flowchart TD
@@ -89,34 +91,31 @@ Provar que a fábrica produz vídeos com qualidade, determinismo e repetibilidad
 
 ---
 
-## 🗂️ Estrutura Organizada do Repositório
+## 🗂️ Estrutura Organizada do Repositório (`src/` unificado — `D-027`)
 
 ```text
 branch-garden-video-factory/
 ├── AGENTS.md & GEMINI.md        # Governança permanente e contexto operacional do Antigravity
 ├── .agents/                     # Rules (.agents/rules/) e Skills (.agents/skills/)
 ├── remotion.config.ts           # Configuração WebGL determinística (swangle) e loader .glb
-├── apps/
-│   └── renderer/                # Entrypoint Remotion, Bg150Composition (9:16) e preloader zero-CDN
-├── packages/
+├── src/                         # TODO O CÓDIGO-FONTE DA FÁBRICA (única raiz de código)
+│   ├── renderer/                # Entrypoint Remotion, Root, Bg150Composition e preloader zero-CDN
 │   ├── schemas/                 # Contratos Zod: BG-150, VoiceManifest, AssetRegistry e BeatManifest
-│   ├── story-engine/            # Timeline determinística, timecode SMPTE, seeds e voice-sync (Audio-First)
-│   ├── animations/              # Ações matemáticas: idleBreath, headTrack, walkBob (12 FPS), uncannyStretch
-│   ├── scene-presets/           # 5 presets de câmera e 5 de luz/ambiente (incluindo cctv_feed 320x240)
+│   ├── engine/                  # Resolvedor determinístico de beats, timecode SMPTE e seeds fixas
+│   ├── captions/                # Fase 5: FontResolver, CaptionTimeline, TextFitter (overflow) e CaptionBands (8+8)
+│   ├── audio/                   # Fase 5: AudioTimeline, ducking, voice-sync (blocos) e acoustic-aligner (sem ASR)
 │   ├── components-2d/           # CutawayFloorplan, RuleCard, KineticCounter, ClueDiagram, TapeHeaderHUD, Overlays
-│   └── components-3d/           # Loader GLB local, FirstPersonRig, FaceSwapPlane e Ps1Stage3D
+│   ├── components-3d/           # Loader GLB local, FirstPersonRig, FaceSwapPlane e Ps1Stage3D
+│   ├── animations/              # Ações matemáticas: idleBreath, headTrack, walkBob (12 FPS), uncannyStretch
+│   ├── presets/                 # 5 presets de câmera e 5 de luz/ambiente (incluindo cctv_feed 320x240)
+│   └── cli/                     # CLI unificada (cli.mjs) + env/, assets/, voice/ e qa/
+├── tests/                       # 10 suítes automatizadas em Vitest
+├── public/                      # Mídias estáticas servidas localmente ao Remotion (zero CDN)
 ├── asset-vault/                 # 51 assets locais auditados por SHA-256/licença (+ pasta isolada de inspiração)
 ├── projects/
-│   ├── BG001/                   # Editorial, manifestos (voz, 2D, híbrido 3D) e treinador privado de pronúncia
-│   └── BG003/                   # Reservado para a segunda prova após conclusão do BG001
+│   ├── BG001/                   # Editorial, manifestos de validação e treinador privado de pronúncia
+│   └── BG003/                   # Reservado para a Fase 9 (segunda prova de repetibilidade)
 ├── voice-recordings/            # Takes humanos locais (raw/, selected/, processed/ — ignorados no Git)
-├── scripts/
-│   ├── cli.mjs                  # CLI unificada da fábrica
-│   ├── env/                     # doctor.mjs (validação de runtime e ferramentas)
-│   ├── assets/                  # Geradores procedurais determinísticos e validador do asset-vault/
-│   ├── voice/                   # Processamento (-14 LUFS), inspeção, estudo e sync temporal (voice:sync)
-│   └── qa/                      # Verificadores FFprobe e provas de determinismo 2D e 3D
-├── tests/                       # 7 suítes automatizadas em Vitest
 └── docs/                        # Documentação categorizada (architecture/, specs/, guides/, sprints/, reports/)
 ```
 

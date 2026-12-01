@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BeatManifestSchema, type BeatManifest } from "../packages/schemas/src/beat-manifest.ts";
-import { ALL_LANGUAGE_CODES } from "../packages/schemas/src/video-spec.ts";
+import { BeatManifestSchema, type BeatManifest } from "../src/schemas/beat-manifest.ts";
+import { ALL_LANGUAGE_CODES } from "../src/schemas/video-spec.ts";
 
 function makeSampleTranslations(prefix: string) {
   return Object.fromEntries(

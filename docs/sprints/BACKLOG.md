@@ -1,34 +1,20 @@
-# Backlog inicial — tickets pequenos
+# Backlog Ativo — Tickets Pequenos (Fases 6 a 9)
 
-Criado na Sprint 0 (29/11/2026). Cada ticket deve caber em uma sessão curta de trabalho e só é concluído com a evidência descrita no critério de aceite. Nada aqui foi executado na Sprint 0; é planejamento.
+Atualizado em 30/11/2026 após a reorganização estrutural sob `src/` (`D-027`). As decisões iniciais da Sprint 0 (`DEC-01` Blender → `D-019`; `DEC-03` limite de linhas → `D-026`) e toda a infraestrutura das Fases 0 a 4 já foram concluídas e registradas nos respectivos relatórios em `docs/reports/`.
 
-> [!IMPORTANT]
-> Estes tickets **não** autorizam iniciar produção. A ordem continua: Sprint 0 aprovada → Sprint 1 (voz/editorial do BG001) → demais sprints. BG003 só começa depois de BG001.
+## Decisões / Melhorias Opcionais Abertas
 
-## Decisões pendentes (bloqueiam sprints específicas)
-
-| ID | Ticket | Critério de aceite | Bloqueia |
+| ID | Ticket | Critério de aceite | Fase alvo |
 |---|---|---|---|
-| DEC-01 | Decidir o papel do Blender (ambiguidade 4 de `DECISIONS.md`). | Decisão registrada em `DECISIONS.md`; `STACK.md`, `README.md`, `SPRINT-2.md` e `SPRINT-4.5.md` coerentes com ela. | Sprint 2 |
-| DEC-02 | Decidir adoção do Node `26.13.1` (patch de segurança). | Decisão registrada; se adotado: pins atualizados, `npm ci` + `npm run verify` aprovados e relatado. | — |
-| DEC-03 | Definir o limite de linhas por célula com amostras reais dos 16 idiomas. | Regra escrita em `LANGUAGE_SPEC.md`, coberta por teste automatizado + inspeção humana; overflow continua bloqueante. | Sprint de legendas |
+| DEC-02 | Avaliar atualização de patch de segurança do Node (`26.13.0` → `26.13.1`). | Decisão registrada em `DECISIONS.md`; pins atualizados e `npm ci` + `npm run verify` aprovados. | Opcional (Fase 8) |
+| ART-01 | Evoluir texturas UV e silhuetas procedurais em `src/cli/assets/` conforme `docs/specs/PS1_STYLE_SPEC.md` (atlas `256×256` pintado, membros articulados facetados e sujeira *Silent Hill*/*RE1*). | Novos `.glb`/`.png` 100% originais gerados por código, validados por `assets:validate` e determinismo 3D. | Fase 7 (antes do render final do `BG001`) |
 
-## Sprint 1 — voz e editorial do BG001 (referência: `docs/sprints/SPRINT-1.md`)
+## Próximas Fases do Roadmap (Não Iniciar Antes do Gate Anterior)
 
-| ID | Ticket | Critério de aceite |
+| ID | Fase | Resumo do escopo |
 |---|---|---|
-| S1-01 | Escrever a intenção narrativa do BG001 em português simples (beats principais). | Documento em `projects/BG001/` aprovado pelo criador; sem texto em inglês ainda. |
-| S1-02 | Adaptar um trecho de 20–30 s para inglês oral (frases de 5–12 palavras). | Cada frase tem ID, EN, tradução reversa PT-BR; divergências de sentido corrigidas. |
-| S1-03 | Gerar folha de pronúncia do trecho (formato da skill `english-voice-preproduction`). | Tabela completa por frase (grupos, tônica, aproximação, IPA quando necessário, dificuldade). |
-| S1-04 | Teste de captação no Galaxy A14 (distância, cômodo, room tone). | Arquivos brutos em `voice-recordings/raw/` com nomenclatura definida; nota sobre ambiente e distância escolhida. |
-| S1-05 | Definir convenção de nomes, backup e formato inicial do Voice Manifest. | Convenção documentada; schema Zod do manifesto com teste Vitest de caso válido e inválido. |
-| S1-06 | Preset conservador de edição (Audacity/FFmpeg) e medição de loudness. | Preset documentado; medição reproduzível (ex.: filtro `loudnorm`/`ebur128` do FFmpeg) registrada no relatório. |
-| S1-07 | Gate de inteligibilidade da amostra de 20–30 s. | Notas 1–5 nos cinco critérios, todas ≥4, sem clipping; audição cega registrada. |
-
-## Infraestrutura (fazer apenas quando uma sprint precisar)
-
-| ID | Ticket | Critério de aceite |
-|---|---|---|
-| INF-01 | Teste de determinismo do smoke test (render repetido e comparação de frames amostrados). | Dois renders com frames idênticos (hash) em frames escolhidos fora de ordem. |
-| INF-02 | Versionar a primeira baseline no Git (lockfile, scaffold, docs). | Commit feito pelo criador ou com autorização explícita; `npm ci` reproduz a árvore. |
-
+| F6-01 | Fase 6 — Template `BG-150` e QA | Extrair `SafeZones`, `MainVisualArea`, `MascotLayer`, `ProgressIndicator` e templates `BG-150-STORY` + `BG-150-PUZZLE`. |
+| F6-02 | Fase 6 — Template `BG-150` e QA | Implementar geração de `animatic`, `frame strips` e `scorecard` de crítica (`>= 8/10`) na CLI (`src/cli/cli.mjs`). |
+| F7-01 | Fase 7 — Vídeo 1 (`BG001`) | Produzir o episódio completo `BG001` (`90–150 s`), executar 3 ciclos formais de crítica e registrar horas/retrabalho. |
+| F8-01 | Fase 8 — Estabilização | Limpar especificidades do `BG001`, testar projeto limpo do zero e congelar tag `factory-v1.0`. |
+| F9-01 | Fase 9 — Vídeo 2 (`BG003`) | Produzir `BG003` com o template `BG-150-PUZZLE` sem refazer a engine e gerar relatório comparativo `BG001` vs `BG003`. |

@@ -1,27 +1,42 @@
-# Arquitetura inicial
+# Arquitetura da Branch Garden Video Factory
 
-## Regra fundamental
+Atualizada em 30/11/2026 (`D-027`). Todo o código-fonte executável da fábrica vive centralizado sob `src/`, organizado por domínio claro de responsabilidade.
 
-Um único renderer: Remotion. A composição principal é responsável pela timeline final, layout multilíngue, elementos 2D e cenas 3D integradas.
+## Regra Fundamental
 
-## Camadas
+**Um único motor de composição e renderização: Remotion.**
+Cenas `tactical_2d` (React/SVG), cenas `ps1_3d` (Three.js + React Three Fiber via `@remotion/three`), as 16 legendas simultâneas (`8+8`) e a mixagem de áudio (`Narration` + `Music` com *ducking* + `SFX`) rodam dentro da mesma `Composition` (`Bg150Video`, `1080×1920 @ 30 FPS`).
 
-- `apps/renderer`: entrypoint e Composition Remotion.
-- `packages/schemas`: especificações Zod para projetos/manifestos.
-- `packages/components-2d`: futuro local para HUD, diagramas, cartões e overlays SVG/React.
-- `packages/components-3d`: futuro local para ThreeCanvas, câmeras, luz e PS1 puppetry.
-- `packages/story-engine`: futuro resolvedor de beats declarativos, quando houver casos reais.
-- `packages/voice-pipeline`: futuro contrato/ingestão de takes e Voice Manifest.
-- `packages/localization` e `packages/caption-layout`: futuras regras de locale, fontes, shaping, células e overflow.
+## Árvore de Código (`src/`)
 
-Não criar todos esses pacotes vazios na Sprint 0. A árvore é destino conceitual; implementar a menor unidade que resolve a necessidade atual.
+| Pasta | Responsabilidade | Módulos principais |
+| :--- | :--- | :--- |
+| `src/renderer/` | Entrypoint Remotion, `Root`, `Bg150Composition`, `FactorySmokeTest`, preloader local zero-CDN e `webpack-override.mjs` (`.glb`) | `index.ts`, `Root.tsx`, `Bg150Composition.tsx`, `local-assets.ts` |
+| `src/schemas/` | Contratos Zod imutáveis (`BG-150`, `AssetRegistry`, `VoiceManifest`, `BeatManifest`) | `video-spec.ts`, `asset-registry.ts`, `voice-manifest.ts`, `beat-manifest.ts` |
+| `src/engine/` | Resolvedor determinístico de beats por frame, timecode SMPTE e seeds pseudoaleatórias fixas | `deterministic.ts` |
+| `src/captions/` | Motor multilíngue (`16` idiomas `8+8`): `FontResolver`, `CaptionTimeline`, `TextFitter` (overflow gate `<= 3` linhas) e `CaptionBands` | `font-resolver.ts`, `caption-timeline.ts`, `text-fitter.ts`, `CaptionBands.tsx` |
+| `src/audio/` | Pipeline de áudio: `AudioTimeline`, curva determinística de *ducking*, `voice-sync` (blocos) e `acoustic-aligner` (take contínuo sem ASR) | `audio-mix.ts`, `AudioTimeline.tsx`, `voice-sync.ts`, `acoustic-aligner.ts` |
+| `src/components-2d/` | Biblioteca `Tactical Motion Graphics 2D / SVG` e overlays diegéticos | `CutawayFloorplan`, `RuleCard`, `KineticCounter`, `ClueDiagram`, `TapeHeaderHUD`, `DiegeticOverlays` |
+| `src/components-3d/` | Motor `PS1 3D` procedural em `@remotion/three` (`swangle`), loader `.glb` local, `FirstPersonRig` e `FaceSwapPlane` | `glb-loader.ts`, `FirstPersonRig.tsx`, `FaceSwapPlane.tsx`, `Ps1Stage3D.tsx` |
+| `src/animations/` | Ações matemáticas puras por frame (`idleBreath`, `headTrack`, `walkBob` 12 FPS *stepped*, `uncannyStretch`) | `procedural-actions.ts` |
+| `src/presets/` | 5 presets determinísticos de câmera e 5 presets de iluminação/ambiente (incluindo `cctv_feed` `320×240` `4:3`) | `camera-presets.ts`, `lighting-presets.ts` |
+| `src/cli/` | CLI unificada (`cli.mjs`) e scripts por domínio: `env/`, `assets/`, `voice/` e `qa/` | `cli.mjs`, `env/doctor.mjs`, `assets/validate.mjs`, `voice/sync-timeline.mjs`, `qa/verify-determinism-*.mjs` |
 
-## Dados e determinismo
+## Pastas da Raiz do Repositório
 
-O manifesto do vídeo será validado com Zod. O renderer deve receber dados validados e resolver beats para componentes. A aparência de cada frame depende apenas de `useCurrentFrame()`, `useVideoConfig()`, dados e seeds fixas.
+```text
+bgvf/
+├── AGENTS.md, GEMINI.md, .agents/   # Governança e skills nativas do Antigravity
+├── src/                             # Todo o código-fonte da fábrica (única raiz de código)
+├── tests/                           # Suítes automatizadas em Vitest
+├── public/                          # Mídias estáticas locais servidas via staticFile (zero CDN)
+├── asset-vault/                     # Biblioteca audiovisual auditada por SHA-256 e licença
+├── projects/                        # Projetos de vídeo (BG001/ e BG003/)
+├── voice-recordings/                # Takes humanos locais (raw/, selected/, processed/ — fora do Git)
+├── docs/                            # Documentação categorizada (architecture/, specs/, guides/, sprints/, reports/, brand/)
+└── out/                             # Renders, stills e pacotes gerados (fora do Git)
+```
 
-## Fluxo operacional
+## Contrato de Determinismo
 
-Ideia → roteiro em PT-BR → adaptação oral em EN → revisão reversa → guia de pronúncia → ensaio → voz humana aprovada → timestamps → storyboard/stills → animatic → cenas 2D/3D → legendas → mix → render → QA → pacote do projeto.
-
-A voz é gate anterior ao animatic final porque o criador não tem fluência em inglês nem oratória treinada.
+Todo frame depende exclusivamente de `useCurrentFrame()`, `useVideoConfig()`, do manifesto validado por Zod e de seeds fixas derivadas do ID do beat/asset. É proibido usar `Math.random()`, `Date.now()`, timers, `useFrame()` para estado visual ou requisições remotas/CDN durante o render.

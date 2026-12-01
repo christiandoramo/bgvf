@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "title": "Fase 5 Gate — Captions (16 Langs) & Audio Mix Validation",
+  "template": "BG-150-STORY",
+  "scope": "validation_captions_audio",
+  "format": "BG-150",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 844,
+  "showMascotBadge": true,
+  "audio": {
+    "musicAssetId": "mus_mystery_ps1_drone_loop_v1",
+    "musicVolume": 0.24,
+    "narrationClips": [
+      {
+        "clipId": "f5_voice_sample",
+        "localWavPath": "public/audio/validation-voice-f5.wav",
+        "startFrame": 24,
+        "durationInFrames": 802,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beats": [
+    {
+      "beatId": "b01_f5_rule_door",
+      "mode": "tactical_2d",
+      "startFrame": 0,
+      "endFrame": 170,
+      "hud": {
+        "archiveCode": "FASE-05",
+        "caseLabel": "AUDIO + 16L",
+        "statusTag": "SEAL DOOR",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 6, "volume": 0.48 },
+        { "assetId": "sfx_door_creak_01", "offsetFrame": 45, "volume": 0.42 }
+      ],
+      "tactical2d": {
+        "component": "rule_card",
+        "ruleNumber": 1,
+        "totalRules": 2,
+        "completedRules": 1,
+        "severity": "critical",
+        "keyword": "SEAL DOOR",
+        "summaryShort": "DO IT SILENTLY",
+        "iconAssetId": "svg_door_anomaly_icon_v1"
+      }
+    },
+    {
+      "beatId": "b02_f5_ps1_silence",
+      "mode": "ps1_3d",
+      "startFrame": 170,
+      "endFrame": 320,
+      "hud": {
+        "archiveCode": "FASE-05",
+        "caseLabel": "HALLWAY 3D",
+        "statusTag": "NO SOUND",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_floor_creak_01", "offsetFrame": 24, "volume": 0.4 }
+      ],
+      "overlay2d": {
+        "type": "onomatopoeia",
+        "text": "NO SOUND",
+        "tone": "amber",
+        "anchorX": 50,
+        "anchorY": 30,
+        "startOffsetFrame": 24,
+        "durationInFrames": 70
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "static_tension",
+        "lightingPreset": "hallway_night",
+        "povHands": "push_door",
+        "doorOpenRange": [0.2, 0.0],
+        "knobTurnDegRange": [0, 0],
+        "showClueKeyOnFloor": false,
+        "actors": []
+      }
+    },
+    {
+      "beatId": "b03_f5_phone_text",
+      "mode": "ps1_3d",
+      "startFrame": 320,
+      "endFrame": 484,
+      "hud": {
+        "archiveCode": "FASE-05",
+        "caseLabel": "STEP 02",
+        "statusTag": "TEXT HER",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 18, "volume": 0.42 }
+      ],
+      "overlay2d": {
+        "type": "diegetic_phone",
+        "header": "MSG · 02:15",
+        "alertText": "WHERE ARE YOU?",
+        "tone": "amber",
+        "vibrate": true,
+        "startOffsetFrame": 22,
+        "durationInFrames": 115
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "slow_dolly_in",
+        "lightingPreset": "door_underlight",
+        "povHands": "hold_phone",
+        "doorOpenRange": [0, 0],
+        "knobTurnDegRange": [0, 0],
+        "showClueKeyOnFloor": false,
+        "actors": []
+      }
+    },
+    {
+      "beatId": "b04_f5_perimeter_map",
+      "mode": "tactical_2d",
+      "startFrame": 484,
+      "endFrame": 844,
+      "hud": {
+        "archiveCode": "FASE-05",
+        "caseLabel": "PERIMETER MAP",
+        "statusTag": "DO NOT LEAVE",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_radio_static_short_01", "offsetFrame": 165, "volume": 0.34 }
+      ],
+      "tactical2d": {
+        "component": "cutaway_floorplan",
+        "floorLabel": "UPPER FLOOR",
+        "rooms": [
+          { "id": "r_yours", "label": "YOUR ROOM", "x": 8, "y": 14, "width": 36, "height": 34, "variant": "normal" },
+          { "id": "r_hall", "label": "HALLWAY", "x": 8, "y": 48, "width": 84, "height": 18, "variant": "corridor" },
+          { "id": "r_hers", "label": "HER ROOM", "x": 56, "y": 14, "width": 36, "height": 34, "variant": "normal" },
+          { "id": "r_void", "label": "VOID", "x": 44, "y": 14, "width": 12, "height": 34, "variant": "void_air" },
+          { "id": "r_stairs", "label": "STAIRS", "x": 32, "y": 66, "width": 36, "height": 22, "variant": "anomaly" }
+        ],
+        "markers": [
+          { "id": "m_you", "role": "protagonist", "x": 18, "y": 39, "rotationDeg": 90, "label": "STAY HERE" },
+          { "id": "m_door", "role": "door_anomaly", "x": 26, "y": 48, "rotationDeg": 0, "label": "SEALED" },
+          { "id": "m_entity", "role": "threat", "x": 64, "y": 57, "rotationDeg": 180, "label": "ENTITY" },
+          { "id": "m_exit", "role": "stairs", "x": 50, "y": 77, "rotationDeg": 0 }
+        ],
+        "pathPoints": [
+          [78, 57],
+          [56, 57],
+          [32, 57],
+          [26, 52]
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "cueId": "c01_seal_door",
+      "startFrame": 33,
+      "endFrame": 170,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "First, seal your bedroom door. Do it silently.",
+        "zh-CN": "首先，关紧卧室门。不要发出声音。",
+        "hi": "पहले, कमरे का दरवाज़ा चुपचाप बंद करें।",
+        "ar": "أولاً، أغلق باب غرفتك بصمت.",
+        "tr": "İlk olarak yatak odanı sessizce kilitle.",
+        "id": "Pertama, kunci pintu kamarmu tanpa suara.",
+        "vi": "Đầu tiên, khóa kín cửa phòng thật im lặng.",
+        "ja": "まず、寝室のドアを静かに閉めろ。",
+        "ko": "먼저 침실 문을 소리 없이 잠그세요.",
+        "th": "อย่างแรก ปิดประตูห้องนอนให้เงียบที่สุด",
+        "pl": "Najpierw zamknij drzwi pokoju bezgłośnie.",
+        "ru": "Сначала тихо запри дверь своей спальни.",
+        "de": "Verschließe zuerst leise deine Zimmertür.",
+        "fr": "D'abord, ferme ta porte sans un bruit.",
+        "es-419": "Primero, sella tu puerta en silencio.",
+        "pt-BR": "Primeiro, tranque a porta em silêncio."
+      }
+    },
+    {
+      "cueId": "c02_any_sound",
+      "startFrame": 170,
+      "endFrame": 320,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Any sound you make is a confirmation of your presence.",
+        "zh-CN": "你发出的任何声响都会暴露你的存在。",
+        "hi": "कोई भी आवाज़ आपकी मौजूदगी बता देगी।",
+        "ar": "أي صوت تصدره يؤكد وجودك هناك.",
+        "tr": "Çıkardığın her ses orada olduğunu kanıtlar.",
+        "id": "Suara apa pun membuktikan keberadaanmu.",
+        "vi": "Mọi tiếng động đều xác nhận bạn ở đó.",
+        "ja": "物音を立てれば、そこにいると知られる。",
+        "ko": "작은 소리라도 내면 네 존재를 들킨다.",
+        "th": "ทุกเสียงที่คุณทำคือการยืนยันว่าคุณอยู่",
+        "pl": "Każdy dźwięk potwierdza twoją obecność.",
+        "ru": "Любой звук выдаст твоё присутствие.",
+        "de": "Jedes Geräusch bestätigt deine Anwesenheit.",
+        "fr": "Le moindre bruit confirme ta présence.",
+        "es-419": "Cualquier ruido confirma tu presencia.",
+        "pt-BR": "Qualquer som confirma a sua presença."
+      }
+    },
+    {
+      "cueId": "c03_second_phone",
+      "startFrame": 320,
+      "endFrame": 484,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Second, use your phone. Text her. Ask her where she is.",
+        "zh-CN": "第二，用手机发消息，问她在哪里。",
+        "hi": "दूसरा, फ़ोन से उसे मैसेज कर पूछें वह कहाँ है।",
+        "ar": "ثانياً، راسلها بهاتفك واسألها أين هي.",
+        "tr": "İkinci olarak ona mesaj at, nerede olduğunu sor.",
+        "id": "Kedua, kirim pesan dan tanya dia di mana.",
+        "vi": "Thứ hai, nhắn tin hỏi cô ấy đang ở đâu.",
+        "ja": "次にスマホで彼女に居場所を聞け。",
+        "ko": "둘째, 휴대폰으로 어디 있는지 물어보세요.",
+        "th": "อย่างที่สอง ส่งข้อความถามว่าเธออยู่ไหน",
+        "pl": "Po drugie, napisz do niej i spytaj, gdzie jest.",
+        "ru": "Во-вторых, напиши ей и спроси, где она.",
+        "de": "Zweitens: Schreib ihr und frag, wo sie ist.",
+        "fr": "Ensuite, écris-lui pour savoir où elle est.",
+        "es-419": "Segundo, escríbele y pregúntale dónde está.",
+        "pt-BR": "Segundo, mande mensagem e pergunte onde está."
+      }
+    },
+    {
+      "cueId": "c04_no_reply",
+      "startFrame": 484,
+      "endFrame": 653,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If she doesn't reply, or if she says she is asleep in her own room,",
+        "zh-CN": "如果她没回复，或说自己在房间睡觉，",
+        "hi": "अगर जवाब न आए या कहे वह अपने कमरे में सो रही है,",
+        "ar": "إن لم ترد أو قالت إنها نائمة في غرفتها،",
+        "tr": "Yanıt vermezse ya da odasında uyuduğunu söylerse,",
+        "id": "Jika tak membalas atau bilang tidur di kamarnya,",
+        "vi": "Nếu cô ấy không trả lời hay bảo đang ngủ phòng mình,",
+        "ja": "返信がないか、自室で寝ていると言うなら、",
+        "ko": "답이 없거나 자기 방에서 잔다고 하면,",
+        "th": "หากไม่ตอบ หรือบอกว่ากำลังหลับในห้องเธอ",
+        "pl": "Jeśli nie odpisze lub powie, że śpi u siebie,",
+        "ru": "Если она молчит или пишет, что спит у себя,",
+        "de": "Antwortet sie nicht oder schläft in ihrem Zimmer,",
+        "fr": "Si elle ne répond pas ou dit dormir chez elle,",
+        "es-419": "Si no responde o dice dormir en su cuarto,",
+        "pt-BR": "Se não responder ou disser que dorme no quarto,"
+      }
+    },
+    {
+      "cueId": "c05_do_not_leave",
+      "startFrame": 653,
+      "endFrame": 844,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "do not leave yours. The entity is testing the perimeter.",
+        "zh-CN": "别离开你的房间。那东西在试探周围。",
+        "hi": "अपना कमरा न छोड़ें। वह चीज़ घेरा जांच रही है।",
+        "ar": "لا تغادر غرفتك. الكيان يختبر المحيط.",
+        "tr": "odandan çıkma. Varlık çevreyi yokluyor.",
+        "id": "jangan keluar. Entitas itu menguji sekitar.",
+        "vi": "đừng rời phòng. Thực thể đang dò xét quanh đây.",
+        "ja": "部屋を出るな。奴は周囲を探っている。",
+        "ko": "방에서 나가지 마세요. 존재가 주변을 살핍니다.",
+        "th": "อย่าออกจากห้อง สิ่งนั้นกำลังสำรวจรอบนอก",
+        "pl": "nie wychodź. Byt sprawdza teraz teren.",
+        "ru": "не выходи. Сущность проверяет периметр.",
+        "de": "verlass dein Zimmer nicht. Es prüft das Umfeld.",
+        "fr": "ne sors pas. L'entité teste le périmètre.",
+        "es-419": "no salgas del tuyo. La entidad prueba el perímetro.",
+        "pt-BR": "não saia do seu. A entidade testa o perímetro."
+      }
+    }
+  ]
+}
+

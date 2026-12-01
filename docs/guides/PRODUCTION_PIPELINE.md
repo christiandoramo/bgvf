@@ -3,9 +3,9 @@
 Este guia define, etapa por etapa, **quem faz o quê** (Humano vs. IA Antigravity), **quais prompts usar**, **quais comandos a fábrica executa** e **como o sistema absorve variações reais de fala e ritmo sem quebrar o sincronismo**.
 
 > [!IMPORTANT]
-> **Por que o pipeline é *Audio-First* (Áudio dita Texto Final e Timeline)?**
-> Na prática, quando um narrador não fluente grava a partir de um roteiro rascunho, o tempo das pausas muda e algumas palavras acabam naturalmente simplificadas ou trocadas durante a leitura.
-> Por isso, a fábrica **NUNCA** trava os 16 idiomas nem os frames do `BeatManifest` antes da gravação. O texto pré-gravação é apenas um **Rascunho Oral**. Depois que você grava e aprova os blocos, a IA executa o **Voice Lock**: reconcilia o texto canônico com o que você *realmente falou* e extrai os `startFrame`/`endFrame` exatos diretamente do áudio real (`npm run voice:sync`). Só então traduções, cenas 2D/3D e renderização são gerados.
+> **Por que o pipeline é *Audio-First* sem ASR (`D-023` e `D-025`)?**
+> O texto em inglês **já existe antes da gravação** (e permanece o texto canônico). O que muda fisicamente quando você grava são os **tempos reais das falas e pausas**.
+> Por isso, a fábrica **não usa IA de transcrição/ASR** (que erra palavras, encarece e gera over-engineering): ela extrai os timestamps exatos em `30 FPS` **diretamente dos dados sonoros** via `npm run voice:sync` — de forma flexível tanto em **gravação por blocos curtos** (`--manifest`, ideal para evitar erros de dicção) quanto em **take contínuo > 1 min** (`--script`, alinhando o texto conhecido sobre os vales reais de energia acústica na banda vocal). Só após travar os tempos (`Voice Lock`) são geradas as 16 legendas simultâneas e o `BeatManifest`.
 
 ---
 

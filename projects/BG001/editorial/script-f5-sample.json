@@ -1,0 +1,29 @@
+{
+  "projectId": "BG001",
+  "title": "Fase 5 — Sample Captions & Audio Gate",
+  "mode": "continuous_single_take",
+  "sourceAudio": "public/audio/validation-voice-f5.wav",
+  "cues": [
+    {
+      "cueId": "c01_seal_door",
+      "text": "First, seal your bedroom door. Do it silently."
+    },
+    {
+      "cueId": "c02_any_sound",
+      "text": "Any sound you make is a confirmation of your presence."
+    },
+    {
+      "cueId": "c03_second_phone",
+      "text": "Second, use your phone. Text her. Ask her where she is."
+    },
+    {
+      "cueId": "c04_no_reply",
+      "text": "If she doesn't reply, or if she says she is asleep in her own room,"
+    },
+    {
+      "cueId": "c05_do_not_leave",
+      "text": "do not leave yours. The entity is testing the perimeter."
+    }
+  ]
+}
+

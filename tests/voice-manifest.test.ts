@@ -8,7 +8,7 @@ import {
   stripPerformanceMarkers,
   VoiceManifestSchema,
   type VoiceManifest,
-} from "../packages/schemas/src/voice-manifest.ts";
+} from "../src/schemas/voice-manifest.ts";
 
 const sampleManifestPath = resolve(
   process.cwd(),

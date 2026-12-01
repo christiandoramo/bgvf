@@ -16,11 +16,8 @@
     "types": ["node", "vitest/globals"]
   },
   "include": [
-    "apps/**/*.ts",
-    "apps/**/*.tsx",
-    "packages/**/*.ts",
-    "packages/**/*.tsx",
-    "scripts/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     "tests/**/*.ts",
     "vitest.config.ts"
   ],

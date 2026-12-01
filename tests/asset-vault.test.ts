@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import {
   AssetRegistrySchema,
   type AssetRegistry,
-} from "../packages/schemas/src/asset-registry.ts";
-import { ALL_LANGUAGE_CODES } from "../packages/schemas/src/video-spec.ts";
+} from "../src/schemas/asset-registry.ts";
+import { ALL_LANGUAGE_CODES } from "../src/schemas/video-spec.ts";
 
 const registryPath = resolve(
   process.cwd(),

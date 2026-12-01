@@ -5,7 +5,7 @@ import {
   LANGUAGE_BANDS,
   SMOKE_TEST_SPEC,
   VideoProjectSchema,
-} from "../packages/schemas/src/video-spec";
+} from "../src/schemas/video-spec";
 
 describe("BG-150 base specification", () => {
   it("uses the declared vertical format", () => {

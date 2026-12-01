@@ -98,7 +98,7 @@ O objetivo do tratamento é **higiene acústica e consistência de volume**, nun
 7. **Exportação:** `WAV (Microsoft) signed 16-bit PCM`, `48000 Hz`, em `voice-recordings/processed/`.
 
 ### 4.3 Fluxo automatizado reproduzível via FFmpeg (`npm run voice:process`)
-O script [process.mjs](file:///home/christiandoramo/projects/bgvf/scripts/voice/process.mjs) aplica exatamente o equivalente conservador em duas passadas EBU R128 sem tocar no arquivo bruto:
+O script [process.mjs](file:///home/christiandoramo/projects/bgvf/src/cli/voice/process.mjs) aplica exatamente o equivalente conservador em duas passadas EBU R128 sem tocar no arquivo bruto:
 1. `highpass=f=80:poles=2` (remove subgraves `< 80 Hz`);
 2. `afftdn=nr=6:nf=-45:tn=1` (redução FFT leve de `6 dB`);
 3. `equalizer=f=240:t=q:w=1.2:g=-1.5,equalizer=f=3600:t=q:w=1.0:g=1.5` (EQ corretiva sutil);

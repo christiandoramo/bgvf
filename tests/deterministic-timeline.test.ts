@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import type { BeatManifest } from "../packages/schemas/src/beat-manifest.ts";
-import { ALL_LANGUAGE_CODES } from "../packages/schemas/src/video-spec.ts";
+import type { BeatManifest } from "../src/schemas/beat-manifest.ts";
+import { ALL_LANGUAGE_CODES } from "../src/schemas/video-spec.ts";
 import {
   deterministicSeed,
   formatFrameTimecode,
   resolveBeatAtFrame,
   resolveCaptionAtFrame,
   seededUnitFloat,
-} from "../packages/story-engine/src/deterministic.ts";
+} from "../src/engine/deterministic.ts";
 
 const sampleManifest: BeatManifest = {
   schemaVersion: "1.0",

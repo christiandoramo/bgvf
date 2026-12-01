@@ -3,7 +3,7 @@ import {
   assembleBlockTimeline,
   deriveSpeechSegmentsFromSilences,
   parseSilenceDetectLog,
-} from "../packages/story-engine/src/voice-sync.ts";
+} from "../src/audio/voice-sync.ts";
 
 describe("Audio-First Voice Sync (D-023)", () => {
   it("interpreta logs do silencedetect do FFmpeg e deriva segmentos de fala em 30 FPS", () => {

@@ -5,7 +5,7 @@ import {
   setDeterministicMixerTime,
   uncannyStretch,
   walkBob,
-} from "../packages/animations/src/index.ts";
+} from "../src/animations/index.ts";
 
 describe("Sprint 4 PS1 Procedural Animations", () => {
   it("computes deterministic idleBreath regardless of call sequence", () => {

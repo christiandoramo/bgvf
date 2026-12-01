@@ -1,0 +1,81 @@
+{
+  "projectId": "BG001",
+  "title": "The Door That Shouldn't Exist — Night Protocol",
+  "mode": "continuous_single_take",
+  "sourceAudio": "voice-recordings/processed/BG001_narration_master.wav",
+  "cues": [
+    {
+      "cueId": "c01_seal_door",
+      "text": "First, seal your bedroom door. Do it silently."
+    },
+    {
+      "cueId": "c02_any_sound",
+      "text": "Any sound you make is a confirmation of your presence."
+    },
+    {
+      "cueId": "c03_second_phone",
+      "text": "Second, use your phone. Text her. Ask her where she is."
+    },
+    {
+      "cueId": "c04_no_reply",
+      "text": "If she doesn't reply, or if she says she is asleep in her own room,"
+    },
+    {
+      "cueId": "c05_do_not_leave",
+      "text": "do not leave yours. The entity is testing the perimeter."
+    },
+    {
+      "cueId": "c06_stay_where",
+      "text": "Stay exactly where you are."
+    },
+    {
+      "cueId": "c07_third_ignore",
+      "text": "Third, if she calls your name again, ignore it."
+    },
+    {
+      "cueId": "c08_voice_hostile",
+      "text": "If the voice turns hostile or aggressive, stay silent."
+    },
+    {
+      "cueId": "c09_scream_guilt",
+      "text": "If she begins to scream that you are being disrespectful, do not break."
+    },
+    {
+      "cueId": "c10_mimics_guilt",
+      "text": "Mimics use your guilt to make you move."
+    },
+    {
+      "cueId": "c11_footsteps",
+      "text": "If you hear heavy footsteps stopping right at your door, hide."
+    },
+    {
+      "cueId": "c12_crawl_bed",
+      "text": "Crawl under your bed. Cover your mouth."
+    },
+    {
+      "cueId": "c13_handle_turn",
+      "text": "If the handle begins to turn, do not look."
+    },
+    {
+      "cueId": "c14_recognition",
+      "text": "This entity feeds on your recognition."
+    },
+    {
+      "cueId": "c15_acknowledge",
+      "text": "If you do not acknowledge it, it may lose interest."
+    },
+    {
+      "cueId": "c16_morning_light",
+      "text": "With luck, the morning light will reset the event."
+    },
+    {
+      "cueId": "c17_whisper_ear",
+      "text": "But if after you hide, you hear her voice whispering from right behind your ear,"
+    },
+    {
+      "cueId": "c18_protocol_over",
+      "text": "then the protocol is over. You didn't hide fast enough."
+    }
+  ]
+}
+
