@@ -11,10 +11,10 @@ Atualizado em 30/11/2026 após a reorganização estrutural sob `src/` (`D-027`)
 
 ## Próximas Fases do Roadmap (Não Iniciar Antes do Gate Anterior)
 
-| ID | Fase | Resumo do escopo |
-|---|---|---|
-| F6-01 | Fase 6 — Template `BG-150` e QA | Extrair `SafeZones`, `MainVisualArea`, `MascotLayer`, `ProgressIndicator` e templates `BG-150-STORY` + `BG-150-PUZZLE`. |
-| F6-02 | Fase 6 — Template `BG-150` e QA | Implementar geração de `animatic`, `frame strips` e `scorecard` de crítica (`>= 8/10`) na CLI (`src/cli/cli.mjs`). |
-| F7-01 | Fase 7 — Vídeo 1 (`BG001`) | Produzir o episódio completo `BG001` (`90–150 s`), executar 3 ciclos formais de crítica e registrar horas/retrabalho. |
-| F8-01 | Fase 8 — Estabilização | Limpar especificidades do `BG001`, testar projeto limpo do zero e congelar tag `factory-v1.0`. |
-| F9-01 | Fase 9 — Vídeo 2 (`BG003`) | Produzir `BG003` com o template `BG-150-PUZZLE` sem refazer a engine e gerar relatório comparativo `BG001` vs `BG003`. |
+| ID | Fase | Documento | Status / Resumo do escopo |
+|---|---|---|---|
+| F6-01 | Fase 6 — Template `BG-150` e QA | [SPRINT-6.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-6.md) | **Concluído:** `SafeZones`, `MainVisualArea`, `MascotLayer`, `ProgressIndicator` e templates `BG-150-STORY` + `BG-150-PUZZLE` (+ `interior_room` e `props` declarativos). |
+| F6-02 | Fase 6 — Template `BG-150` e QA | [SPRINT-6.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-6.md) | **Concluído:** `animatic`, `frame-strips`, render parcial (`--beat`/`--frames`) e `scorecard` de crítica (`>= 8/10`) na CLI (`src/cli/cli.mjs`). |
+| F7-01 | Fase 7 — Vídeo 1 (`BG001`) | [SPRINT-7.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-7.md) | **Em andamento:** Pré-produção vocal integral (`s01–s06`) e upgrade PS1 (`ART-01`) prontos; aguardando gravação humana para `Voice Lock`, 3 ciclos de crítica e render final. |
+| F8-01 | Fase 8 — Estabilização | [SPRINT-8.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-8.md) | **Pendente:** Limpar especificidades do `BG001`, testar projeto limpo do zero e congelar tag `factory-v1.0`. |
+| F9-01 | Fase 9 — Vídeo 2 (`BG003`) | [SPRINT-9.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-9.md) | **Pendente:** Produzir `BG003` com o template `BG-150-PUZZLE` sem refazer a engine e gerar relatório comparativo `BG001` vs `BG003`. |

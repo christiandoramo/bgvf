@@ -39,10 +39,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "1d4d688e34a403cb0b4fe916859e13e8dcd0b58efd93ffcefae8c98e9dd775a5",
-      "byteSize": 19716,
+      "sha256": "24e0e76cb5417f4fbd76dd186a316a3f5f5af3f467bb7f177e07ffd0e86a04fc",
+      "byteSize": 58724,
       "localPath": "asset-vault/characters/char_mascot_bg_v1.glb",
-      "modifications": "Gerado proceduralmente via Three.js/GLTFExporter com nó face_swap_plane.",
+      "modifications": "Gerado proceduralmente via Three.js/GLTFExporter com nó face_swap_plane, manto facetado, cinto tático e membros articulados (ART-01).",
       "usedInProjects": [
         "BG001",
         "BG003"
@@ -65,10 +65,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "7c11c80df63b46446d8a8ef3f2e3a15582bfcf3e1ceafc6f9c26af4dc2fd8e00",
-      "byteSize": 12172,
+      "sha256": "243c4acf7164f5ebcc771ca9260e116740e744f2b5a3ca13f6c485e987ab3997",
+      "byteSize": 21052,
       "localPath": "asset-vault/characters/char_pov_hands_rig_v1.glb",
-      "modifications": "Gerado proceduralmente com pivots hand_left_pivot, hand_right_pivot e prop_grip_socket.",
+      "modifications": "Gerado proceduralmente com pivots hand_left_pivot, hand_right_pivot, prop_grip_socket, punhos facetados e dedos articulados (ART-01).",
       "usedInProjects": [
         "BG001",
         "BG003"
@@ -91,8 +91,8 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "edb465a81976c971eb6bb1b4fd96b70c961237acb3b76025ab3c3cd20a58dfe7",
-      "byteSize": 67316,
+      "sha256": "4363e5db94e3a51849b5fe02d8bed0f9986a5c229890a9cf78ccf05a3967a045",
+      "byteSize": 67304,
       "localPath": "asset-vault/environments/env_interior_modular_kit_v1.glb",
       "modifications": "Gerado proceduralmente com 6 módulos nomeados reutilizáveis em estilo 32-bit.",
       "usedInProjects": [
@@ -118,8 +118,8 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "c4c16c24d598d6392da57e1eab1744f2f0128c1ead3bb5015b79affd13f5f8b3",
-      "byteSize": 11804,
+      "sha256": "4a212b9b6bf9ce1ec084e1dd004e0e0c08d0ba2062aa0814c92fdf1754ef9778",
+      "byteSize": 11792,
       "localPath": "asset-vault/environments/env_exterior_yard_night_v1.glb",
       "modifications": "Gerado proceduralmente para comprovar ausência de porta externa no 2º andar.",
       "usedInProjects": [
@@ -143,8 +143,8 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "87dab6683bedf3d7daf3dc8974194d3c3cd0aa892dcb5a23c4efc2853bbc7099",
-      "byteSize": 9980,
+      "sha256": "144aa2afef02dea47d7f3b6e4e86e6e94ad0dd88fe4a99f84a98fc05794d4361",
+      "byteSize": 9976,
       "localPath": "asset-vault/props/prop_door_anomaly_v1.glb",
       "modifications": "Gerado proceduralmente com door_hinge_pivot e underlight_strip.",
       "usedInProjects": [
@@ -168,8 +168,8 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "756a8062aca1ba061bb30c8edaa11cd6e7ae141fca450b649862bbcfd89ea59e",
-      "byteSize": 10740,
+      "sha256": "b3039001d88726becf25a70835ed19557399d0bcd6d5e31d71ff052705d0e366",
+      "byteSize": 10736,
       "localPath": "asset-vault/props/prop_doorknob_brass_v1.glb",
       "modifications": "Gerado proceduralmente com knob_turn_pivot para rotação por frame.",
       "usedInProjects": [
@@ -267,8 +267,8 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "d9784edb4840fcf0d986322058b10048096500dd3fc24231c9d5e5eb8b885a81",
-      "byteSize": 6208,
+      "sha256": "c5738be4458dbc146bed089b6bca8351cde3a7efd1f0d15dc25c9b47cb5200e3",
+      "byteSize": 6200,
       "localPath": "asset-vault/props/prop_clue_floorplan_board_v1.glb",
       "modifications": "Gerado proceduralmente com marcador vermelho de anomalia.",
       "usedInProjects": [
@@ -284,7 +284,7 @@
     },
     {
       "assetId": "tex_wall_plaster_ps1_v1",
-      "name": "Textura PS1 Reboco Noturno com Rodapé (64x64)",
+      "name": "Textura PS1 Reboco Noturno com Rodapé (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -293,10 +293,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "490b34305a385eb95e0528b6ef9be73113e006d007f009accd62089c592d2b0e",
-      "byteSize": 509,
+      "sha256": "4cf73228b62dc8b9d9b2effb1af863f132e889e5137e32f6a0804eb512c47c7f",
+      "byteSize": 7502,
       "localPath": "asset-vault/materials-textures/tex_wall_plaster_ps1.png",
-      "modifications": "Síntese determinística RGBA 64x64 com dithering Bayer 4x4 e quantização RGB555.",
+      "modifications": "Síntese determinística RGBA 128x128 com AO assado, grime procedural, dithering Bayer 4x4 e quantização RGB555 (ART-01).",
       "usedInProjects": [
         "BG001",
         "BG003"
@@ -309,7 +309,7 @@
     },
     {
       "assetId": "tex_door_anomaly_wood_ps1_v1",
-      "name": "Textura PS1 Madeira Escura da Porta Anômala (64x128)",
+      "name": "Textura PS1 Madeira Escura da Porta Anômala (128x256)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -318,10 +318,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "e80ec48aa4d127a0ff9821dfd34c750ee10eae73aa892615b19d34235f059037",
-      "byteSize": 2426,
+      "sha256": "fa7af814ebd8a4c5837661043f92d82df5330604bdd1294c1837ca9d43f6c681",
+      "byteSize": 16274,
       "localPath": "asset-vault/materials-textures/tex_door_anomaly_wood_ps1.png",
-      "modifications": "Síntese determinística RGBA 64x128 com painéis rebaixados e dithering Bayer.",
+      "modifications": "Síntese determinística RGBA 128x256 com painéis chanfrados, desgaste ao redor da maçaneta e dithering Bayer 4x4 (ART-01).",
       "usedInProjects": [
         "BG001"
       ],
@@ -334,7 +334,7 @@
     },
     {
       "assetId": "tex_floor_carpet_runner_ps1_v1",
-      "name": "Textura PS1 Piso de Madeira e Passadeira do Corredor (64x64)",
+      "name": "Textura PS1 Piso de Madeira e Passadeira do Corredor (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -343,10 +343,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "dfc0807a9a99b5c189265a8bd7702f955561f939f08feb6de99b410b80e9f183",
-      "byteSize": 356,
+      "sha256": "e52a1e49c417eb176beff1866dd394faa638e0cec5e1964e09e7df8dd997843b",
+      "byteSize": 6718,
       "localPath": "asset-vault/materials-textures/tex_floor_carpet_runner_ps1.png",
-      "modifications": "Síntese determinística RGBA 64x64.",
+      "modifications": "Síntese determinística RGBA 128x128 com tábuas desgastadas, passadeira bordada e dithering Bayer 4x4 (ART-01).",
       "usedInProjects": [
         "BG001",
         "BG003"
@@ -360,7 +360,7 @@
     },
     {
       "assetId": "tex_closet_slats_ps1_v1",
-      "name": "Textura PS1 Veneziana do Armário com Frestas (64x64)",
+      "name": "Textura PS1 Veneziana do Armário com Frestas (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -369,10 +369,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "ba27ccce9bd6f5a9b95e0b8755a84826c091855de8004cd247766b542fa6eb8e",
-      "byteSize": 279,
+      "sha256": "2207a9ca23a26688c8fc4723f04cbfcbdc4f5bdb96ff6e7b42d9176dedafd526",
+      "byteSize": 3872,
       "localPath": "asset-vault/materials-textures/tex_closet_slats_ps1.png",
-      "modifications": "Síntese determinística RGBA 64x64 para preset peek_slat.",
+      "modifications": "Síntese determinística RGBA 128x128 para preset peek_slat (ART-01).",
       "usedInProjects": [
         "BG001"
       ],
@@ -385,7 +385,7 @@
     },
     {
       "assetId": "tex_exterior_brick_ps1_v1",
-      "name": "Textura PS1 Tijolo Noturno Externo (64x64)",
+      "name": "Textura PS1 Tijolo Noturno Externo (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -394,10 +394,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "24801c859e90997e8de8c0c5a1ddc9ddaabfe531d45f814cb79537443daea63f",
-      "byteSize": 280,
+      "sha256": "5dc565b7d8105a45f769e3a3999bad341d84a9cf8b87d567db417c8ac919cd2b",
+      "byteSize": 5775,
       "localPath": "asset-vault/materials-textures/tex_exterior_brick_ps1.png",
-      "modifications": "Síntese determinística RGBA 64x64.",
+      "modifications": "Síntese determinística RGBA 128x128 com fuligem e argamassa assada (ART-01).",
       "usedInProjects": [
         "BG001"
       ],
@@ -410,7 +410,7 @@
     },
     {
       "assetId": "tex_face_00_neutral_v1",
-      "name": "FaceSwapPlane Índice 0 — Neutral (64x64)",
+      "name": "FaceSwapPlane Índice 0 — Neutral (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -419,10 +419,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "0dd92c508c3ef2956f882e367634557bc8117605dd7aac650976d1aec0b1f973",
-      "byteSize": 434,
+      "sha256": "114129cc939d667a604a00a0ea2914a904256aa8c4aef820044d435a7ec11e3b",
+      "byteSize": 1095,
       "localPath": "asset-vault/materials-textures/face_00_neutral.png",
-      "modifications": "Textura facial pixelada original (estado neutral).",
+      "modifications": "Textura facial pixelada original 128x128 com sombra de capuz (estado neutral, ART-01).",
       "usedInProjects": [
         "BG001",
         "BG003"
@@ -435,7 +435,7 @@
     },
     {
       "assetId": "tex_face_01_wide_eyes_v1",
-      "name": "FaceSwapPlane Índice 1 — Wide Eyes (64x64)",
+      "name": "FaceSwapPlane Índice 1 — Wide Eyes (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -444,10 +444,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "f936aa9e66787f285a3583714fd28aad9a5676bf97361e62406feca2846396b8",
-      "byteSize": 478,
+      "sha256": "7c7fe3a7984f4c1220f85b8add681f1f1f741f84a052f874d494037d559eea6c",
+      "byteSize": 1178,
       "localPath": "asset-vault/materials-textures/face_01_wide_eyes.png",
-      "modifications": "Textura facial pixelada original (estado wide_eyes).",
+      "modifications": "Textura facial pixelada original 128x128 com sombra de capuz (estado wide_eyes, ART-01).",
       "usedInProjects": [
         "BG001",
         "BG003"
@@ -460,7 +460,7 @@
     },
     {
       "assetId": "tex_face_02_fear_v1",
-      "name": "FaceSwapPlane Índice 2 — Fear (64x64)",
+      "name": "FaceSwapPlane Índice 2 — Fear (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -469,10 +469,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "382dc1bb47f32d9c6f8fc48c6b63c1d671e429f671cfb926e1b92b1c92a13ac1",
-      "byteSize": 527,
+      "sha256": "43d3a494ec0e87c13ebb7326d7327a0125daa12e936e4f20d67a35a7df045562",
+      "byteSize": 1294,
       "localPath": "asset-vault/materials-textures/face_02_fear.png",
-      "modifications": "Textura facial pixelada original (estado fear).",
+      "modifications": "Textura facial pixelada original 128x128 com sombra de capuz (estado fear, ART-01).",
       "usedInProjects": [
         "BG001"
       ],
@@ -484,7 +484,7 @@
     },
     {
       "assetId": "tex_face_03_uncanny_smile_v1",
-      "name": "FaceSwapPlane Índice 3 — Uncanny Smile (64x64)",
+      "name": "FaceSwapPlane Índice 3 — Uncanny Smile (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -493,10 +493,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "79f779e8382f33a978b770ebd12a71106ba5c4bb17c3a6a3a58f12bb7eeeceec",
-      "byteSize": 525,
+      "sha256": "2cfaffbe2d1fa8950cd082143a6701083a506be95f1e6827bda91dfdb91aab2a",
+      "byteSize": 1295,
       "localPath": "asset-vault/materials-textures/face_03_uncanny_smile.png",
-      "modifications": "Textura facial pixelada original (estado uncanny_smile).",
+      "modifications": "Textura facial pixelada original 128x128 com sombra de capuz (estado uncanny_smile, ART-01).",
       "usedInProjects": [
         "BG001"
       ],
@@ -508,7 +508,7 @@
     },
     {
       "assetId": "tex_face_04_wide_mouth_v1",
-      "name": "FaceSwapPlane Índice 4 — Wide Mouth (64x64)",
+      "name": "FaceSwapPlane Índice 4 — Wide Mouth (128x128)",
       "category": "material_texture",
       "origin": "procedural_internal",
       "author": "Branch Garden Video Factory (procedural local)",
@@ -517,10 +517,10 @@
       "licenseFile": "asset-vault/licenses/LICENSE-BGVF-INTERNAL.md",
       "obtainedAt": "2026-11-29",
       "version": "1.0.0",
-      "sha256": "6190b1a9cdcfb65c070b9f99b68c9a7141731046a276aaddb850c647d532a163",
-      "byteSize": 501,
+      "sha256": "566b278c10a3bb906e2c4fe55ccbfa923c0321e5b399c927299f3059a1f74341",
+      "byteSize": 1256,
       "localPath": "asset-vault/materials-textures/face_04_wide_mouth.png",
-      "modifications": "Textura facial pixelada original (estado wide_mouth).",
+      "modifications": "Textura facial pixelada original 128x128 com sombra de capuz (estado wide_mouth, ART-01).",
       "usedInProjects": [
         "BG001"
       ],

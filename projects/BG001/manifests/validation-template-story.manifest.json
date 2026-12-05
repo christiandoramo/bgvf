@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "title": "Fase 6 Gate — BG-150-STORY End-to-End Template & QA Validation (90.6s)",
+  "template": "BG-150-STORY",
+  "scope": "validation_template",
+  "format": "BG-150",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 2717,
+  "showMascotBadge": true,
+  "audio": {
+    "musicAssetId": "mus_mystery_ps1_drone_loop_v1",
+    "musicVolume": 0.22,
+    "narrationClips": [
+      {
+        "clipId": "f6_practice_voice_90s",
+        "localWavPath": "public/audio/validation-voice-f6.wav",
+        "startFrame": 90,
+        "durationInFrames": 2537,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beats": [
+    {
+      "beatId": "b01_story_hook_title",
+      "narrativePhase": "hook",
+      "mode": "tactical_2d",
+      "startFrame": 0,
+      "endFrame": 239,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "STORY TPL",
+        "statusTag": "02:00 AM",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 8, "volume": 0.48 },
+        { "assetId": "sfx_door_creak_01", "offsetFrame": 120, "volume": 0.42 }
+      ],
+      "tactical2d": {
+        "component": "title_card",
+        "eyebrow": "PROTOCOL 01",
+        "headline": "SEAL THE DOOR",
+        "subline": "DO IT SILENTLY",
+        "badgeIconAssetId": "svg_door_anomaly_icon_v1",
+        "accentTone": "amber"
+      }
+    },
+    {
+      "beatId": "b02_story_setup_hallway",
+      "narrativePhase": "setup",
+      "mode": "ps1_3d",
+      "startFrame": 239,
+      "endFrame": 550,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "STEP 01-02",
+        "statusTag": "CHECK PHONE",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_floor_creak_01", "offsetFrame": 30, "volume": 0.38 },
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 165, "volume": 0.44 }
+      ],
+      "overlay2d": {
+        "type": "diegetic_phone",
+        "header": "MSG · 02:14",
+        "alertText": "WHERE ARE YOU?",
+        "tone": "amber",
+        "vibrate": true,
+        "startOffsetFrame": 160,
+        "durationInFrames": 120
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "slow_dolly_in",
+        "lightingPreset": "hallway_night",
+        "povHands": "hold_phone",
+        "doorOpenRange": [0.12, 0.0],
+        "knobTurnDegRange": [0, 0],
+        "showClueKeyOnFloor": false,
+        "props": [],
+        "actors": []
+      }
+    },
+    {
+      "beatId": "b03_story_discovery_map",
+      "narrativePhase": "discovery",
+      "mode": "tactical_2d",
+      "startFrame": 550,
+      "endFrame": 976,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "PERIMETER",
+        "statusTag": "STAY INSIDE",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_radio_static_short_01", "offsetFrame": 175, "volume": 0.36 }
+      ],
+      "tactical2d": {
+        "component": "cutaway_floorplan",
+        "floorLabel": "UPPER FLOOR",
+        "rooms": [
+          { "id": "r_yours", "label": "YOUR ROOM", "x": 8, "y": 14, "width": 36, "height": 34, "variant": "normal" },
+          { "id": "r_hall", "label": "HALLWAY", "x": 8, "y": 48, "width": 84, "height": 18, "variant": "corridor" },
+          { "id": "r_hers", "label": "HER ROOM", "x": 56, "y": 14, "width": 36, "height": 34, "variant": "normal" },
+          { "id": "r_void", "label": "VOID", "x": 44, "y": 14, "width": 12, "height": 34, "variant": "void_air" }
+        ],
+        "markers": [
+          { "id": "m_you", "role": "protagonist", "x": 20, "y": 36, "rotationDeg": 90, "label": "YOU" },
+          { "id": "m_door", "role": "door_anomaly", "x": 28, "y": 48, "rotationDeg": 0, "label": "LOCKED" },
+          { "id": "m_entity", "role": "threat", "x": 68, "y": 57, "rotationDeg": 180, "label": "MIMIC" }
+        ],
+        "pathPoints": [
+          [78, 57],
+          [52, 57],
+          [30, 57]
+        ]
+      }
+    },
+    {
+      "beatId": "b04_story_rules_hostile",
+      "narrativePhase": "escalation",
+      "mode": "tactical_2d",
+      "startFrame": 976,
+      "endFrame": 1563,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "RULE 03",
+        "statusTag": "IGNORE VOICE",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 10, "volume": 0.45 },
+        { "assetId": "sfx_door_knock_three_01", "offsetFrame": 310, "volume": 0.44 }
+      ],
+      "tactical2d": {
+        "component": "rule_card",
+        "ruleNumber": 3,
+        "totalRules": 4,
+        "completedRules": 2,
+        "severity": "critical",
+        "keyword": "STAY SILENT",
+        "summaryShort": "MIMICS USE GUILT",
+        "iconAssetId": "svg_threat_entity_marker_v1"
+      }
+    },
+    {
+      "beatId": "b05_story_closet_hide",
+      "narrativePhase": "escalation",
+      "mode": "ps1_3d",
+      "startFrame": 1563,
+      "endFrame": 2222,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "HIDE NOW",
+        "statusTag": "DO NOT LOOK",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_footstep_wood_01", "offsetFrame": 18, "volume": 0.48 },
+        { "assetId": "sfx_door_creak_01", "offsetFrame": 230, "volume": 0.42 }
+      ],
+      "overlay2d": {
+        "type": "onomatopoeia",
+        "text": "SHH",
+        "tone": "crimson",
+        "anchorX": 50,
+        "anchorY": 32,
+        "startOffsetFrame": 140,
+        "durationInFrames": 75
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "closet_hideout",
+        "cameraPreset": "peek_slat",
+        "lightingPreset": "door_underlight",
+        "povHands": "empty",
+        "doorOpenRange": [0.0, 0.35],
+        "knobTurnDegRange": [0, 52],
+        "showClueKeyOnFloor": true,
+        "props": [],
+        "actors": [
+          {
+            "actorId": "hall_mimic",
+            "modelAssetId": "char_mascot_bg_v1",
+            "position": [0, 0, -1.55],
+            "rotationYDeg": 0,
+            "faceState": "wide_eyes",
+            "idleBreath": true,
+            "headTrackTarget": "camera",
+            "walkBob": { "deltaZ": 0.32, "visualFps": 12 }
+          }
+        ]
+      }
+    },
+    {
+      "beatId": "b06_story_payoff_twist",
+      "narrativePhase": "payoff",
+      "mode": "ps1_3d",
+      "startFrame": 2222,
+      "endFrame": 2717,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "PROTOCOL END",
+        "statusTag": "BEHIND YOU",
+        "baseHour24": 2
+      },
+      "sfxCues": [
+        { "assetId": "sfx_radio_static_short_01", "offsetFrame": 240, "volume": 0.46 }
+      ],
+      "overlay2d": {
+        "type": "onomatopoeia",
+        "text": "TOO LATE",
+        "tone": "crimson",
+        "anchorX": 50,
+        "anchorY": 72,
+        "startOffsetFrame": 245,
+        "durationInFrames": 90
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "hallway_anomaly",
+        "cameraPreset": "static_tension",
+        "lightingPreset": "emergency_red",
+        "povHands": "empty",
+        "doorOpenRange": [0.35, 0.75],
+        "knobTurnDegRange": [52, 52],
+        "showClueKeyOnFloor": false,
+        "props": [],
+        "actors": [
+          {
+            "actorId": "twist_entity",
+            "modelAssetId": "char_mascot_bg_v1",
+            "position": [0, 0, -1.18],
+            "rotationYDeg": 0,
+            "faceState": "uncanny_smile",
+            "idleBreath": true,
+            "headTrackTarget": "camera",
+            "uncannyStretch": {
+              "startOffsetFrame": 180,
+              "endOffsetFrame": 340,
+              "maxScaleY": 1.34
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "cueId": "c01_seal_door",
+      "startFrame": 110,
+      "endFrame": 239,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "First, seal your bedroom door. Do it silently.",
+        "zh-CN": "首先，关紧卧室门。不要发出声音。",
+        "hi": "पहले, कमरे का दरवाज़ा चुपचाप बंद करें।",
+        "ar": "أولاً، أغلق باب غرفتك بصمت.",
+        "tr": "İlk olarak yatak odanı sessizce kilitle.",
+        "id": "Pertama, kunci pintu kamarmu tanpa suara.",
+        "vi": "Đầu tiên, khóa kín cửa phòng thật im lặng.",
+        "ja": "まず、寝室のドアを静かに閉めろ。",
+        "ko": "먼저 침실 문을 소리 없이 잠그세요.",
+        "th": "อย่างแรก ปิดประตูห้องนอนให้เงียบที่สุด",
+        "pl": "Najpierw zamknij drzwi pokoju bezgłośnie.",
+        "ru": "Сначала тихо запри дверь своей спальни.",
+        "de": "Verschließe zuerst leise deine Zimmertür.",
+        "fr": "D'abord, ferme ta porte sans un bruit.",
+        "es-419": "Primero, sella tu puerta en silencio.",
+        "pt-BR": "Primeiro, tranque a porta em silêncio."
+      }
+    },
+    {
+      "cueId": "c02_any_sound",
+      "startFrame": 239,
+      "endFrame": 386,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Any sound you make is a confirmation of your presence.",
+        "zh-CN": "你发出的任何声响都会暴露你的存在。",
+        "hi": "कोई भी आवाज़ आपकी मौजूदगी बता देगी।",
+        "ar": "أي صوت تصدره يؤكد وجودك هناك.",
+        "tr": "Çıkardığın her ses orada olduğunu kanıtlar.",
+        "id": "Suara apa pun membuktikan keberadaanmu.",
+        "vi": "Mọi tiếng động đều xác nhận bạn ở đó.",
+        "ja": "物音を立てれば、そこにいると知られる。",
+        "ko": "작은 소리라도 내면 네 존재를 들킨다.",
+        "th": "ทุกเสียงที่คุณทำคือการยืนยันว่าคุณอยู่",
+        "pl": "Każdy dźwięk potwierdza twoją obecność.",
+        "ru": "Любой звук выдаст твоё присутствие.",
+        "de": "Jedes Geräusch bestätigt deine Anwesenheit.",
+        "fr": "Le moindre bruit confirme ta présence.",
+        "es-419": "Cualquier ruido confirma tu presencia.",
+        "pt-BR": "Qualquer som confirma a sua presença."
+      }
+    },
+    {
+      "cueId": "c03_second_phone",
+      "startFrame": 386,
+      "endFrame": 550,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Second, use your phone. Text her. Ask her where she is.",
+        "zh-CN": "第二，用手机发消息，问她在哪里。",
+        "hi": "दूसरा, फ़ोन से उसे मैसेज कर पूछें वह कहाँ है।",
+        "ar": "ثانياً، راسلها بهاتفك واسألها أين هي.",
+        "tr": "İkinci olarak ona mesaj at, nerede olduğunu sor.",
+        "id": "Kedua, kirim pesan dan tanya dia di mana.",
+        "vi": "Thứ hai, nhắn tin hỏi cô ấy đang ở đâu.",
+        "ja": "次にスマホで彼女に居場所を聞け。",
+        "ko": "둘째, 휴대폰으로 어디 있는지 물어보세요.",
+        "th": "อย่างที่สอง ส่งข้อความถามว่าเธออยู่ไหน",
+        "pl": "Po drugie, napisz do niej i spytaj, gdzie jest.",
+        "ru": "Во-вторых, напиши ей и спроси, где она.",
+        "de": "Zweitens: Schreib ihr und frag, wo sie ist.",
+        "fr": "Ensuite, écris-lui pour savoir où elle est.",
+        "es-419": "Segundo, escríbele y pregúntale dónde está.",
+        "pt-BR": "Segundo, mande mensagem e pergunte onde está."
+      }
+    },
+    {
+      "cueId": "c04_no_reply",
+      "startFrame": 550,
+      "endFrame": 720,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If she doesn't reply, or if she says she is asleep in her own room,",
+        "zh-CN": "如果她没回复，或说自己在房间睡觉，",
+        "hi": "अगर जवाब न आए या कहे वह अपने कमरे में सो रही है,",
+        "ar": "إن لم ترد أو قالت إنها نائمة في غرفتها،",
+        "tr": "Yanıt vermezse ya da odasında uyuduğunu söylerse,",
+        "id": "Jika tak membalas atau bilang tidur di kamarnya,",
+        "vi": "Nếu cô ấy không trả lời hay bảo đang ngủ phòng mình,",
+        "ja": "返信がないか、自室で寝ていると言うなら、",
+        "ko": "답이 없거나 자기 방에서 잔다고 하면,",
+        "th": "หากไม่ตอบ หรือบอกว่ากำลังหลับในห้องเธอ",
+        "pl": "Jeśli nie odpisze lub powie, że śpi u siebie,",
+        "ru": "Если она молчит или пишет, что спит у себя,",
+        "de": "Antwortet sie nicht oder schläft in ihrem Zimmer,",
+        "fr": "Si elle ne répond pas ou dit dormir chez elle,",
+        "es-419": "Si no responde o dice dormir en su cuarto,",
+        "pt-BR": "Se não responder ou disser que dorme no quarto,"
+      }
+    },
+    {
+      "cueId": "c05_do_not_leave",
+      "startFrame": 720,
+      "endFrame": 887,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "do not leave yours. The entity is testing the perimeter.",
+        "zh-CN": "别离开你的房间。那东西在试探周围。",
+        "hi": "अपना कमरा न छोड़ें। वह चीज़ घेरा जांच रही है।",
+        "ar": "لا تغادر غرفتك. الكيان يختبر المحيط.",
+        "tr": "odandan çıkma. Varlık çevreyi yokluyor.",
+        "id": "jangan keluar. Entitas itu menguji sekitar.",
+        "vi": "đừng rời phòng. Thực thể đang dò xét quanh đây.",
+        "ja": "部屋を出るな。奴は周囲を探っている。",
+        "ko": "방에서 나가지 마세요. 존재가 주변을 살핍니다.",
+        "th": "อย่าออกจากห้อง สิ่งนั้นกำลังสำรวจรอบนอก",
+        "pl": "nie wychodź. Byt sprawdza teraz teren.",
+        "ru": "не выходи. Сущность проверяет периметр.",
+        "de": "verlass dein Zimmer nicht. Es prüft das Umfeld.",
+        "fr": "ne sors pas. L'entité teste le périmètre.",
+        "es-419": "no salgas del tuyo. La entidad prueba el perímetro.",
+        "pt-BR": "não saia do seu. A entidade testa o perímetro."
+      }
+    },
+    {
+      "cueId": "c06_stay_where",
+      "startFrame": 887,
+      "endFrame": 976,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Stay exactly where you are.",
+        "zh-CN": "待在原地别动。",
+        "hi": "जहाँ हैं बिल्कुल वहीं रुकें।",
+        "ar": "ابقَ في مكانك تماماً.",
+        "tr": "Olduğun yerde sabit kal.",
+        "id": "Tetaplah persis di tempatmu.",
+        "vi": "Hãy đứng yên tại chỗ.",
+        "ja": "今いる場所から動くな。",
+        "ko": "지금 있는 자리에 그대로 계세요.",
+        "th": "อยู่ตรงที่คุณอยู่ ห้ามขยับ",
+        "pl": "Zostań dokładnie tam, gdzie jesteś.",
+        "ru": "Оставайся ровно там, где стоишь.",
+        "de": "Bleib genau dort, wo du bist.",
+        "fr": "Reste exactement où tu es.",
+        "es-419": "Quédate justo donde estás.",
+        "pt-BR": "Fique exatamente onde você está."
+      }
+    },
+    {
+      "cueId": "c07_third_ignore",
+      "startFrame": 976,
+      "endFrame": 1123,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Third, if she calls your name again, ignore it.",
+        "zh-CN": "第三，如果她再喊你的名字，别理会。",
+        "hi": "तीसरा, अगर वह फिर नाम पुकारे तो अनदेखा करें।",
+        "ar": "ثالثاً، إن نادت اسمك مجدداً فتجاهلها.",
+        "tr": "Üçüncü olarak adını tekrar seslenirse duymazdan gel.",
+        "id": "Ketiga, jika dia memanggil namamu lagi, abaikan.",
+        "vi": "Thứ ba, nếu cô ấy gọi tên bạn nữa, hãy phớt lờ.",
+        "ja": "第三に、また名前を呼ばれても無視しろ。",
+        "ko": "셋째, 다시 이름을 불러도 무시하세요.",
+        "th": "อย่างที่สาม ถ้าเรียกชื่อคุณอีก จงเมินเฉย",
+        "pl": "Po trzecie, gdy znów zawoła cię po imieniu, ignoruj.",
+        "ru": "В-третьих, если снова позовёт по имени — игнорируй.",
+        "de": "Drittens: Ruft sie deinen Namen erneut, ignoriere es.",
+        "fr": "Troisièmement, si elle rappelle ton nom, ignore-la.",
+        "es-419": "Tercero, si vuelve a llamarte, ignóralo.",
+        "pt-BR": "Terceiro, se chamar seu nome de novo, ignore."
+      }
+    },
+    {
+      "cueId": "c08_voice_hostile",
+      "startFrame": 1123,
+      "endFrame": 1278,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If the voice turns hostile or aggressive, stay silent.",
+        "zh-CN": "如果声音变得充满敌意或愤怒，保持沉默。",
+        "hi": "अगर आवाज़ आक्रामक हो जाए, तो भी चुप रहें।",
+        "ar": "إذا أصبح الصوت عدائياً، التزم الصمت.",
+        "tr": "Ses düşmanca veya saldırganlaşırsa sessiz kal.",
+        "id": "Jika suara itu berubah kasar, tetaplah diam.",
+        "vi": "Nếu giọng nói trở nên hung dữ, hãy giữ im lặng.",
+        "ja": "声が敵意を帯びて荒くなっても黙っていろ。",
+        "ko": "목소리가 적대적으로 변해도 침묵하세요.",
+        "th": "หากเสียงนั้นเกรี้ยวกราด จงเงียบไว้",
+        "pl": "Gdy głos stanie się wrogi, zachowaj ciszę.",
+        "ru": "Если голос станет враждебным — молчи.",
+        "de": "Wird die Stimme feindselig, bleib völlig still.",
+        "fr": "Si la voix devient hostile, garde le silence.",
+        "es-419": "Si la voz se vuelve hostil, guarda silencio.",
+        "pt-BR": "Se a voz ficar hostil ou agressiva, cale-se."
+      }
+    },
+    {
+      "cueId": "c09_scream_guilt",
+      "startFrame": 1278,
+      "endFrame": 1451,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If she begins to scream that you are being disrespectful, do not break.",
+        "zh-CN": "就算她尖叫指责你不尊重她，也别动摇。",
+        "hi": "अगर वह चिल्लाकर अनादर का आरोप लगाए, तो न झुकें।",
+        "ar": "إن صرخت بأنك غير محترم، فلا تضعف.",
+        "tr": "Saygısız olduğunu haykırsa bile sakın çözülme.",
+        "id": "Jika dia berteriak kamu kurang ajar, jangan goyah.",
+        "vi": "Dù cô ấy hét rằng bạn hỗn láo, đừng nao núng.",
+        "ja": "失礼だと叫び始めても、絶対に屈するな。",
+        "ko": "무례하다고 소리쳐도 절대 흔들리지 마세요.",
+        "th": "แม้จะกรีดร้องว่าคุณไม่เคารพ อย่าใจอ่อน",
+        "pl": "Nawet gdy zacznie krzyczeć o braku szacunku, trwaj.",
+        "ru": "Даже если закричит о неуважении — не сдавайся.",
+        "de": "Schreit sie, du seist respektlos, gib nicht nach.",
+        "fr": "Même si elle hurle à l'irrespect, ne cède pas.",
+        "es-419": "Si grita que le faltas al respeto, no cedas.",
+        "pt-BR": "Se gritar que é falta de respeito, não ceda."
+      }
+    },
+    {
+      "cueId": "c10_mimics_guilt",
+      "startFrame": 1451,
+      "endFrame": 1563,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Mimics use your guilt to make you move.",
+        "zh-CN": "拟态怪会利用你的愧疚逼你行动。",
+        "hi": "नकलची अपराधबोध से आपको हिलाना चाहते हैं।",
+        "ar": "المقلدون يستغلون ذنبك لدفعك للحركة.",
+        "tr": "Taklitçiler seni hareket ettirmek için suçluluğu kullanır.",
+        "id": "Peniru memakai rasa bersalah agar kamu bergerak.",
+        "vi": "Kẻ bắt chước dùng cảm giác tội lỗi để dụ bạn.",
+        "ja": "擬態は罪悪感を突いてお前を動かそうとする。",
+        "ko": "모방체는 죄책감을 이용해 움직이게 만듭니다.",
+        "th": "พวกเลียนแบบใช้ความรู้สึกผิดหลอกให้คุณขยับ",
+        "pl": "Mimiki używają poczucia winy, by cię ruszyć.",
+        "ru": "Мимики давят на вину, чтобы заставить выйти.",
+        "de": "Nachahmer nutzen Schuldgefühle, damit du dich bewegst.",
+        "fr": "Les imitateurs utilisent ta culpabilité pour te faire bouger.",
+        "es-419": "Los mímicos usan tu culpa para hacerte salir.",
+        "pt-BR": "Imitadores usam sua culpa para fazer você agir."
+      }
+    },
+    {
+      "cueId": "c11_footsteps",
+      "startFrame": 1563,
+      "endFrame": 1695,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If you hear heavy footsteps stopping right at your door, hide.",
+        "zh-CN": "如果听到沉重的脚步停在门前，快躲起来。",
+        "hi": "अगर भारी कदम दरवाज़े पर रुकें, तो छिप जाएं।",
+        "ar": "إن سمعت خطوات ثقيلة تقف عند بابك، اختبئ.",
+        "tr": "Kapının önünde duran ağır adımlar duyarsan saklan.",
+        "id": "Jika langkah berat berhenti di pintumu, sembunyi.",
+        "vi": "Nếu nghe tiếng bước nặng dừng trước cửa, hãy trốn.",
+        "ja": "重い足音がドアの前で止まったら、隠れろ。",
+        "ko": "무거운 발소리가 문 앞에 멈추면 숨으세요.",
+        "th": "ถ้าได้ยินเสียงฝีเท้าหนักหยุดหน้าประตู จงซ่อน",
+        "pl": "Gdy ciężkie kroki staną pod drzwiami, ukryj się.",
+        "ru": "Услышишь тяжёлые шаги у самой двери — прячься.",
+        "de": "Halten schwere Schritte vor deiner Tür, versteck dich.",
+        "fr": "Si des pas lourds s'arrêtent devant ta porte, cache-toi.",
+        "es-419": "Si oyes pasos pesados parar en tu puerta, escóndete.",
+        "pt-BR": "Se passos pesados pararem na porta, esconda-se."
+      }
+    },
+    {
+      "cueId": "c12_crawl_bed",
+      "startFrame": 1695,
+      "endFrame": 1787,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Crawl under your bed. Cover your mouth.",
+        "zh-CN": "爬到床底下，捂住嘴。",
+        "hi": "बिस्तर के नीचे जाएं। अपना मुँह ढक लें।",
+        "ar": "ازحف تحت سريرك وغطِّ فمك.",
+        "tr": "Yatağın altına sürün. Ağzını kapat.",
+        "id": "Merangkaklah ke kolong kasur. Tutup mulutmu.",
+        "vi": "Bò xuống gầm giường. Bịt chặt miệng lại.",
+        "ja": "ベッドの下に潜り、口を押さえろ。",
+        "ko": "침대 밑으로 기어들어가 입을 막으세요.",
+        "th": "คลานเข้าใต้เตียง แล้วปิดปากไว้",
+        "pl": "Wczołgaj się pod łóżko. Zakryj usta.",
+        "ru": "Залезь под кровать и закрой рот рукой.",
+        "de": "Kriech unters Bett. Halt dir den Mund zu.",
+        "fr": "Glisse-toi sous le lit. Couvre ta bouche.",
+        "es-419": "Métete bajo la cama. Cúbrete la boca.",
+        "pt-BR": "Entre debaixo da cama. Cubra a sua boca."
+      }
+    },
+    {
+      "cueId": "c13_handle_turn",
+      "startFrame": 1787,
+      "endFrame": 1884,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If the handle begins to turn, do not look.",
+        "zh-CN": "如果门把手开始转动，千万别看。",
+        "hi": "अगर हैंडल घूमने लगे, तो उधर मत देखें।",
+        "ar": "إذا بدأ المقبض بالدوران، لا تنظر.",
+        "tr": "Kapı kolu dönmeye başlarsa sakın bakma.",
+        "id": "Jika gagang pintu mulai berputar, jangan lihat.",
+        "vi": "Nếu tay nắm cửa bắt đầu xoay, đừng nhìn.",
+        "ja": "ドアノブが回り始めても、絶対に見るな。",
+        "ko": "문손잡이가 돌아가기 시작해도 보지 마세요.",
+        "th": "ถ้าลูกบิดเริ่มหมุน ห้ามมองเด็ดขาด",
+        "pl": "Jeśli klamka zacznie się obracać, nie patrz.",
+        "ru": "Если ручка начнёт поворачиваться — не смотри.",
+        "de": "Dreht sich die Türklinke, schau nicht hin.",
+        "fr": "Si la poignée tourne, ne regarde surtout pas.",
+        "es-419": "Si la manija empieza a girar, no mires.",
+        "pt-BR": "Se a maçaneta começar a girar, não olhe."
+      }
+    },
+    {
+      "cueId": "c14_recognition",
+      "startFrame": 1884,
+      "endFrame": 1971,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "This entity feeds on your recognition.",
+        "zh-CN": "这种实体靠你的认知为食。",
+        "hi": "यह चीज़ आपकी पहचान से ताक़त पाती है।",
+        "ar": "هذا الكيان يتغذى على إدراكك له.",
+        "tr": "Bu varlık senin onu tanımanla beslenir.",
+        "id": "Entitas ini hidup dari pengakuanmu.",
+        "vi": "Thực thể này nuôi dưỡng bằng sự nhận biết của bạn.",
+        "ja": "この存在はお前の認識を糧にしている。",
+        "ko": "이 존재는 당신의 인식을 먹고 자랍니다.",
+        "th": "สิ่งนี้เติบโตจากการที่คุณรับรู้ตัวตนมัน",
+        "pl": "Ten byt żywi się tym, że go dostrzegasz.",
+        "ru": "Эта сущность питается твоим вниманием.",
+        "de": "Dieses Wesen nährt sich davon, dass du es erkennst.",
+        "fr": "Cette entité se nourrit de ton attention.",
+        "es-419": "Esta entidad se alimenta de que la reconozcas.",
+        "pt-BR": "Essa entidade se alimenta do seu olhar."
+      }
+    },
+    {
+      "cueId": "c15_acknowledge",
+      "startFrame": 1971,
+      "endFrame": 2093,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "If you do not acknowledge it, it may lose interest.",
+        "zh-CN": "只要你不去理会它，它可能会失去兴趣。",
+        "hi": "ध्यान न देने पर उसकी रुचि खत्म हो सकती है।",
+        "ar": "إن لم تعره انتباهاً فقد يفقد اهتمامه.",
+        "tr": "Onu fark etmezsen ilgisini kaybedebilir.",
+        "id": "Jika tak dihiraukan, ia bisa kehilangan minat.",
+        "vi": "Nếu bạn lờ đi, nó có thể sẽ chán và bỏ đi.",
+        "ja": "気づかないふりをすれば、興味を失うかもしれない。",
+        "ko": "알아채지 않으면 흥미를 잃을지도 모릅니다.",
+        "th": "หากคุณไม่สนใจ มันอาจหมดความสนใจไปเอง",
+        "pl": "Jeśli go zignorujesz, może stracić zainteresowanie.",
+        "ru": "Не подашь виду — она может потерять интерес.",
+        "de": "Beachtest du es nicht, verliert es vielleicht die Lust.",
+        "fr": "Si tu l'ignores, elle perdra peut-être intérêt.",
+        "es-419": "Si no le haces caso, quizá pierda el interés.",
+        "pt-BR": "Se você ignorar, ela pode perder o interesse."
+      }
+    },
+    {
+      "cueId": "c16_morning_light",
+      "startFrame": 2093,
+      "endFrame": 2222,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "With luck, the morning light will reset the event.",
+        "zh-CN": "运气好的话，晨光会让一切恢复正常。",
+        "hi": "किस्मत रही तो सुबह की रोशनी सब सामान्य कर देगी।",
+        "ar": "مع بعض الحظ، سيعيد ضوء الصباح كل شيء.",
+        "tr": "Şanslıysan sabah ışığı bu olayı sıfırlar.",
+        "id": "Jika beruntung, cahaya pagi mengakhiri ini.",
+        "vi": "May mắn thì ánh bình minh sẽ xóa sạch sự việc.",
+        "ja": "運が良ければ、朝の光が異変をリセットする。",
+        "ko": "운이 좋다면 아침 햇살이 이 현상을 끝낼 겁니다.",
+        "th": "ถ้าโชคดี แสงยามเช้าจะรีเซ็ตเหตุการณ์นี้",
+        "pl": "Przy odrobinie szczęścia świt zakończy ten stan.",
+        "ru": "Если повезёт, утренний свет всё сбросит.",
+        "de": "Mit Glück setzt das Morgenlicht alles zurück.",
+        "fr": "Avec de la chance, l'aube effacera l'événement.",
+        "es-419": "Con suerte, la luz del día reiniciará todo.",
+        "pt-BR": "Com sorte, a luz da manhã reiniciará tudo."
+      }
+    },
+    {
+      "cueId": "c17_whisper_ear",
+      "startFrame": 2222,
+      "endFrame": 2462,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "But if after you hide, you hear her voice whispering from right behind your ear,",
+        "zh-CN": "但如果你躲好后，听见她在你耳后低语，",
+        "hi": "पर छिपने के बाद उसकी फुसफुसाहट कान के पीछे सुनाई दे,",
+        "ar": "لكن إن سمعت همسها خلف أذنك مباشرة بعد اختبائك،",
+        "tr": "Ama saklandıktan sonra tam kulağının arkasından fısıldarsa,",
+        "id": "Namun jika setelah sembunyi bisikannya tepat di telingamu,",
+        "vi": "Nhưng nếu trốn xong mà nghe tiếng thì thầm ngay sau tai,",
+        "ja": "だが隠れた後、耳の真後ろで彼女の囁きが聞こえたら、",
+        "ko": "하지만 숨은 뒤 바로 귀 뒤에서 속삭임이 들린다면,",
+        "th": "แต่ถ้าซ่อนแล้วได้ยินเสียงกระซิบชิดหลังหูคุณ",
+        "pl": "Lecz jeśli po ukryciu usłyszysz jej szept tuż za uchem,",
+        "ru": "Но если в укрытии услышишь шёпот прямо за ухом,",
+        "de": "Hörst du im Versteck jedoch ihr Flüstern dicht am Ohr,",
+        "fr": "Mais si une fois caché tu entends son souffle derrière ton oreille,",
+        "es-419": "Pero si al esconderte oyes su susurro detrás de tu oído,",
+        "pt-BR": "Mas se ao esconder você ouvir um sussurro atrás da orelha,"
+      }
+    },
+    {
+      "cueId": "c18_protocol_over",
+      "startFrame": 2462,
+      "endFrame": 2616,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "then the protocol is over. You didn't hide fast enough.",
+        "zh-CN": "那守则就结束了。你躲得不够快。",
+        "hi": "तो नियम समाप्त हो चुके हैं। आप देर से छिपे।",
+        "ar": "فقد انتهى البروتوكول. لم تختبئ بسرعة كافية.",
+        "tr": "protokol bitmiştir. Yeterince hızlı saklanamadın.",
+        "id": "protokol berakhir. Kamu kurang cepat bersembunyi.",
+        "vi": "quy tắc đã kết thúc. Bạn đã trốn quá chậm.",
+        "ja": "手順は終わりだ。隠れるのが遅すぎたのだ。",
+        "ko": "수칙은 끝났습니다. 충분히 빨리 숨지 못했군요.",
+        "th": "กฎก็จบลงแล้ว คุณซ่อนตัวช้าเกินไป",
+        "pl": "protokół dobiegł końca. Ukryłeś się za wolno.",
+        "ru": "протокол окончен. Ты спрятался слишком поздно.",
+        "de": "ist das Protokoll vorbei. Du warst zu langsam.",
+        "fr": "le protocole est fini. Tu t'es caché trop tard.",
+        "es-419": "el protocolo terminó. No te escondiste a tiempo.",
+        "pt-BR": "então o protocolo acabou. Você demorou demais."
+      }
+    }
+  ]
+}
+

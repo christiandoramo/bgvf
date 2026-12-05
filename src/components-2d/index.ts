@@ -7,6 +7,7 @@ export {
 export { ClueDiagram } from "./ClueDiagram.tsx";
 export { CutawayFloorplan } from "./CutawayFloorplan.tsx";
 export {
+  AnomalyReticle,
   DiegeticOverlayLayer,
   DiegeticPhone,
   OnomatopoeiaBadge,

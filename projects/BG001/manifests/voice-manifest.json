@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "scope": "full_episode",
+  "presetId": "bgvf_vocal_conservative_v1",
+  "recordingSession": {
+    "device": "Samsung Galaxy A14",
+    "distanceCm": null,
+    "angleDegrees": null,
+    "roomDescription": null,
+    "roomToneFile": null,
+    "roomToneDurationSeconds": null,
+    "backupLocation": null
+  },
+  "blocks": [
+    {
+      "blockId": "BG001_s01_b01",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s01_l01",
+          "intentPtBr": "Você conhece cada cômodo da sua casa.",
+          "oralEn": "You know every room in your house.",
+          "directedEn": "[SLOWER] You know [EMPHASIS: every] room in your house. [PAUSE]",
+          "reversePtBr": "Você conhece cada cômodo na sua casa.",
+          "keywords": ["every", "room", "house"]
+        },
+        {
+          "lineId": "BG001_s01_l02",
+          "intentPtBr": "Mas hoje à noite, às duas da manhã, você para no corredor.",
+          "oralEn": "But tonight, at two A.M., you stop in the hall.",
+          "directedEn": "But tonight, [PAUSE] at [EMPHASIS: two] A.M., you stop in the hall. [PAUSE]",
+          "reversePtBr": "Mas esta noite, às duas da manhã, você para no corredor.",
+          "keywords": ["tonight", "two", "A.M.", "stop", "hall"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s01_b02",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s01_l03",
+          "intentPtBr": "Há uma porta nova no segundo andar.",
+          "oralEn": "There is a new door on the second floor.",
+          "directedEn": "There is a [EMPHASIS: new] door on the second floor. [PAUSE]",
+          "reversePtBr": "Há uma porta nova no segundo andar.",
+          "keywords": ["new", "door", "second", "floor"]
+        },
+        {
+          "lineId": "BG001_s01_l04",
+          "intentPtBr": "Essa porta não estava aqui ontem.",
+          "oralEn": "That door was not here yesterday.",
+          "directedEn": "[LOWER] That door was [EMPHASIS: not] here yesterday. [PAUSE]",
+          "reversePtBr": "Aquela porta não estava aqui ontem.",
+          "keywords": ["door", "not", "here", "yesterday"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s01_b03",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s01_l05",
+          "intentPtBr": "Agora olhe para a planta da casa.",
+          "oralEn": "Now look at the house plan.",
+          "directedEn": "[FASTER] Now [EMPHASIS: look] at the house plan. [PAUSE]",
+          "reversePtBr": "Agora olhe para a planta da casa.",
+          "keywords": ["look", "house", "plan"]
+        },
+        {
+          "lineId": "BG001_s01_l06",
+          "intentPtBr": "Atrás daquela parede, não existe nenhum cômodo.",
+          "oralEn": "Behind that wall, there is no room.",
+          "directedEn": "[SLOWER] Behind that wall, [PAUSE] there is [EMPHASIS: no] room. [PAUSE]",
+          "reversePtBr": "Atrás daquela parede, não há cômodo.",
+          "keywords": ["behind", "wall", "no", "room"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s01_b04",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s01_l07",
+          "intentPtBr": "Existe apenas ar vazio acima do quintal.",
+          "oralEn": "There is only empty air above the yard.",
+          "directedEn": "There is only [EMPHASIS: empty] air above the yard. [PAUSE]",
+          "reversePtBr": "Há apenas ar vazio acima do quintal.",
+          "keywords": ["only", "empty", "air", "above", "yard"]
+        },
+        {
+          "lineId": "BG001_s01_l08",
+          "intentPtBr": "Esta porta não deveria estar aqui.",
+          "oralEn": "This door should not be here.",
+          "directedEn": "[LOWER] [SLOWER] This door should [EMPHASIS: not] be here. [PAUSE]",
+          "reversePtBr": "Esta porta não deveria estar aqui.",
+          "keywords": ["this", "door", "should", "not", "here"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s02_b05",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s02_l09",
+          "intentPtBr": "Você desce a escada com seu telefone.",
+          "oralEn": "You go down the stairs with your phone.",
+          "directedEn": "You go down the [EMPHASIS: stairs] with your phone. [PAUSE]",
+          "reversePtBr": "Você desce as escadas com seu telefone.",
+          "keywords": ["down", "stairs", "phone"]
+        },
+        {
+          "lineId": "BG001_s02_l10",
+          "intentPtBr": "Lá fora no quintal, você confere aquela parede.",
+          "oralEn": "Outside in the yard, you check that wall.",
+          "directedEn": "Outside in the yard, [PAUSE] you [EMPHASIS: check] that wall. [PAUSE]",
+          "reversePtBr": "Lá fora no quintal, você checa aquela parede.",
+          "keywords": ["outside", "yard", "check", "wall"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s02_b06",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s02_l11",
+          "intentPtBr": "Lá em cima, você vê apenas tijolo escuro e liso.",
+          "oralEn": "Up there, you see only flat dark brick.",
+          "directedEn": "[SLOWER] Up there, [PAUSE] you see only [EMPHASIS: flat] dark brick. [PAUSE]",
+          "reversePtBr": "Lá em cima, você vê apenas tijolo escuro e liso.",
+          "keywords": ["only", "flat", "dark", "brick"]
+        },
+        {
+          "lineId": "BG001_s02_l12",
+          "intentPtBr": "De volta ao corredor, luz amarela passa por baixo da porta.",
+          "oralEn": "Back in the hall, yellow light comes under the door.",
+          "directedEn": "Back in the hall, [PAUSE] [EMPHASIS: yellow] light comes under the door. [PAUSE]",
+          "reversePtBr": "De volta ao corredor, luz amarela vem por baixo da porta.",
+          "keywords": ["hall", "yellow", "light", "under", "door"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s03_b07",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s03_l13",
+          "intentPtBr": "Sua luz ilumina uma chave fria de metal no piso.",
+          "oralEn": "Your light hits a cold metal key on the floor.",
+          "directedEn": "Your light hits a [EMPHASIS: cold] metal key on the floor. [PAUSE]",
+          "reversePtBr": "Sua luz atinge uma chave fria de metal no chão.",
+          "keywords": ["light", "cold", "metal", "key", "floor"]
+        },
+        {
+          "lineId": "BG001_s03_l14",
+          "intentPtBr": "Seu telefone vibra uma vez e fica sem sinal.",
+          "oralEn": "Your phone shakes once and shows no signal.",
+          "directedEn": "[FASTER] Your phone shakes once [PAUSE] and shows [EMPHASIS: no] signal. [PAUSE]",
+          "reversePtBr": "Seu telefone treme uma vez e mostra sem sinal.",
+          "keywords": ["phone", "shakes", "once", "no", "signal"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s03_b08",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s03_l15",
+          "intentPtBr": "Então batidas lentas vêm de dentro daquela parede.",
+          "oralEn": "Then slow knocks come from inside that wall.",
+          "directedEn": "[SLOWER] Then [EMPHASIS: slow] knocks come from inside that wall. [PAUSE]",
+          "reversePtBr": "Então batidas lentas vêm de dentro daquela parede.",
+          "keywords": ["slow", "knocks", "inside", "wall"]
+        },
+        {
+          "lineId": "BG001_s03_l16",
+          "intentPtBr": "Alguém está parado do outro lado.",
+          "oralEn": "Someone is standing on the other side.",
+          "directedEn": "[LOWER] Someone is [EMPHASIS: standing] on the other side. [PAUSE]",
+          "reversePtBr": "Alguém está parado do outro lado.",
+          "keywords": ["someone", "standing", "other", "side"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s04_b09",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s04_l17",
+          "intentPtBr": "A maçaneta da porta começa a girar bem devagar.",
+          "oralEn": "The door handle starts to turn very slowly.",
+          "directedEn": "[SLOWER] The door handle starts to [EMPHASIS: turn] very slowly. [PAUSE]",
+          "reversePtBr": "A maçaneta da porta começa a girar bem devagar.",
+          "keywords": ["door", "handle", "turn", "slowly"]
+        },
+        {
+          "lineId": "BG001_s04_l18",
+          "intentPtBr": "Você apaga sua lanterna e entra no armário.",
+          "oralEn": "You turn off your light and step into the closet.",
+          "directedEn": "[FASTER] You turn off your light [PAUSE] and step into the [EMPHASIS: closet]. [PAUSE]",
+          "reversePtBr": "Você apaga sua luz e entra no armário.",
+          "keywords": ["turn", "off", "light", "step", "closet"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s04_b10",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s04_l19",
+          "intentPtBr": "Você observa o corredor pelas frestas de madeira.",
+          "oralEn": "You watch the hall between the wood slats.",
+          "directedEn": "You [EMPHASIS: watch] the hall between the wood slats. [PAUSE]",
+          "reversePtBr": "Você observa o corredor entre as ripas de madeira.",
+          "keywords": ["watch", "hall", "wood", "slats"]
+        },
+        {
+          "lineId": "BG001_s04_l20",
+          "intentPtBr": "Você fica em silêncio e conta cinco segundos lentos.",
+          "oralEn": "You stay silent and count five slow seconds.",
+          "directedEn": "[LOWER] [SLOWER] You stay [EMPHASIS: silent] and count five slow seconds. [PAUSE]",
+          "reversePtBr": "Você fica em silêncio e conta cinco segundos lentos.",
+          "keywords": ["stay", "silent", "count", "five", "seconds"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s05_b11",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s05_l21",
+          "intentPtBr": "A porta pesada se abre com um som grave.",
+          "oralEn": "The heavy door opens with a low sound.",
+          "directedEn": "[SLOWER] The heavy door [EMPHASIS: opens] with a low sound. [PAUSE]",
+          "reversePtBr": "A porta pesada abre com um som baixo.",
+          "keywords": ["heavy", "door", "opens", "low", "sound"]
+        },
+        {
+          "lineId": "BG001_s05_l22",
+          "intentPtBr": "Ninguém pisa para fora no chão do corredor.",
+          "oralEn": "Nobody steps out onto the hall floor.",
+          "directedEn": "Nobody steps [EMPHASIS: out] onto the hall floor. [PAUSE]",
+          "reversePtBr": "Ninguém pisa para fora no piso do corredor.",
+          "keywords": ["nobody", "steps", "out", "hall", "floor"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s05_b12",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s05_l23",
+          "intentPtBr": "Dentro da porta aberta, você vê seu próprio corredor.",
+          "oralEn": "Inside the open door, you see your own hall.",
+          "directedEn": "Inside the open door, [PAUSE] you see your [EMPHASIS: own] hall. [PAUSE]",
+          "reversePtBr": "Dentro da porta aberta, você vê seu próprio corredor.",
+          "keywords": ["inside", "open", "door", "own", "hall"]
+        },
+        {
+          "lineId": "BG001_s05_l24",
+          "intentPtBr": "Uma figura escura está parada bem diante do seu armário.",
+          "oralEn": "A dark figure stands right before your closet.",
+          "directedEn": "[LOWER] A dark figure stands [EMPHASIS: right] before your closet. [PAUSE]",
+          "reversePtBr": "Uma figura escura está bem em frente ao seu armário.",
+          "keywords": ["dark", "figure", "stands", "right", "closet"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s06_b13",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s06_l25",
+          "intentPtBr": "Dentro daquela visão, a figura estende a mão para o armário.",
+          "oralEn": "Inside that view, the figure reaches for the closet door.",
+          "directedEn": "Inside that view, [PAUSE] the figure [EMPHASIS: reaches] for the closet door. [PAUSE]",
+          "reversePtBr": "Dentro daquela visão, a figura alcança a porta do armário.",
+          "keywords": ["view", "figure", "reaches", "closet", "door"]
+        },
+        {
+          "lineId": "BG001_s06_l26",
+          "intentPtBr": "No mesmo instante, a maçaneta do seu armário gira lá fora.",
+          "oralEn": "At the same time, your own closet handle turns outside.",
+          "directedEn": "[FASTER] At the same time, [PAUSE] your [EMPHASIS: own] closet handle turns outside. [PAUSE]",
+          "reversePtBr": "Ao mesmo tempo, a maçaneta do seu próprio armário gira lá fora.",
+          "keywords": ["same", "time", "own", "closet", "handle", "turns"]
+        }
+      ]
+    },
+    {
+      "blockId": "BG001_s06_b14",
+      "status": "pending_recording",
+      "rawTakes": [],
+      "selectedTake": null,
+      "processedFile": null,
+      "processedSha256": null,
+      "durationSeconds": null,
+      "loudness": null,
+      "gate": null,
+      "lines": [
+        {
+          "lineId": "BG001_s06_l27",
+          "intentPtBr": "Aquela porta não leva para fora da sua casa.",
+          "oralEn": "That door does not lead outside your house.",
+          "directedEn": "[SLOWER] That door does [EMPHASIS: not] lead outside your house. [PAUSE]",
+          "reversePtBr": "Aquela porta não leva para fora da sua casa.",
+          "keywords": ["door", "not", "lead", "outside", "house"]
+        },
+        {
+          "lineId": "BG001_s06_l28",
+          "intentPtBr": "Ela mostra seu corredor cinco segundos no futuro.",
+          "oralEn": "It shows your hall five seconds in the future.",
+          "directedEn": "[LOWER] [SLOWER] It shows your hall [PAUSE] [EMPHASIS: five] seconds in the future. [PAUSE]",
+          "reversePtBr": "Ela mostra seu corredor cinco segundos no futuro.",
+          "keywords": ["shows", "hall", "five", "seconds", "future"]
+        }
+      ]
+    }
+  ]
+}
+

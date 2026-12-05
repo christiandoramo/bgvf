@@ -20,9 +20,9 @@ flowchart TD
     FIX3["Ajuste Pontual\n(Troca texto pelo que foi falado se claro,\nou regrava APENAS o bloco problemático)"]
     E4["4. Voice Lock & Extração de Tempos\n(IA: npm run voice:sync -> narration_master.wav + timing-map.json em 30 FPS)"]
     E5["5. Tradução 16 Idiomas (8+8) & BeatManifest\n(IA: traduz do texto travado + monta cenas 2D/PS1 3D usando timing-map.json)"]
-    E6["6. Preview Visual & Revisão Humana\n(IA: cli validate + stills + render-draft -> Humano aprova ou pede ajustes)"]
-    G6{"Visual 2D/3D e\n16 Legendas aprovados?"}
-    E7["7. Render Final Determinístico & Pacote\n(IA: cli render-final + verify-video + cli package -> MP4 + SHA-256)"]
+    E6["6. Preview Visual, Animatic & Crítica\n(IA: cli validate + stills + frame-strips + animatic + render-draft -> Humano aprova ou pede ajustes)"]
+    G6{"Visual 2D/3D, 16 Legendas\ne Scorecard >= 8/10 OK?"}
+    E7["7. Render Final Determinístico, QA & Pacote\n(IA: cli render-final + cli qa + verify-video + cli package -> MP4 + SHA-256)"]
 
     E1 --> E2 --> E3 --> G3
     G3 -- "Não" --> FIX3 --> E2
@@ -96,7 +96,7 @@ flowchart TD
     --concat-out voice-recordings/processed/<PROJ>_narration_master.wav \
     --out projects/<PROJ>/manifests/timing-map.json
   ```
-  *(Para análises avulsas de um áudio único de prática, a ferramenta também suporta `npm run voice:sync -- <arquivoAudio> --out <timing-map.json>`).*
+  *(O comando espelha automaticamente `public/audio/<PROJ>_narration_master.wav` para empacotamento determinístico via `staticFile` do Remotion; para análises avulsas de um áudio único de prática, também suporta `npm run voice:sync -- <arquivoAudio> --script <script.json> --out <timing-map.json>`).*
 - **Processamento da Fábrica:**
   - Mede com `ffprobe` a duração real de cada bloco WAV aprovado;
   - Concatena os blocos em `48000 Hz` estéreo com pausas determinísticas (`leadIn`, `gapMs`, `tail`), **sem jamais aplicar time-stretch ou acelerar a fala (`D-007`)**;
@@ -116,14 +116,18 @@ flowchart TD
 
 ---
 
-### Etapa 6 — Preview Visual e Aprovação Humana
-- **Responsável:** IA gera previews → Humano revisa e aprova (ou pede ajustes).
+### Etapa 6 — Preview Visual, Animatic, Frame Strips e Aprovação Humana
+- **Responsável:** IA gera previews e scorecard inicial → Humano revisa e aprova (ou pede ajustes localizados por `--beat`).
 - **Comandos executados pela IA:**
   ```bash
   npm run cli -- stills <PROJ>
+  npm run cli -- frame-strips <PROJ>
+  npm run cli -- animatic <PROJ>
   npm run cli -- render-draft <PROJ>
+  npm run cli -- scorecard-init <PROJ>
   ```
-- **Input Humano:** Abrir `out/<PROJ>/contact-sheet.png`, os previews reduzidos (`540×960` e `360×640`) e o draft MP4 no celular/computador.
+  *(Para testar correções pontuais sem re-renderizar tudo: `npm run cli -- render-draft <PROJ> --beat <beatId>`).*
+- **Input Humano:** Abrir `out/<PROJ>/contact-sheet.png`, `out/<PROJ>/frame-strips.png`, os previews reduzidos (`540×960` e `360×640`), o animatic/draft MP4 e registrar notas/ajustes de crítica.
 - **Prompt pronto para enviar à IA:**
   ```text
   Revisei o preview da Etapa 6 do projeto <BG001 ou BG003>:
@@ -139,7 +143,8 @@ flowchart TD
 - **Comandos executados pela fábrica:**
   ```bash
   npm run cli -- render-final <PROJ>
-  node scripts/qa/verify-video.mjs out/<PROJ>/<PROJ>-final.mp4
+  npm run cli -- qa <PROJ>
+  node src/cli/qa/verify-video.mjs out/<PROJ>/<PROJ>-final.mp4 --manifest projects/<PROJ>/manifests/episode.manifest.json
   npm run cli -- package <PROJ>
   ```
 - **Processamento da Fábrica:**

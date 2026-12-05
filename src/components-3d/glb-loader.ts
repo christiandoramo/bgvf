@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cancelRender, continueRender, delayRender } from "remotion";
 import * as THREE from "three";
 import { type GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -95,6 +95,7 @@ export function enforcePs1LowPolyMaterials(root: THREE.Object3D): void {
   });
 }
 
+let cachedVaultSync: Preloaded3DVault | null = null;
 let cachedVaultPromise: Promise<Preloaded3DVault> | null = null;
 
 function loadVaultOnce(): Promise<Preloaded3DVault> {
@@ -132,7 +133,7 @@ function loadVaultOnce(): Promise<Preloaded3DVault> {
         }),
       );
 
-      return {
+      const loaded: Preloaded3DVault = {
         gltfs: new Map(gltfEntries),
         faceTextures: Object.fromEntries(faceEntries) as Record<FaceSwapState, THREE.Texture>,
         surfaceTextures: Object.fromEntries(surfaceEntries) as Record<
@@ -140,6 +141,8 @@ function loadVaultOnce(): Promise<Preloaded3DVault> {
           THREE.Texture
         >,
       };
+      cachedVaultSync = loaded;
+      return loaded;
     })();
   }
   return cachedVaultPromise;
@@ -182,25 +185,66 @@ export function instantiateDeterministicGlb(
   return clone;
 }
 
-export function usePreloaded3DVault(): Preloaded3DVault | null {
-  const [vault, setVault] = useState<Preloaded3DVault | null>(null);
-  const [handle] = useState(() => delayRender("bgvf-preload-local-3d-glb-vault"));
+export function usePreloaded3DVault(enabled = true): Preloaded3DVault | null {
+  const [vault, setVault] = useState<Preloaded3DVault | null>(() =>
+    enabled ? cachedVaultSync : null,
+  );
+  const [handle, setHandle] = useState<number | null>(() =>
+    enabled && !cachedVaultSync ? delayRender("bgvf-preload-local-3d-glb-vault") : null,
+  );
+  const continuedRef = useRef(false);
 
   useEffect(() => {
+    if (!enabled) return;
+    if (cachedVaultSync) {
+      if (!vault) setVault(cachedVaultSync);
+      return;
+    }
+
     let active = true;
+    const activeHandle = handle ?? delayRender("bgvf-preload-local-3d-glb-vault");
+    if (handle === null) {
+      continuedRef.current = false;
+      setHandle(activeHandle);
+    }
+
     loadVaultOnce()
       .then((loaded) => {
-        if (active) setVault(loaded);
-        continueRender(handle);
+        if (active) {
+          setVault(loaded);
+        }
       })
       .catch((err) => {
-        cancelRender(err);
+        if (active) {
+          cancelRender(err);
+        }
       });
+
     return () => {
       active = false;
     };
-  }, [handle]);
+  }, [enabled, handle, vault]);
 
-  return vault;
+  // Libera o delayRender somente APÓS o React commitar `vault !== null` na árvore,
+  // evitando race condition em que o Remotion captura o frame antes do <ThreeCanvas> montar.
+  useEffect(() => {
+    if (handle === null || continuedRef.current) return;
+    if (!enabled || vault !== null) {
+      let cancelled = false;
+      const rafId = requestAnimationFrame(() => {
+        if (!cancelled && !continuedRef.current) {
+          continuedRef.current = true;
+          continueRender(handle);
+        }
+      });
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(rafId);
+      };
+    }
+    return undefined;
+  }, [enabled, handle, vault]);
+
+  return enabled ? (vault ?? cachedVaultSync) : null;
 }
 

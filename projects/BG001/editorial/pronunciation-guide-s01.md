@@ -71,7 +71,7 @@ Você tem **três opções gratuitas e sem API paga** já preparadas neste works
    - gravar seu próprio ensaio no navegador para comparar na hora (em memória, sem salvar nada em nuvem);
    - abrir com um clique a pronúncia humana gratuita de cada palavra crítica no *Cambridge Dictionary*.
 2. **Arquivos WAV offline de referência rítmica (`projects/BG001/study-only/audio/`):**
-   Gerados localmente via `node scripts/generate-study-audio.mjs` (usando `libflite` embutido no FFmpeg local, sem rede). Ignorados pelo Git (`.gitignore`) e bloqueados pelo schema do `VoiceManifest` para que jamais possam ser usados como áudio de produção.
+   Gerados localmente via `npm run voice:study` (`node src/cli/voice/study-audio.mjs`, usando `libflite` embutido no FFmpeg local, sem rede). Ignorados pelo Git (`.gitignore`) e bloqueados pelo schema do `VoiceManifest` para que jamais possam ser usados como áudio de produção.
 3. **Consulta gratuita palavra a palavra (voz humana de dicionário):**
    - `should`: https://dictionary.cambridge.org/pronunciation/english/should
    - `every`: https://dictionary.cambridge.org/pronunciation/english/every

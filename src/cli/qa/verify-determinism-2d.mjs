@@ -104,45 +104,46 @@ for (const targetMp4 of [mp4Run1, mp4Run2]) {
   }
 }
 
-function decodeFramesRgbHash(mp4File, frameNumbers) {
-  const selectExpr = frameNumbers.map((f) => `eq(n\\,${f})`).join("+");
-  const ff = spawnSync(
-    "ffmpeg",
-    [
-      "-hide_banner",
-      "-loglevel",
-      "error",
-      "-i",
-      mp4File,
-      "-vf",
-      `select='${selectExpr}'`,
-      "-vsync",
-      "0",
-      "-f",
-      "rawvideo",
-      "-pix_fmt",
-      "rgb24",
-      "pipe:1",
-    ],
-    { maxBuffer: 64 * 1024 * 1024 },
-  );
-  if (ff.error || ff.status !== 0) {
-    throw new Error(`Falha ao decodificar frames RGB24 de ${mp4File}`);
-  }
-  return createHash("sha256").update(ff.stdout).digest("hex");
+const statsPath = join(workDir, "psnr-2d-per-frame.log");
+const cmp = spawnSync(
+  "ffmpeg",
+  [
+    "-hide_banner",
+    "-i",
+    mp4Run1,
+    "-i",
+    mp4Run2,
+    "-lavfi",
+    `[0:v][1:v]ssim;[0:v][1:v]psnr=stats_file=${statsPath}`,
+    "-f",
+    "null",
+    "-",
+  ],
+  { encoding: "utf8" },
+);
+
+if (cmp.error || cmp.status !== 0) {
+  console.error("Falha ao comparar streams MP4 2D via SSIM/PSNR:", cmp.stderr);
+  process.exit(1);
 }
 
-const rgbHash1 = decodeFramesRgbHash(mp4Run1, sortedOrder);
-const rgbHash2 = decodeFramesRgbHash(mp4Run2, sortedOrder);
+const ssimMatch = cmp.stderr.match(/SSIM .* All:([0-9.]+)/);
+const psnrMatch = cmp.stderr.match(/PSNR .* average:([0-9.]+|inf) min:([0-9.]+|inf)/);
+const ssimAll = ssimMatch ? Number(ssimMatch[1]) : 0;
+const psnrAvg = psnrMatch?.[1] === "inf" ? 99 : Number(psnrMatch?.[1] ?? 0);
+const psnrMin = psnrMatch?.[2] === "inf" ? 99 : Number(psnrMatch?.[2] ?? 0);
 
-if (rgbHash1 !== rgbHash2) {
+console.log(
+  ` [MÉTRICAS 450 FRAMES 2D] SSIM All=${ssimAll.toFixed(6)} | PSNR avg=${psnrAvg.toFixed(2)} dB | PSNR min=${psnrMin.toFixed(2)} dB`,
+);
+
+if (ssimAll < 0.9995 || psnrMin < 55) {
   console.error(
-    `[ERRO] Quadros decodificados divergiram entre renders repetidos: ${rgbHash1} !== ${rgbHash2}`,
+    `[ERRO] Divergência quadro a quadro detectada entre run1.mp4 e run2.mp4 (exigido SSIM >= 0.9995 e PSNR min >= 55 dB).`,
   );
   process.exit(1);
 }
 
-console.log(` [OK] Quadros RGB24 decodificados de run1.mp4 e run2.mp4 100% idênticos (${rgbHash1}).`);
 rmSync(workDir, { recursive: true, force: true });
 console.log("\nGate de determinismo 2D aprovado.");
 

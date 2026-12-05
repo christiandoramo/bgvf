@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { interpolate, spring } from "remotion";
 import type {
+  AnomalyReticleOverlaySchema,
   DiegeticOverlay2DSchema,
   DiegeticPhoneOverlaySchema,
   OnomatopoeiaOverlaySchema,
@@ -145,6 +146,98 @@ export const DiegeticPhone: FC<DiegeticPhoneProps> = ({
   );
 };
 
+export interface AnomalyReticleProps {
+  overlay: z.infer<typeof AnomalyReticleOverlaySchema>;
+  localFrame: number;
+  fps: number;
+  monoFontFamily: string;
+}
+
+export const AnomalyReticle: FC<AnomalyReticleProps> = ({
+  overlay,
+  localFrame,
+  fps,
+  monoFontFamily,
+}) => {
+  const relFrame = localFrame - overlay.startOffsetFrame;
+  if (relFrame < 0 || relFrame >= overlay.durationInFrames) return null;
+
+  const lockIn = spring({
+    frame: relFrame,
+    fps,
+    config: { damping: 14, stiffness: 180, mass: 0.7 },
+  });
+  const pulse = interpolate(relFrame % 24, [0, 12, 23], [0.82, 1, 0.82], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const fadeOut = interpolate(
+    relFrame,
+    [overlay.durationInFrames - 8, overlay.durationInFrames - 1],
+    [1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const accent = accentColorForTone(overlay.tone);
+  const size = overlay.radiusPx * 2;
+  const scale = 1.28 - 0.28 * lockIn;
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: `${overlay.targetX}%`,
+        top: `${overlay.targetY}%`,
+        transform: `translate(-50%, -50%) scale(${scale})`,
+        opacity: fadeOut,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 10,
+        pointerEvents: "none",
+      }}
+    >
+      <svg width={size} height={size} viewBox="0 0 160 160" style={{ opacity: pulse }}>
+        <circle
+          cx="80"
+          cy="80"
+          r="62"
+          fill="rgba(16, 16, 24, 0.22)"
+          stroke={accent}
+          strokeWidth="3.5"
+          strokeDasharray="12 8"
+        />
+        <path
+          d="M22 46V22H46 M114 22H138V46 M22 114V138H46 M114 138H138V114"
+          fill="none"
+          stroke={TACTICAL_PALETTE.bonePaper}
+          strokeWidth="4"
+        />
+        <line x1="80" y1="8" x2="80" y2="28" stroke={accent} strokeWidth="3" />
+        <line x1="80" y1="132" x2="80" y2="152" stroke={accent} strokeWidth="3" />
+        <line x1="8" y1="80" x2="28" y2="80" stroke={accent} strokeWidth="3" />
+        <line x1="132" y1="80" x2="152" y2="80" stroke={accent} strokeWidth="3" />
+      </svg>
+      <div
+        style={{
+          backgroundColor: "rgba(16, 16, 24, 0.92)",
+          border: `2.5px solid ${accent}`,
+          borderRadius: 6,
+          padding: "5px 14px",
+          fontFamily: monoFontFamily,
+          fontSize: 22,
+          fontWeight: 700,
+          letterSpacing: 2,
+          color: accent,
+          boxShadow: "0 6px 20px rgba(0, 0, 0, 0.65)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {overlay.label}
+      </div>
+    </div>
+  );
+};
+
 export const DiegeticOverlayLayer: FC<{
   beatId: string;
   overlay?: z.infer<typeof DiegeticOverlay2DSchema>;
@@ -157,6 +250,16 @@ export const DiegeticOverlayLayer: FC<{
     return (
       <OnomatopoeiaBadge
         beatId={beatId}
+        overlay={overlay}
+        localFrame={localFrame}
+        fps={fps}
+        monoFontFamily={monoFontFamily}
+      />
+    );
+  }
+  if (overlay.type === "anomaly_reticle") {
+    return (
+      <AnomalyReticle
         overlay={overlay}
         localFrame={localFrame}
         fps={fps}

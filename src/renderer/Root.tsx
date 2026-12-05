@@ -23,17 +23,22 @@ export const Root: FC = () => {
         fps={BG_150_SPEC.fps}
         width={BG_150_SPEC.width}
         height={BG_150_SPEC.height}
-        defaultProps={{ manifest: defaultManifest } satisfies Bg150CompositionProps}
+        defaultProps={{
+          manifest: defaultManifest,
+          showSafeZoneGuides: false,
+        } satisfies Bg150CompositionProps}
         calculateMetadata={({ props }) => {
-          const parsed = BeatManifestSchema.parse(
-            (props as unknown as Bg150CompositionProps).manifest,
-          );
+          const rawProps = props as unknown as Bg150CompositionProps;
+          const parsed = BeatManifestSchema.parse(rawProps.manifest);
           return {
             durationInFrames: parsed.durationInFrames,
             fps: parsed.fps,
             width: parsed.width,
             height: parsed.height,
-            props: { manifest: parsed },
+            props: {
+              manifest: parsed,
+              showSafeZoneGuides: Boolean(rawProps.showSafeZoneGuides),
+            },
           };
         }}
       />

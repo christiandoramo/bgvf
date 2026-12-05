@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, relative, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 import { BG_150_SPEC } from "../../schemas/video-spec.ts";
@@ -163,6 +163,7 @@ let scriptPathArg = null;
 let audioPathArg = null;
 let outJsonArg = null;
 let concatOutArg = null;
+let mirrorToPublic = true;
 let noiseDb = -26;
 let minSilenceSec = 0.45;
 let minPauseMs = 160;
@@ -181,6 +182,8 @@ for (let i = 0; i < args.length; i += 1) {
     outJsonArg = args[++i] ?? null;
   } else if (arg === "--concat-out") {
     concatOutArg = args[++i] ?? null;
+  } else if (arg === "--no-public-mirror") {
+    mirrorToPublic = false;
   } else if (arg === "--noise-db") {
     noiseDb = Number(args[++i]);
   } else if (arg === "--min-silence") {
@@ -263,6 +266,17 @@ if (manifestPathArg) {
       tailMs / 1000,
     );
     console.log(`[OK] Faixa master concatenada: ${concatOutArg}`);
+
+    if (mirrorToPublic) {
+      const publicAudioAbs = resolve(repoRoot, "public", "audio", basename(outMasterAbs));
+      if (publicAudioAbs !== outMasterAbs) {
+        mkdirSync(dirname(publicAudioAbs), { recursive: true });
+        copyFileSync(outMasterAbs, publicAudioAbs);
+        console.log(
+          `[OK] Cópia pronta para staticFile do Remotion: ${relative(repoRoot, publicAudioAbs)}`,
+        );
+      }
+    }
   }
 
   payload = {

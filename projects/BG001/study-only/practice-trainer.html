@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BG001 · Treinador Privado de Pronúncia (Cena 1)</title>
+  <title>BG001 · Treinador Privado de Pronúncia (Episódio Completo · Cenas 1 a 6)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -13,7 +13,7 @@
       --accent: #f0c75e;
       --text: #ececf4;
       --muted: #a4a4bc;
-      --danger: #ff6b6b;
+      --danger: #d94854;
       --ok: #6be6a8;
     }
     * { box-sizing: border-box; }
@@ -25,16 +25,16 @@
       color: var(--text);
       line-height: 1.5;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
+    .wrap { max-width: 980px; margin: 0 auto; }
     .banner {
       border: 1px solid var(--accent);
       background: rgba(240, 199, 94, 0.08);
       padding: 12px 16px;
       border-radius: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-size: 0.92rem;
     }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -45,6 +45,9 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
     }
     select, button {
       background: #252538;
@@ -52,7 +55,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
     button.primary {
@@ -61,6 +64,18 @@
       border-color: var(--accent);
       font-weight: 700;
     }
+    button.rec-active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+      font-weight: 700;
+    }
+    .progress-pill {
+      margin-left: auto;
+      font-family: monospace;
+      color: var(--ok);
+      font-size: 0.9rem;
+    }
     .block {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -68,8 +83,12 @@
       padding: 16px;
       margin-bottom: 16px;
     }
+    .block.done {
+      border-color: rgba(107, 230, 168, 0.55);
+    }
     .block-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
@@ -77,31 +96,56 @@
       padding-bottom: 10px;
       margin-bottom: 12px;
     }
+    .block-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--ok);
+      cursor: pointer;
+    }
     .line {
       padding: 12px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.03);
       margin-bottom: 10px;
     }
-    .en { font-size: 1.2rem; font-weight: 700; color: #fff; }
-    .dir { font-family: monospace; font-size: 0.88rem; color: var(--accent); margin-top: 4px; }
-    .meta { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+    .en { font-size: 1.18rem; font-weight: 700; color: #fff; }
+    .dir { font-family: monospace; font-size: 0.86rem; color: var(--accent); margin-top: 4px; }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-top: 5px; }
     .approx { color: var(--ok); font-weight: 600; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
     audio { height: 32px; }
-    .filename { font-family: monospace; color: var(--accent); font-size: 0.85rem; }
+    .filename { font-family: monospace; color: var(--accent); font-size: 0.85rem; margin-top: 2px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>BG001 — Treinador Privado de Pronúncia (Cena 1 · 20–30 s)</h1>
+    <h1>BG001 — Treinador Privado de Pronúncia (Episódio Completo · 14 Blocos)</h1>
     <div class="banner">
-      <strong>ESTUDO PRIVADO APENAS (D-009):</strong> Use este painel somente para ouvir o ritmo/pronúncia e ensaiar sem pressão.
-      A gravação real do vídeo deve ser feita com a sua voz humana no Samsung Galaxy A14, bloco por bloco.
+      <strong>ESTUDO PRIVADO APENAS (D-009):</strong> Use este painel para ouvir o ritmo/pronúncia e ensaiar sem pressão.
+      A gravação oficial do vídeo deve ser feita com a sua voz humana no Samsung Galaxy A14 em quarto silencioso (sem ventilador/AC), salvando um arquivo por bloco em <code>voice-recordings/raw/</code>.
     </div>
 
     <div class="controls">
-      <label>Voz do navegador (EN): <select id="voiceSelect"></select></label>
+      <label>Cena:
+        <select id="sceneFilter">
+          <option value="ALL">Todas as 6 cenas (b01–b14)</option>
+          <option value="s01">Cena 1 — Gancho e Planta (b01–b04)</option>
+          <option value="s02">Cena 2 — Quintal e Luz (b05–b06)</option>
+          <option value="s03">Cena 3 — Chave e Batidas (b07–b08)</option>
+          <option value="s04">Cena 4 — Armário e Fresta (b09–b10)</option>
+          <option value="s05">Cena 5 — Vão Aberto (b11–b12)</option>
+          <option value="s06">Cena 6 — Payoff Futuro (b13–b14)</option>
+        </select>
+      </label>
+      <label>Voz (EN): <select id="voiceSelect"></select></label>
       <label>Velocidade:
         <select id="rateSelect">
           <option value="0.72">0.72× (Estudo lento)</option>
@@ -110,6 +154,7 @@
         </select>
       </label>
       <button type="button" id="stopBtn">Parar áudio</button>
+      <span class="progress-pill" id="progressPill">0 / 14 blocos gravados</span>
     </div>
 
     <div id="blocks"></div>
@@ -118,9 +163,10 @@
   <script>
     const BLOCKS = [
       {
+        scene: "s01",
         blockId: "BG001_s01_b01",
         takeHint: "BG001_s01_b01_take01.m4a",
-        title: "Bloco b01 — Casa e parada às 02:00 AM",
+        title: "Cena 1 · Bloco b01 — Casa e parada às 02:00 AM",
         lines: [
           {
             id: "BG001_s01_l01",
@@ -129,25 +175,24 @@
             pt: "Você conhece cada cômodo da sua casa.",
             groups: "You know every room / in your house.",
             approx: "iu NÔU ÉV-ri RUM / in iór RÁUS",
-            tip: "every = 2 sílabas (ÉV-ri); house termina em SS surdo (RÁUS); room fecha os lábios no M.",
-            wav: "audio/BG001_s01_l01.wav"
+            tip: "every = 2 sílabas (ÉV-ri); house termina em SS surdo (RÁUS); room fecha os lábios no M."
           },
           {
             id: "BG001_s01_l02",
             en: "But tonight, at two A.M., you stop in the hall.",
             directed: "But tonight, [PAUSE] at [EMPHASIS: two] A.M., you stop in the hall. [PAUSE]",
-            pt: "Mas esta noite, às duas da manhã, você para no corredor.",
+            pt: "Mas hoje, às duas da manhã, você para no corredor.",
             groups: "But tonight, / at two A.M., / you stop in the hall.",
             approx: "bât tchu-NÁIT, / ét TU EI-ÉM, / iu STÓP in dâ RÓL",
-            tip: "stop sem 'i' antes nem depois (ssss-TÓP); hall com língua no céu da boca no L final.",
-            wav: "audio/BG001_s01_l02.wav"
+            tip: "stop sem 'i' antes nem depois (ssss-TÓP); hall com língua no céu da boca no L."
           }
         ]
       },
       {
+        scene: "s01",
         blockId: "BG001_s01_b02",
         takeHint: "BG001_s01_b02_take01.m4a",
-        title: "Bloco b02 — A porta nova no segundo andar",
+        title: "Cena 1 · Bloco b02 — A porta nova no segundo andar",
         lines: [
           {
             id: "BG001_s01_l03",
@@ -156,8 +201,7 @@
             pt: "Há uma porta nova no segundo andar.",
             groups: "There is a new door / on the second floor.",
             approx: "dér iz â NIU DÓR / ón dâ SÉ-kând FLÓR",
-            tip: "Respire de leve depois de door; apoie NEW DOOR e SEC-ond FLOOR.",
-            wav: "audio/BG001_s01_l03.wav"
+            tip: "Respire leve depois de door; apoie NEW DOOR e SEC-ond FLOOR."
           },
           {
             id: "BG001_s01_l04",
@@ -166,15 +210,15 @@
             pt: "Essa porta não estava aqui ontem.",
             groups: "That door / was not here / yesterday.",
             approx: "DÉT dór / uóz NÓT rír / IÉS-ter-dei",
-            tip: "not seco (NÓT, sem 'nótchi'); here com sopro suave (RÍR).",
-            wav: "audio/BG001_s01_l04.wav"
+            tip: "not seco (NÓT, sem 'nótchi'); here com sopro suave (RÍR)."
           }
         ]
       },
       {
+        scene: "s01",
         blockId: "BG001_s01_b03",
         takeHint: "BG001_s01_b03_take01.m4a",
-        title: "Bloco b03 — A planta da casa",
+        title: "Cena 1 · Bloco b03 — A planta da casa",
         lines: [
           {
             id: "BG001_s01_l05",
@@ -183,8 +227,7 @@
             pt: "Agora olhe para a planta da casa.",
             groups: "Now look / at the house plan.",
             approx: "náu LUK / ét dâ RÁUS PLÉN",
-            tip: "look curto (LUK); plan termina fechando a língua no N (PLÉN, não 'plã').",
-            wav: "audio/BG001_s01_l05.wav"
+            tip: "look curto (LUK); plan fecha a língua no N (PLÉN, não 'plã')."
           },
           {
             id: "BG001_s01_l06",
@@ -193,15 +236,15 @@
             pt: "Atrás daquela parede, não existe cômodo.",
             groups: "Behind that wall, / there is no room.",
             approx: "bi-RÁIND dét UÓL, / dér iz NÔU RUM",
-            tip: "wall termina com L no céu da boca (UÓL); destaque NO antes de room.",
-            wav: "audio/BG001_s01_l06.wav"
+            tip: "wall termina com L no céu da boca (UÓL); destaque NO antes de room."
           }
         ]
       },
       {
+        scene: "s01",
         blockId: "BG001_s01_b04",
         takeHint: "BG001_s01_b04_take01.m4a",
-        title: "Bloco b04 — Ar vazio e frase final do gancho",
+        title: "Cena 1 · Bloco b04 — Ar vazio e frase-gancho",
         lines: [
           {
             id: "BG001_s01_l07",
@@ -210,8 +253,7 @@
             pt: "Existe apenas ar vazio acima do quintal.",
             groups: "There is only empty air / above the yard.",
             approx: "dér iz ÔUN-li ÉMP-ti ÉR / â-BÂV dâ IÁRD",
-            tip: "above termina no V suave (â-BÂV, sem 'abôvi'); yard começa com som de I (IÁRD).",
-            wav: "audio/BG001_s01_l07.wav"
+            tip: "above termina no V suave (â-BÂV); yard começa com som de I (IÁRD)."
           },
           {
             id: "BG001_s01_l08",
@@ -220,15 +262,284 @@
             pt: "Esta porta não deveria estar aqui.",
             groups: "This door / should not / be here.",
             approx: "DÍS dór / CHUD NÓT / bi RÍR",
-            tip: "O L de should é 100% mudo (CHUD); separe bem CHUD · NÓT · bi RÍR.",
-            wav: "audio/BG001_s01_l08.wav"
+            tip: "O L de should é 100% mudo (CHUD); separe bem CHUD · NÓT · bi RÍR."
+          }
+        ]
+      },
+      {
+        scene: "s02",
+        blockId: "BG001_s02_b05",
+        takeHint: "BG001_s02_b05_take01.m4a",
+        title: "Cena 2 · Bloco b05 — Descida ao quintal",
+        lines: [
+          {
+            id: "BG001_s02_l09",
+            en: "You go down the stairs with your phone.",
+            directed: "You go down the [EMPHASIS: stairs] with your phone. [PAUSE]",
+            pt: "Você desce a escada com seu telefone.",
+            groups: "You go down the stairs / with your phone.",
+            approx: "iu gôu DÁUN dâ STÉRZ / uíd iór FÔUN",
+            tip: "stairs começa direto no SSSS (ssss-TÉRZ); phone fecha no N (FÔUN)."
+          },
+          {
+            id: "BG001_s02_l10",
+            en: "Outside in the yard, you check that wall.",
+            directed: "Outside in the yard, [PAUSE] you [EMPHASIS: check] that wall. [PAUSE]",
+            pt: "Lá fora no quintal, você confere aquela parede.",
+            groups: "Outside in the yard, / you check that wall.",
+            approx: "aut-SÁID in dâ IÁRD, / iu TCHÉK dét UÓL",
+            tip: "check seco no K (TCHÉK, sem 'tchéqui')."
+          }
+        ]
+      },
+      {
+        scene: "s02",
+        blockId: "BG001_s02_b06",
+        takeHint: "BG001_s02_b06_take01.m4a",
+        title: "Cena 2 · Bloco b06 — Tijolo liso e luz amarela",
+        lines: [
+          {
+            id: "BG001_s02_l11",
+            en: "Up there, you see only flat dark brick.",
+            directed: "[SLOWER] Up there, [PAUSE] you see only [EMPHASIS: flat] dark brick. [PAUSE]",
+            pt: "Lá em cima, você vê apenas tijolo escuro e liso.",
+            groups: "Up there, / you see only / flat dark brick.",
+            approx: "ÂP dér, / iu SÍ ÔUN-li / FLÉT DÁRK BRIK",
+            tip: "Articule separado: FLÉT · DÁRK · BRIK (sem 'bríqui')."
+          },
+          {
+            id: "BG001_s02_l12",
+            en: "Back in the hall, yellow light comes under the door.",
+            directed: "Back in the hall, [PAUSE] [EMPHASIS: yellow] light comes under the door. [PAUSE]",
+            pt: "De volta ao corredor, luz amarela passa por baixo da porta.",
+            groups: "Back in the hall, / yellow light / comes under the door.",
+            approx: "BÉK in dâ RÓL, / IÉ-lôu LÁIT / kâmz ÂN-der dâ DÓR",
+            tip: "yellow começa com I (IÉ-lôu, nunca 'djélou'); comes = KÂMZ."
+          }
+        ]
+      },
+      {
+        scene: "s03",
+        blockId: "BG001_s03_b07",
+        takeHint: "BG001_s03_b07_take01.m4a",
+        title: "Cena 3 · Bloco b07 — Chave fria e celular sem sinal",
+        lines: [
+          {
+            id: "BG001_s03_l13",
+            en: "Your light hits a cold metal key on the floor.",
+            directed: "Your light hits a [EMPHASIS: cold] metal key on the floor. [PAUSE]",
+            pt: "Sua luz ilumina uma chave fria de metal no piso.",
+            groups: "Your light hits / a cold metal key / on the floor.",
+            approx: "iór LÁIT RÍTS / â KÔULD MÉ-tâl KÍ / ón dâ FLÓR",
+            tip: "key pronuncia-se KÍ (não 'kêi')."
+          },
+          {
+            id: "BG001_s03_l14",
+            en: "Your phone shakes once and shows no signal.",
+            directed: "[FASTER] Your phone shakes once [PAUSE] and shows [EMPHASIS: no] signal. [PAUSE]",
+            pt: "Seu telefone vibra uma vez e fica sem sinal.",
+            groups: "Your phone shakes once / and shows no signal.",
+            approx: "iór FÔUN CHÊIKS UÂNS / énd CHÔUZ NÔU SÍG-nâl",
+            tip: "once começa com som de U (UÂNS); signal = SÍG-nâl."
+          }
+        ]
+      },
+      {
+        scene: "s03",
+        blockId: "BG001_s03_b08",
+        takeHint: "BG001_s03_b08_take01.m4a",
+        title: "Cena 3 · Bloco b08 — Batidas dentro da parede",
+        lines: [
+          {
+            id: "BG001_s03_l15",
+            en: "Then slow knocks come from inside that wall.",
+            directed: "[SLOWER] Then [EMPHASIS: slow] knocks come from inside that wall. [PAUSE]",
+            pt: "Então batidas lentas vêm de dentro daquela parede.",
+            groups: "Then slow knocks / come from inside / that wall.",
+            approx: "dén SLÔU NÓKS / kâm fróm in-SÁID / dét UÓL",
+            tip: "O K inicial de knocks é mudo: NÓKS (nunca 'kinóks')."
+          },
+          {
+            id: "BG001_s03_l16",
+            en: "Someone is standing on the other side.",
+            directed: "[LOWER] Someone is [EMPHASIS: standing] on the other side. [PAUSE]",
+            pt: "Alguém está parado do outro lado.",
+            groups: "Someone is standing / on the other side.",
+            approx: "SÂM-uân iz STÉN-ding / ón di Â-der SÁID",
+            tip: "standing começa no SSSS (ssss-TÉN-ding); side seco no D."
+          }
+        ]
+      },
+      {
+        scene: "s04",
+        blockId: "BG001_s04_b09",
+        takeHint: "BG001_s04_b09_take01.m4a",
+        title: "Cena 4 · Bloco b09 — Maçaneta girando e armário",
+        lines: [
+          {
+            id: "BG001_s04_l17",
+            en: "The door handle starts to turn very slowly.",
+            directed: "[SLOWER] The door handle starts to [EMPHASIS: turn] very slowly. [PAUSE]",
+            pt: "A maçaneta da porta começa a girar bem devagar.",
+            groups: "The door handle / starts to turn / very slowly.",
+            approx: "dâ DÓR RÉN-dâl / STÁRTS tchu TÂRN / VÉ-ri SLÔU-li",
+            tip: "handle com sopro leve (RÉN-dâl); starts e slowly começam no SSSS."
+          },
+          {
+            id: "BG001_s04_l18",
+            en: "You turn off your light and step into the closet.",
+            directed: "[FASTER] You turn off your light [PAUSE] and step into the [EMPHASIS: closet]. [PAUSE]",
+            pt: "Você apaga sua lanterna e entra no armário.",
+            groups: "You turn off your light / and step into the closet.",
+            approx: "iu TÂRN ÓF iór LÁIT / énd STÉP ÍN-tchu dâ KLÓ-zit",
+            tip: "step seco (ssss-TÉP); closet com som de Z (KLÓ-zit)."
+          }
+        ]
+      },
+      {
+        scene: "s04",
+        blockId: "BG001_s04_b10",
+        takeHint: "BG001_s04_b10_take01.m4a",
+        title: "Cena 4 · Bloco b10 — Frestas e contagem de cinco segundos",
+        lines: [
+          {
+            id: "BG001_s04_l19",
+            en: "You watch the hall between the wood slats.",
+            directed: "You [EMPHASIS: watch] the hall between the wood slats. [PAUSE]",
+            pt: "Você observa o corredor pelas frestas de madeira.",
+            groups: "You watch the hall / between the wood slats.",
+            approx: "iu UÓTCH dâ RÓL / bi-TUÍN dâ UÚD SLÉTS",
+            tip: "wood curto (UÚD); slats começa no SSSS (ssss-LÉTS)."
+          },
+          {
+            id: "BG001_s04_l20",
+            en: "You stay silent and count five slow seconds.",
+            directed: "[LOWER] [SLOWER] You stay [EMPHASIS: silent] and count five slow seconds. [PAUSE]",
+            pt: "Você fica em silêncio e conta cinco segundos lentos.",
+            groups: "You stay silent / and count / five slow seconds.",
+            approx: "iu stêi SÁI-lânt / énd KÁUNT / FÁIV SLÔU SÉ-kândz",
+            tip: "silent começa com SÁI (SÁI-lânt); five fecha no V."
+          }
+        ]
+      },
+      {
+        scene: "s05",
+        blockId: "BG001_s05_b11",
+        takeHint: "BG001_s05_b11_take01.m4a",
+        title: "Cena 5 · Bloco b11 — Porta abrindo sem passos",
+        lines: [
+          {
+            id: "BG001_s05_l21",
+            en: "The heavy door opens with a low sound.",
+            directed: "[SLOWER] The heavy door [EMPHASIS: opens] with a low sound. [PAUSE]",
+            pt: "A porta pesada se abre com um som grave.",
+            groups: "The heavy door opens / with a low sound.",
+            approx: "dâ RÉ-vi dór ÔU-pânz / uíd â LÔU SÁUND",
+            tip: "heavy = RÉ-vi; low rima com show (LÔU)."
+          },
+          {
+            id: "BG001_s05_l22",
+            en: "Nobody steps out onto the hall floor.",
+            directed: "Nobody steps [EMPHASIS: out] onto the hall floor. [PAUSE]",
+            pt: "Ninguém pisa para fora no chão do corredor.",
+            groups: "Nobody steps out / onto the hall floor.",
+            approx: "NÔU-bó-di STÉPS ÁUT / ÓN-tchu dâ RÓL FLÓR",
+            tip: "Nobody tem tônica no início: NÔU-bó-di."
+          }
+        ]
+      },
+      {
+        scene: "s05",
+        blockId: "BG001_s05_b12",
+        takeHint: "BG001_s05_b12_take01.m4a",
+        title: "Cena 5 · Bloco b12 — Seu próprio corredor no vão",
+        lines: [
+          {
+            id: "BG001_s05_l23",
+            en: "Inside the open door, you see your own hall.",
+            directed: "Inside the open door, [PAUSE] you see your [EMPHASIS: own] hall. [PAUSE]",
+            pt: "Dentro da porta aberta, você vê seu próprio corredor.",
+            groups: "Inside the open door, / you see your own hall.",
+            approx: "in-SÁID di ÔU-pân DÓR, / iu SÍ iór ÔUN RÓL",
+            tip: "own fecha no N (ÔUN) antes de hall (RÓL)."
+          },
+          {
+            id: "BG001_s05_l24",
+            en: "A dark figure stands right before your closet.",
+            directed: "[LOWER] A dark figure stands [EMPHASIS: right] before your closet. [PAUSE]",
+            pt: "Uma figura escura está parada bem diante do seu armário.",
+            groups: "A dark figure / stands right before / your closet.",
+            approx: "â DÁRK FÍ-guer / STÉNDZ RÁIT bi-FÓR / iór KLÓ-zit",
+            tip: "right usa R caipira/retroflexo (u-RÁIT, nunca 'rráit')."
+          }
+        ]
+      },
+      {
+        scene: "s06",
+        blockId: "BG001_s06_b13",
+        takeHint: "BG001_s06_b13_take01.m4a",
+        title: "Cena 6 · Bloco b13 — A mão na maçaneta do armário",
+        lines: [
+          {
+            id: "BG001_s06_l25",
+            en: "Inside that view, the figure reaches for the closet door.",
+            directed: "Inside that view, [PAUSE] the figure [EMPHASIS: reaches] for the closet door. [PAUSE]",
+            pt: "Dentro daquela visão, a figura estende a mão para o armário.",
+            groups: "Inside that view, / the figure reaches / for the closet door.",
+            approx: "in-SÁID dét VÍU, / dâ FÍ-guer RÍ-tchez / fór dâ KLÓ-zit DÓR",
+            tip: "reaches usa R retroflexo (u-RÍ-tchez, não 'rrítchez')."
+          },
+          {
+            id: "BG001_s06_l26",
+            en: "At the same time, your own closet handle turns outside.",
+            directed: "[FASTER] At the same time, [PAUSE] your [EMPHASIS: own] closet handle turns outside. [PAUSE]",
+            pt: "No mesmo instante, a maçaneta do seu armário gira lá fora.",
+            groups: "At the same time, / your own closet handle / turns outside.",
+            approx: "ét dâ SÊIM TÁIM, / iór ÔUN KLÓ-zit RÉN-dâl / TÂRNZ aut-SÁID",
+            tip: "feche os lábios no M de same e time (SÊIM TÁIM)."
+          }
+        ]
+      },
+      {
+        scene: "s06",
+        blockId: "BG001_s06_b14",
+        takeHint: "BG001_s06_b14_take01.m4a",
+        title: "Cena 6 · Bloco b14 — Payoff: Cinco segundos no futuro",
+        lines: [
+          {
+            id: "BG001_s06_l27",
+            en: "That door does not lead outside your house.",
+            directed: "[SLOWER] That door does [EMPHASIS: not] lead outside your house. [PAUSE]",
+            pt: "Aquela porta não leva para fora da sua casa.",
+            groups: "That door / does not lead / outside your house.",
+            approx: "DÉT dór / dâz NÓT LÍD / aut-SÁID iór RÁUS",
+            tip: "does = DÂZ (curto); lead = LÍD."
+          },
+          {
+            id: "BG001_s06_l28",
+            en: "It shows your hall five seconds in the future.",
+            directed: "[LOWER] [SLOWER] It shows your hall [PAUSE] [EMPHASIS: five] seconds in the future. [PAUSE]",
+            pt: "Ela mostra seu corredor cinco segundos no futuro.",
+            groups: "It shows your hall / five seconds / in the future.",
+            approx: "it CHÔUZ iór RÓL / FÁIV SÉ-kândz / in dâ FÍU-tcher",
+            tip: "future = FÍU-tcher (nunca 'futúri'). Segure 1s de silêncio antes de parar!"
           }
         ]
       }
     ];
 
+    const STORAGE_KEY = "bgvf_bg001_recorded_blocks_v1";
+    const recordedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
     const voiceSelect = document.getElementById("voiceSelect");
     const rateSelect = document.getElementById("rateSelect");
+    const sceneFilter = document.getElementById("sceneFilter");
+    const progressPill = document.getElementById("progressPill");
+
+    function updateProgress() {
+      progressPill.textContent = `${recordedSet.size} / ${BLOCKS.length} blocos marcados`;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...recordedSet]));
+    }
 
     function populateVoices() {
       if (!("speechSynthesis" in window)) return;
@@ -256,7 +567,7 @@
 
     function speakText(text) {
       if (!("speechSynthesis" in window)) {
-        alert("Síntese local não disponível neste navegador; use o player WAV offline ao lado.");
+        alert("Síntese local indisponível neste navegador; use o player WAV offline ao lado.");
         return;
       }
       speechSynthesis.cancel();
@@ -273,44 +584,101 @@
       if ("speechSynthesis" in window) speechSynthesis.cancel();
     });
 
-    const container = document.getElementById("blocks");
-    BLOCKS.forEach((block) => {
-      const div = document.createElement("div");
-      div.className = "block";
-      div.innerHTML = `
-        <div class="block-header">
-          <div>
-            <strong>${block.title}</strong>
-            <div class="filename">Arquivo alvo no A14: ${block.takeHint}</div>
-          </div>
-          <button class="primary" type="button">Ouvir bloco inteiro</button>
-        </div>
-      `;
-      div.querySelector("button.primary").addEventListener("click", () => {
-        speakText(block.lines.map((l) => l.en).join(" ... "));
-      });
+    let activeRecorder = null;
 
-      block.lines.forEach((line) => {
-        const l = document.createElement("div");
-        l.className = "line";
-        l.innerHTML = `
-          <div class="en">${line.en}</div>
-          <div class="dir">${line.directed}</div>
-          <div class="meta"><strong>PT-BR:</strong> ${line.pt}</div>
-          <div class="meta"><strong>Grupos:</strong> ${line.groups} · <strong>Aproximação:</strong> <span class="approx">${line.approx}</span></div>
-          <div class="meta"><strong>Atenção:</strong> ${line.tip}</div>
-          <div class="btn-row">
-            <button type="button" class="speak-btn">Ouvir frase (Navegador)</button>
-            <audio controls preload="none" src="${line.wav}" title="WAV offline local (gere com node scripts/generate-study-audio.mjs)"></audio>
+    function renderBlocks() {
+      const selectedScene = sceneFilter.value;
+      const container = document.getElementById("blocks");
+      container.innerHTML = "";
+
+      BLOCKS.filter((b) => selectedScene === "ALL" || b.scene === selectedScene).forEach((block) => {
+        const div = document.createElement("div");
+        div.className = `block ${recordedSet.has(block.blockId) ? "done" : ""}`;
+        div.innerHTML = `
+          <div class="block-header">
+            <div>
+              <strong>${block.title}</strong>
+              <div class="filename">Salvar no A14 como: ${block.takeHint}</div>
+            </div>
+            <div class="block-actions">
+              <label class="done-label">
+                <input type="checkbox" class="done-chk" ${recordedSet.has(block.blockId) ? "checked" : ""} />
+                Já gravei no A14
+              </label>
+              <button type="button" class="rehearsal-btn">Gravar ensaio (RAM)</button>
+              <audio class="rehearsal-audio" controls style="display:none;"></audio>
+              <button class="primary" type="button">Ouvir bloco</button>
+            </div>
           </div>
         `;
-        l.querySelector(".speak-btn").addEventListener("click", () => speakText(line.en));
-        div.appendChild(l);
-      });
 
-      container.appendChild(div);
-    });
+        const chk = div.querySelector(".done-chk");
+        chk.addEventListener("change", () => {
+          if (chk.checked) recordedSet.add(block.blockId);
+          else recordedSet.delete(block.blockId);
+          div.classList.toggle("done", chk.checked);
+          updateProgress();
+        });
+
+        div.querySelector("button.primary").addEventListener("click", () => {
+          speakText(block.lines.map((l) => l.en).join(" ... "));
+        });
+
+        const recBtn = div.querySelector(".rehearsal-btn");
+        const recAudio = div.querySelector(".rehearsal-audio");
+        recBtn.addEventListener("click", async () => {
+          if (activeRecorder && activeRecorder.state === "recording") {
+            activeRecorder.stop();
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const chunks = [];
+            const recorder = new MediaRecorder(stream);
+            activeRecorder = recorder;
+            recBtn.textContent = "Parar ensaio";
+            recBtn.classList.add("rec-active");
+            recorder.ondataavailable = (e) => chunks.push(e.data);
+            recorder.onstop = () => {
+              stream.getTracks().forEach((t) => t.stop());
+              recBtn.textContent = "Gravar ensaio (RAM)";
+              recBtn.classList.remove("rec-active");
+              const blob = new Blob(chunks, { type: "audio/webm" });
+              recAudio.src = URL.createObjectURL(blob);
+              recAudio.style.display = "inline-block";
+              recAudio.play();
+            };
+            recorder.start();
+          } catch {
+            alert("Microfone local não liberado no navegador; ensaie em voz alta normalmente.");
+          }
+        });
+
+        block.lines.forEach((line) => {
+          const l = document.createElement("div");
+          l.className = "line";
+          l.innerHTML = `
+            <div class="en">${line.en}</div>
+            <div class="dir">${line.directed}</div>
+            <div class="meta"><strong>PT-BR:</strong> ${line.pt}</div>
+            <div class="meta"><strong>Grupos:</strong> ${line.groups} · <strong>Aproximação:</strong> <span class="approx">${line.approx}</span></div>
+            <div class="meta"><strong>Atenção:</strong> ${line.tip}</div>
+            <div class="btn-row">
+              <button type="button" class="speak-btn">Ouvir frase (Navegador)</button>
+              <audio controls preload="none" src="audio/${line.id}.wav" title="WAV offline local (gerado por npm run voice:study)"></audio>
+            </div>
+          `;
+          l.querySelector(".speak-btn").addEventListener("click", () => speakText(line.en));
+          div.appendChild(l);
+        });
+
+        container.appendChild(div);
+      });
+    }
+
+    sceneFilter.addEventListener("change", renderBlocks);
+    updateProgress();
+    renderBlocks();
   </script>
 </body>
 </html>
-

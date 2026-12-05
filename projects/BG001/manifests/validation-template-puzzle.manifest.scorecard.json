@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "scope": "validation_template",
+  "minRequiredCycles": 1,
+  "cycles": [
+    {
+      "cycleNumber": 1,
+      "evaluatedAt": "2026-12-05",
+      "evaluatorType": "technical_rehearsal",
+      "reviewer": "Factory QA Harness (ensaio técnico)",
+      "scores": {
+        "hook": 8.5,
+        "legibility": 9,
+        "motion": 8.5,
+        "variety": 8.5,
+        "composition": 9,
+        "visualIdentity": 8.8,
+        "sound": 9
+      },
+      "topThreeIssues": [
+        {
+          "rank": 1,
+          "beatOrTimecode": "b01_puzzle_hook",
+          "axis": "hook",
+          "description": "Verificação inicial de clareza do gancho e contraste do HUD.",
+          "fixApplied": "Contraste tático e enquadramento conferidos em 3 escalas.",
+          "resolved": true
+        },
+        {
+          "rank": 2,
+          "beatOrTimecode": "b03_puzzle_observation",
+          "axis": "legibility",
+          "description": "Inspeção de quebra de linhas nos 16 idiomas em 360x640.",
+          "fixApplied": "Todas as células mantidas em <= 3 linhas sem overflow.",
+          "resolved": true
+        },
+        {
+          "rank": 3,
+          "beatOrTimecode": "b05_puzzle_reveal",
+          "axis": "sound",
+          "description": "Conferência de ducking musical sob a voz e pico verdadeiro.",
+          "fixApplied": "Masterizado em -14 LUFS e <= -1.5 dBTP sem clipping.",
+          "resolved": true
+        }
+      ],
+      "notes": "Scorecard técnico de validação da fábrica (escopo não-editorial)."
+    }
+  ]
+}

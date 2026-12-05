@@ -29,7 +29,7 @@ Causar estranhamento imediato por uma impossibilidade física simples (qualquer 
 ## 3. Arco completo do episódio em português simples (planejamento macro)
 
 > [!NOTE]
-> Apenas a **Cena 1 (`s01`)** é adaptada para inglês oral nesta Sprint 1, respeitando a regra de não avançar para o roteiro completo antes de aprovar a amostra vocal de 20–30 segundos.
+> Na Sprint 7, todas as **6 cenas (`s01` a `s06`, `14 blocos`, `28 frases`, `229 palavras`)** foram adaptadas para inglês oral simples em [script-full-oral.md](file:///home/christiandoramo/projects/bgvf/projects/BG001/editorial/script-full-oral.md), com guia fonético integral em [pronunciation-guide-full.md](file:///home/christiandoramo/projects/bgvf/projects/BG001/editorial/pronunciation-guide-full.md) e manifesto vocal validado em [voice-manifest.json](file:///home/christiandoramo/projects/bgvf/projects/BG001/manifests/voice-manifest.json).
 
 | Cena | Beats previstos | Modo visual | Duração estimada | Intenção narrativa em português simples |
 |---|---|---|---:|---|

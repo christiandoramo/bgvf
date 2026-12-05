@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BG001",
+  "title": "Fase 6 Gate — BG-150-PUZZLE Template & Observation Validation (90.0s)",
+  "template": "BG-150-PUZZLE",
+  "scope": "validation_template",
+  "format": "BG-150",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 2700,
+  "showMascotBadge": true,
+  "audio": {
+    "musicAssetId": "mus_neutral_tactical_pulse_loop_v1",
+    "musicVolume": 0.22,
+    "narrationClips": [
+      {
+        "clipId": "f6_puzzle_voice_sample",
+        "localWavPath": "public/audio/validation-voice-f5.wav",
+        "startFrame": 30,
+        "durationInFrames": 802,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beats": [
+    {
+      "beatId": "b01_puzzle_hook",
+      "narrativePhase": "hook",
+      "mode": "tactical_2d",
+      "startFrame": 0,
+      "endFrame": 420,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "PUZZLE TPL",
+        "statusTag": "CHALLENGE",
+        "baseHour24": 0
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 6, "volume": 0.48 }
+      ],
+      "tactical2d": {
+        "component": "title_card",
+        "eyebrow": "VISUAL PUZZLE",
+        "headline": "FIND THE ODD",
+        "subline": "ONE DOES NOT FIT",
+        "badgeIconAssetId": "svg_hud_eye_observation_v1",
+        "accentTone": "moss"
+      }
+    },
+    {
+      "beatId": "b02_puzzle_rules",
+      "narrativePhase": "rules",
+      "mode": "tactical_2d",
+      "startFrame": 420,
+      "endFrame": 900,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "RULE 01",
+        "statusTag": "NO PAUSE",
+        "baseHour24": 0
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 8, "volume": 0.44 }
+      ],
+      "tactical2d": {
+        "component": "rule_card",
+        "ruleNumber": 1,
+        "totalRules": 1,
+        "completedRules": 0,
+        "severity": "observation",
+        "keyword": "SCAN ROOM",
+        "summaryShort": "SPOT ODD ITEM",
+        "iconAssetId": "svg_hud_eye_observation_v1"
+      }
+    },
+    {
+      "beatId": "b03_puzzle_observation",
+      "narrativePhase": "observation",
+      "mode": "ps1_3d",
+      "startFrame": 900,
+      "endFrame": 1800,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "OBSERVATION",
+        "statusTag": "LOOK CLOSE",
+        "baseHour24": 0
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 10, "volume": 0.4 }
+      ],
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "interior_room",
+        "cameraPreset": "slow_dolly_in",
+        "lightingPreset": "hallway_night",
+        "povHands": "hold_flashlight",
+        "props": [
+          {
+            "propId": "board_left",
+            "assetId": "prop_clue_floorplan_board_v1",
+            "position": [-0.46, 0.92, -1.68],
+            "rotationDeg": [0, 12, 0],
+            "scale": 1.45
+          },
+          {
+            "propId": "floating_key_odd",
+            "assetId": "prop_clue_key_v1",
+            "position": [0.36, 1.02, -1.58],
+            "rotationDeg": [0, -28, 90],
+            "scale": 3.0
+          }
+        ],
+        "actors": []
+      }
+    },
+    {
+      "beatId": "b04_puzzle_clue_check",
+      "narrativePhase": "clue",
+      "mode": "tactical_2d",
+      "startFrame": 1800,
+      "endFrame": 2250,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "CLUE CHECK",
+        "statusTag": "COMPARE",
+        "baseHour24": 0
+      },
+      "sfxCues": [
+        { "assetId": "sfx_tactical_click_01", "offsetFrame": 6, "volume": 0.45 }
+      ],
+      "tactical2d": {
+        "component": "clue_diagram",
+        "centralLabel": "ROOM CHECK",
+        "centralIconAssetId": "svg_hud_eye_observation_v1",
+        "nodes": [
+          {
+            "id": "c_win",
+            "label": "WINDOW OK",
+            "iconAssetId": "svg_exit_stairs_icon_v1",
+            "angleDeg": 200,
+            "highlight": false
+          },
+          {
+            "id": "c_board",
+            "label": "BOARD OK",
+            "iconAssetId": "svg_prop_flashlight_icon_v1",
+            "angleDeg": 270,
+            "highlight": false
+          },
+          {
+            "id": "c_key",
+            "label": "ODD KEY",
+            "iconAssetId": "svg_clue_key_icon_v1",
+            "angleDeg": 340,
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "beatId": "b05_puzzle_reveal",
+      "narrativePhase": "reveal",
+      "mode": "ps1_3d",
+      "startFrame": 2250,
+      "endFrame": 2700,
+      "hud": {
+        "archiveCode": "FASE-06",
+        "caseLabel": "ANSWER",
+        "statusTag": "ANOMALY FOUND",
+        "baseHour24": 0
+      },
+      "sfxCues": [
+        { "assetId": "sfx_radio_static_short_01", "offsetFrame": 8, "volume": 0.45 }
+      ],
+      "overlay2d": {
+        "type": "anomaly_reticle",
+        "label": "ODD KEY",
+        "tone": "crimson",
+        "targetX": 63,
+        "targetY": 49,
+        "radiusPx": 76,
+        "startOffsetFrame": 12,
+        "durationInFrames": 420
+      },
+      "ps13d": {
+        "environmentAssetId": "env_interior_modular_kit_v1",
+        "sceneVariant": "interior_room",
+        "cameraPreset": "static_tension",
+        "lightingPreset": "flashlight_cone",
+        "povHands": "empty",
+        "props": [
+          {
+            "propId": "board_left",
+            "assetId": "prop_clue_floorplan_board_v1",
+            "position": [-0.46, 0.92, -1.68],
+            "rotationDeg": [0, 12, 0],
+            "scale": 1.45
+          },
+          {
+            "propId": "floating_key_odd",
+            "assetId": "prop_clue_key_v1",
+            "position": [0.36, 1.02, -1.58],
+            "rotationDeg": [0, -28, 90],
+            "scale": 3.0
+          }
+        ],
+        "actors": []
+      }
+    }
+  ],
+  "captions": [
+    {
+      "cueId": "p01_hook",
+      "startFrame": 0,
+      "endFrame": 420,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Look closely at this quiet room. One object does not belong here.",
+        "zh-CN": "仔细观察这个安静的房间。有一件物品不属于这里。",
+        "hi": "इस शांत कमरे को ध्यान से देखें। एक चीज़ यहाँ की नहीं है।",
+        "ar": "انظر جيداً إلى هذه الغرفة. شيء واحد لا ينتمي لهنا.",
+        "tr": "Bu sessiz odaya dikkatle bak. Bir nesne buraya ait değil.",
+        "id": "Perhatikan ruangan tenang ini. Satu benda tak cocok di sini.",
+        "vi": "Hãy nhìn kỹ căn phòng này. Có một vật không thuộc về đây.",
+        "ja": "この静かな部屋をよく見て。場違いな物が一つある。",
+        "ko": "이 조용한 방을 잘 보세요. 어울리지 않는 물건이 하나 있습니다.",
+        "th": "มองห้องที่เงียบสงบนี้ให้ดี มีของชิ้นหนึ่งไม่ควรอยู่ที่นี่",
+        "pl": "Przyjrzyj się temu pokojowi. Jeden przedmiot tu nie pasuje.",
+        "ru": "Присмотрись к этой комнате. Один предмет здесь лишний.",
+        "de": "Sieh dir diesen Raum genau an. Ein Objekt gehört nicht hierher.",
+        "fr": "Observe bien cette pièce calme. Un objet n'est pas à sa place.",
+        "es-419": "Mira bien esta habitación. Un objeto no pertenece aquí.",
+        "pt-BR": "Olhe bem para esta sala. Um objeto não pertence a ela."
+      }
+    },
+    {
+      "cueId": "p02_rules",
+      "startFrame": 420,
+      "endFrame": 900,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "You have thirty seconds to inspect the wall, window, and props.",
+        "zh-CN": "你有三十秒时间检查墙壁、窗户和物品。",
+        "hi": "दीवार, खिड़की और सामान जांचने के लिए तीस सेकंड हैं।",
+        "ar": "لديك ثلاثون ثانية لفحص الجدار والنافذة والأغراض.",
+        "tr": "Duvarı, pencereyi ve eşyaları incelemek için otuz saniyen var.",
+        "id": "Kamu punya tiga puluh detik memeriksa dinding dan benda.",
+        "vi": "Bạn có ba mươi giây để kiểm tra tường, cửa sổ và đồ vật.",
+        "ja": "壁と窓、そして置かれた物を三十秒で確かめよう。",
+        "ko": "벽과 창문, 소품을 살필 시간은 삼십 초입니다.",
+        "th": "คุณมีเวลาสามสิบวินาทีตรวจดูผนัง หน้าต่าง และสิ่งของ",
+        "pl": "Masz trzydzieści sekund na zbadanie ściany, okna i obiektów.",
+        "ru": "У тебя тридцать секунд, чтобы осмотреть стену, окно и предметы.",
+        "de": "Du hast dreißig Sekunden für Wand, Fenster und Gegenstände.",
+        "fr": "Tu as trente secondes pour inspecter le mur, la fenêtre et les objets.",
+        "es-419": "Tienes treinta segundos para revisar pared, ventana y objetos.",
+        "pt-BR": "Você tem trinta segundos para checar parede, janela e itens."
+      }
+    },
+    {
+      "cueId": "p03_observe",
+      "startFrame": 900,
+      "endFrame": 1800,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "Watch the shadows and gravity carefully before time runs out.",
+        "zh-CN": "在时间耗尽前，仔细留意阴影与重力是否正常。",
+        "hi": "समय खत्म होने से पहले परछाई और गुरुत्वाकर्षण देखें।",
+        "ar": "راقب الظلال والجاذبية بدقة قبل انتهاء الوقت.",
+        "tr": "Süre bitmeden gölgelere ve yerçekimine dikkatle bak.",
+        "id": "Amati bayangan dan posisi benda sebelum waktu habis.",
+        "vi": "Hãy quan sát bóng đổ và trọng lực trước khi hết giờ.",
+        "ja": "時間切れになる前に、影と重力の違和感を見抜こう。",
+        "ko": "시간이 끝나기 전에 그림자와 중력을 주의 깊게 보세요.",
+        "th": "สังเกตเงาและแรงโน้มถ่วงให้ดีก่อนหมดเวลา",
+        "pl": "Uważnie obserwuj cienie oraz grawitację przed końcem czasu.",
+        "ru": "Следи за тенями и положением вещей, пока идёт таймер.",
+        "de": "Achte auf Schatten und Schwerkraft, bevor die Zeit abläuft.",
+        "fr": "Observe les ombres et la gravité avant la fin du chrono.",
+        "es-419": "Observa las sombras y la gravedad antes de que acabe el tiempo.",
+        "pt-BR": "Observe as sombras e a gravidade antes do tempo acabar."
+      }
+    },
+    {
+      "cueId": "p04_clue",
+      "startFrame": 1800,
+      "endFrame": 2250,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "The closed window and board have support, but check the right side.",
+        "zh-CN": "窗户和木板都有支撑，但看看右侧。",
+        "hi": "खिड़की और बोर्ड टिके हैं, पर दाईं तरफ़ देखें।",
+        "ar": "النافذة واللوح ثابتان، لكن تحقق من الجهة اليمنى.",
+        "tr": "Pencere ve pano sabit, ama sağ tarafa tekrar bak.",
+        "id": "Jendela dan papan menempel, tapi cek sisi kanan.",
+        "vi": "Cửa sổ và bảng đều có điểm tựa, nhưng hãy xem bên phải.",
+        "ja": "窓とボードは固定されているが、右側を確認しよう。",
+        "ko": "창문과 보드는 고정돼 있지만 오른쪽을 확인해 보세요.",
+        "th": "หน้าต่างและกระดานมีที่ยึด แต่ลองดูด้านขวาสิ",
+        "pl": "Okno i tablica mają oparcie, lecz sprawdź prawą stronę.",
+        "ru": "Окно и доска закреплены, но посмотри направо.",
+        "de": "Fenster und Tafel haben Halt, doch prüfe die rechte Seite.",
+        "fr": "La fenêtre et le panneau sont fixés, mais regarde à droite.",
+        "es-419": "La ventana y el tablero tienen soporte, pero mira a la derecha.",
+        "pt-BR": "A janela e a prancheta têm apoio, mas olhe o lado direito."
+      }
+    },
+    {
+      "cueId": "p05_reveal",
+      "startFrame": 2250,
+      "endFrame": 2700,
+      "reviewStatus": "reviewed",
+      "reviewer": "factory-qa",
+      "translations": {
+        "en": "There it is: a heavy iron key floating in mid-air with no hook.",
+        "zh-CN": "答案揭晓：一把沉重的铁钥匙毫无支撑地悬在半空。",
+        "hi": "यही जवाब है: बिना किसी हुक के हवा में तैरती लोहे की चाबी।",
+        "ar": "ها هو الجواب: مفتاح حديدي يطفو في الهواء بلا حامل.",
+        "tr": "İşte cevap: hiçbir askı olmadan havada duran demir anahtar.",
+        "id": "Itulah jawabannya: kunci besi melayang di udara tanpa pengait.",
+        "vi": "Đáp án đây: chiếc chìa khóa sắt lơ lửng giữa không trung.",
+        "ja": "答えはこれだ。フックもないのに宙に浮く重い鉄の鍵。",
+        "ko": "정답입니다. 고리도 없이 허공에 떠 있는 무거운 열쇠였죠.",
+        "th": "เฉลยก็คือ กุญแจเหล็กที่ลอยค้างกลางอากาศโดยไม่มีตะขอ",
+        "pl": "Oto odpowiedź: żelazny klucz wiszący w powietrzu bez haka.",
+        "ru": "Вот ответ: тяжёлый ключ висит в воздухе без всякого крючка.",
+        "de": "Da ist es: ein Eisenschlüssel schwebt frei in der Luft.",
+        "fr": "Voici la réponse : une clé en fer flottant dans le vide.",
+        "es-419": "Ahí está: una llave de hierro flotando en el aire sin gancho.",
+        "pt-BR": "Aí está: uma chave de ferro flutuando no ar sem gancho."
+      }
+    }
+  ]
+}
+

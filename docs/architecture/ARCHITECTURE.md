@@ -16,11 +16,13 @@ Cenas `tactical_2d` (React/SVG), cenas `ps1_3d` (Three.js + React Three Fiber vi
 | `src/engine/` | Resolvedor determinístico de beats por frame, timecode SMPTE e seeds pseudoaleatórias fixas | `deterministic.ts` |
 | `src/captions/` | Motor multilíngue (`16` idiomas `8+8`): `FontResolver`, `CaptionTimeline`, `TextFitter` (overflow gate `<= 3` linhas) e `CaptionBands` | `font-resolver.ts`, `caption-timeline.ts`, `text-fitter.ts`, `CaptionBands.tsx` |
 | `src/audio/` | Pipeline de áudio: `AudioTimeline`, curva determinística de *ducking*, `voice-sync` (blocos) e `acoustic-aligner` (take contínuo sem ASR) | `audio-mix.ts`, `AudioTimeline.tsx`, `voice-sync.ts`, `acoustic-aligner.ts` |
-| `src/components-2d/` | Biblioteca `Tactical Motion Graphics 2D / SVG` e overlays diegéticos | `CutawayFloorplan`, `RuleCard`, `KineticCounter`, `ClueDiagram`, `TapeHeaderHUD`, `DiegeticOverlays` |
-| `src/components-3d/` | Motor `PS1 3D` procedural em `@remotion/three` (`swangle`), loader `.glb` local, `FirstPersonRig` e `FaceSwapPlane` | `glb-loader.ts`, `FirstPersonRig.tsx`, `FaceSwapPlane.tsx`, `Ps1Stage3D.tsx` |
+| `src/templates/` | Camadas explícitas `BG-150` (`SafeZones`, `MainVisualArea`, `MascotLayer`, `ProgressIndicator`) e contratos/scaffolds dos templates `BG-150-STORY` e `BG-150-PUZZLE` | `SafeZones.tsx`, `MainVisualArea.tsx`, `MascotLayer.tsx`, `ProgressIndicator.tsx`, `safe-zones.ts`, `template-presets.ts` |
+| `src/components-2d/` | Biblioteca `Tactical Motion Graphics 2D / SVG` e overlays diegéticos | `CutawayFloorplan`, `RuleCard`, `KineticCounter`, `ClueDiagram`, `TapeHeaderHUD`, `DiegeticOverlays` (`OnomatopoeiaBadge`, `DiegeticPhone`, `AnomalyReticle`) |
+| `src/components-3d/` | Motor `PS1 3D` procedural em `@remotion/three` (`swangle`), loader `.glb` local, `FirstPersonRig`, `FaceSwapPlane` e props declarativos | `glb-loader.ts`, `FirstPersonRig.tsx`, `FaceSwapPlane.tsx`, `Ps1Stage3D.tsx` |
 | `src/animations/` | Ações matemáticas puras por frame (`idleBreath`, `headTrack`, `walkBob` 12 FPS *stepped*, `uncannyStretch`) | `procedural-actions.ts` |
 | `src/presets/` | 5 presets determinísticos de câmera e 5 presets de iluminação/ambiente (incluindo `cctv_feed` `320×240` `4:3`) | `camera-presets.ts`, `lighting-presets.ts` |
-| `src/cli/` | CLI unificada (`cli.mjs`) e scripts por domínio: `env/`, `assets/`, `voice/` e `qa/` | `cli.mjs`, `env/doctor.mjs`, `assets/validate.mjs`, `voice/sync-timeline.mjs`, `qa/verify-determinism-*.mjs` |
+| `src/qa/` | Checklist de Quality Gates (automático vs. humano) e `CritiqueScorecard` (`>= 8/10` nos 7 eixos) | `scorecard.ts`, `checklist.ts` |
+| `src/cli/` | CLI unificada (`cli.mjs`: `animatic`, `frame-strips`, `qa`, `--beat`) e scripts por domínio: `env/`, `assets/`, `voice/` e `qa/` | `cli.mjs`, `env/doctor.mjs`, `assets/validate.mjs`, `voice/sync-timeline.mjs`, `qa/verify-determinism-*.mjs` |
 
 ## Pastas da Raiz do Repositório
 

@@ -8,8 +8,37 @@ export const MANIFEST_SCOPES = [
   "validation_2d",
   "validation_3d_hybrid",
   "validation_captions_audio",
+  "validation_template",
 ] as const;
 export const VISUAL_MODES = ["tactical_2d", "ps1_3d"] as const;
+export const STORY_PHASES = [
+  "hook",
+  "setup",
+  "discovery",
+  "escalation",
+  "payoff",
+  "cta",
+] as const;
+export const PUZZLE_PHASES = [
+  "hook",
+  "rules",
+  "observation",
+  "clue",
+  "reveal",
+  "cta",
+] as const;
+export const NARRATIVE_PHASES = [
+  "hook",
+  "setup",
+  "discovery",
+  "rules",
+  "observation",
+  "clue",
+  "escalation",
+  "reveal",
+  "payoff",
+  "cta",
+] as const;
 export const BEAT_ID_REGEX = /^[a-z0-9]+(?:_[a-z0-9]+)+$/;
 export const CUE_ID_REGEX = /^[a-z0-9]+(?:_[a-z0-9]+)+$/;
 
@@ -148,9 +177,21 @@ export const DiegeticPhoneOverlaySchema = z.object({
   durationInFrames: z.number().int().min(12).default(60),
 });
 
+export const AnomalyReticleOverlaySchema = z.object({
+  type: z.literal("anomaly_reticle"),
+  label: DiegeticTriggerSchema,
+  tone: z.enum(["amber", "crimson", "moss"]).default("crimson"),
+  targetX: z.number().min(12).max(88).default(50),
+  targetY: z.number().min(14).max(86).default(50),
+  radiusPx: z.number().int().min(36).max(160).default(72),
+  startOffsetFrame: z.number().int().min(0).default(0),
+  durationInFrames: z.number().int().min(12).default(60),
+});
+
 export const DiegeticOverlay2DSchema = z.discriminatedUnion("type", [
   OnomatopoeiaOverlaySchema,
   DiegeticPhoneOverlaySchema,
+  AnomalyReticleOverlaySchema,
 ]);
 
 // --- PS1 3D Procedural Stage Payload ---
@@ -211,10 +252,18 @@ export const Ps1ActorSchema = z.object({
     .optional(),
 });
 
+export const Ps1PropPlacementSchema = z.object({
+  propId: z.string().trim().min(1),
+  assetId: z.string().regex(ASSET_ID_REGEX),
+  position: Vec3Schema,
+  rotationDeg: Vec3Schema.default([0, 0, 0]),
+  scale: z.number().gt(0).max(6).default(1),
+});
+
 export const Ps13DPayloadSchema = z.object({
   environmentAssetId: z.string().regex(ASSET_ID_REGEX),
   sceneVariant: z
-    .enum(["hallway_anomaly", "closet_hideout", "exterior_yard"])
+    .enum(["hallway_anomaly", "closet_hideout", "exterior_yard", "interior_room"])
     .default("hallway_anomaly"),
   cameraPreset: z.enum(CAMERA_PRESETS),
   lightingPreset: z.enum(LIGHTING_PRESETS),
@@ -226,12 +275,14 @@ export const Ps13DPayloadSchema = z.object({
     .tuple([z.number().min(-180).max(180), z.number().min(-180).max(180)])
     .default([0, 0]),
   showClueKeyOnFloor: z.boolean().default(false),
+  props: z.array(Ps1PropPlacementSchema).default([]),
   actors: z.array(Ps1ActorSchema).default([]),
 });
 
 export const BeatEntrySchema = z
   .object({
     beatId: z.string().regex(BEAT_ID_REGEX, "Use snake_case estável (ex.: b01_hook_title)"),
+    narrativePhase: z.enum(NARRATIVE_PHASES).optional(),
     mode: z.enum(VISUAL_MODES),
     startFrame: z.number().int().min(0),
     endFrame: z.number().int().min(1),
@@ -347,7 +398,7 @@ export const BeatManifestSchema = z
     const minEpisodeFrames = BG_150_SPEC.minDurationSeconds * BG_150_SPEC.fps; // 2700
     const maxEpisodeFrames = BG_150_SPEC.maxDurationSeconds * BG_150_SPEC.fps; // 4500
 
-    if (manifest.scope === "episode") {
+    if (manifest.scope === "episode" || manifest.scope === "validation_template") {
       if (
         manifest.durationInFrames < minEpisodeFrames ||
         manifest.durationInFrames > maxEpisodeFrames
@@ -355,7 +406,7 @@ export const BeatManifestSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["durationInFrames"],
-          message: `Episódio BG-150 exige entre ${minEpisodeFrames} e ${maxEpisodeFrames} frames (90–150 s @ 30 FPS); encontrado ${manifest.durationInFrames}.`,
+          message: `Projeto BG-150 (${manifest.scope}) exige entre ${minEpisodeFrames} e ${maxEpisodeFrames} frames (90–150 s @ 30 FPS); encontrado ${manifest.durationInFrames}.`,
         });
       }
     }
@@ -450,6 +501,8 @@ export const BeatManifestSchema = z
     }
   });
 
+export type NarrativePhase = (typeof NARRATIVE_PHASES)[number];
+export type TemplateId = (typeof TEMPLATE_IDS)[number];
 export type BeatEntry = z.infer<typeof BeatEntrySchema>;
 export type CaptionCue = z.infer<typeof CaptionCueSchema>;
 export type BeatManifest = z.infer<typeof BeatManifestSchema>;

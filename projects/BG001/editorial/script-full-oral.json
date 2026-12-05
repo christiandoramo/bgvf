@@ -1,0 +1,37 @@
+{
+  "projectId": "BG001",
+  "title": "The Door That Shouldn't Exist — Official Oral Script (s01-s06)",
+  "mode": "continuous_or_blocks_fallback",
+  "sourceAudio": "voice-recordings/processed/BG001_narration_master.wav",
+  "cues": [
+    { "cueId": "c01_l01", "text": "You know every room in your house." },
+    { "cueId": "c02_l02", "text": "But tonight, at two A.M., you stop in the hall." },
+    { "cueId": "c03_l03", "text": "There is a new door on the second floor." },
+    { "cueId": "c04_l04", "text": "That door was not here yesterday." },
+    { "cueId": "c05_l05", "text": "Now look at the house plan." },
+    { "cueId": "c06_l06", "text": "Behind that wall, there is no room." },
+    { "cueId": "c07_l07", "text": "There is only empty air above the yard." },
+    { "cueId": "c08_l08", "text": "This door should not be here." },
+    { "cueId": "c09_l09", "text": "You go down the stairs with your phone." },
+    { "cueId": "c10_l10", "text": "Outside in the yard, you check that wall." },
+    { "cueId": "c11_l11", "text": "Up there, you see only flat dark brick." },
+    { "cueId": "c12_l12", "text": "Back in the hall, yellow light comes under the door." },
+    { "cueId": "c13_l13", "text": "Your light hits a cold metal key on the floor." },
+    { "cueId": "c14_l14", "text": "Your phone shakes once and shows no signal." },
+    { "cueId": "c15_l15", "text": "Then slow knocks come from inside that wall." },
+    { "cueId": "c16_l16", "text": "Someone is standing on the other side." },
+    { "cueId": "c17_l17", "text": "The door handle starts to turn very slowly." },
+    { "cueId": "c18_l18", "text": "You turn off your light and step into the closet." },
+    { "cueId": "c19_l19", "text": "You watch the hall between the wood slats." },
+    { "cueId": "c20_l20", "text": "You stay silent and count five slow seconds." },
+    { "cueId": "c21_l21", "text": "The heavy door opens with a low sound." },
+    { "cueId": "c22_l22", "text": "Nobody steps out onto the hall floor." },
+    { "cueId": "c23_l23", "text": "Inside the open door, you see your own hall." },
+    { "cueId": "c24_l24", "text": "A dark figure stands right before your closet." },
+    { "cueId": "c25_l25", "text": "Inside that view, the figure reaches for the closet door." },
+    { "cueId": "c26_l26", "text": "At the same time, your own closet handle turns outside." },
+    { "cueId": "c27_l27", "text": "That door does not lead outside your house." },
+    { "cueId": "c28_l28", "text": "It shows your hall five seconds in the future." }
+  ]
+}
+

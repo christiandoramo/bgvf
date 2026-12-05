@@ -8,18 +8,19 @@ A **Branch Garden Video Factory** é uma fábrica local e determinística de pro
 
 ---
 
-## 📊 Status Atual do Projeto (Sprints 0 a 4 Concluídas · Sprint 4.5 Ativa)
+## 📊 Status Atual do Projeto (Sprints 0 a 6 Concluídas · Próxima: Sprint 7 — `BG001`)
 
 | Fase / Sprint | Escopo | Status | Evidência / Relatório |
 | :--- | :--- | :--- | :--- |
 | **Sprint 0** | Ambiente reproduzível (`Node 26.13.0`, `npm 12.2.3`, `FFmpeg`), governança `.agents/` e `FactorySmokeTest` (`5 s`) | **Concluída** | [SPRINT-0-REPORT.md](docs/reports/SPRINT-0-REPORT.md) |
-| **Sprint 1** | Estrutura editorial do `BG001`, adaptação para inglês oral (`20–30 s`), guia fonético, treinador HTML, `VOICE_RECORDING_SOP` e `VoiceManifest` | **Infra Concluída** *(captação real do BG001 na Sprint 4.5)* | [SPRINT-1-REPORT.md](docs/reports/SPRINT-1-REPORT.md) |
+| **Sprint 1** | Estrutura editorial do `BG001`, adaptação para inglês oral (`20–30 s`), guia fonético, treinador HTML, `VOICE_RECORDING_SOP` e `VoiceManifest` | **Infra Concluída** *(captação real do BG001 na Sprint 4.5 / 7)* | [SPRINT-1-REPORT.md](docs/reports/SPRINT-1-REPORT.md) |
 | **Sprint 2** | `asset-vault/` completo (`51` itens: `.glb` PS1 procedurais, texturas, SVGs, músicas/SFX `48 kHz` e `12` fontes locais `SIL OFL 1.1` cobrindo os 16 idiomas) | **Concluída** | [SPRINT-2-REPORT.md](docs/reports/SPRINT-2-REPORT.md) |
-| **Sprint 3** | Composição `Bg150Video` (`1080×1920 @ 30 FPS`), `BeatManifest`, CLI completa e biblioteca `packages/components-2d/` com determinismo comprovado | **Concluída** | [SPRINT-3-REPORT.md](docs/reports/SPRINT-3-REPORT.md) |
+| **Sprint 3** | Composição `Bg150Video` (`1080×1920 @ 30 FPS`), `BeatManifest`, CLI completa e biblioteca `src/components-2d/` com determinismo comprovado | **Concluída** | [SPRINT-3-REPORT.md](docs/reports/SPRINT-3-REPORT.md) |
 | **Sprint 4** | Motor `PS1 3D` procedural (`@remotion/three`, `FirstPersonRig`, `FaceSwapPlane`, ações *stepped*, 5 câmeras, 5 luzes/`cctv_feed` `320×240` e cena híbrida `2D+3D` de `10 s` com `SSIM 0.999941`) | **Concluída** | [SPRINT-4-REPORT.md](docs/reports/SPRINT-4-REPORT.md) |
 | **Sprint 4.5** | Dry-run vocal real, realinhamento *Audio-First* (`voice:sync`) e direção de arte PS1 (`PS1_STYLE_SPEC.md`) | **Concluída** | [SPRINT-4.5-REPORT.md](docs/reports/SPRINT-4.5-REPORT.md) |
 | **Sprint 5** | **Fase 5 — Legendas (`src/captions/`) e Pipeline de Áudio (`src/audio/`):** `FontResolver`, `CaptionTimeline`, `TextFitter` (overflow gate), `AudioTimeline` com *ducking*, alinhamento acústico sem ASR (`blocks` + `continuous > 1 min`) e reorganização limpa sob `src/` | **Concluída** | [SPRINT-5-REPORT.md](docs/reports/SPRINT-5-REPORT.md) |
-| **Fases 6–9** | Fase 6 (Templates `BG-150` e QA Scorecard) → Fase 7 (`BG001` completo) → Fase 8 (Estabilização `factory-v1.0`) → Fase 9 (`BG003` + relatório comparativo) | **Próximas Fases** | [ROADMAP.md](docs/sprints/ROADMAP.md) |
+| **Sprint 6** | **Fase 6 — Templates `BG-150` (`src/templates/`) e QA (`src/qa/`):** `SafeZones`, `MainVisualArea`, `MascotLayer`, `ProgressIndicator`, `BG-150-STORY` + `BG-150-PUZZLE`, `animatic`, `frame-strips`, render parcial (`--beat`) e Scorecard `>= 8/10` | **Concluída** | [SPRINT-6-REPORT.md](docs/reports/SPRINT-6-REPORT.md) |
+| **Fases 7–9** | Fase 7 (`BG001` completo + 3 ciclos de crítica) → Fase 8 (Estabilização `factory-v1.0`) → Fase 9 (`BG003` + relatório comparativo) | **Próximas Fases** | [ROADMAP.md](docs/sprints/ROADMAP.md) |
 
 ---
 
@@ -104,6 +105,8 @@ branch-garden-video-factory/
 │   ├── engine/                  # Resolvedor determinístico de beats, timecode SMPTE e seeds fixas
 │   ├── captions/                # Fase 5: FontResolver, CaptionTimeline, TextFitter (overflow) e CaptionBands (8+8)
 │   ├── audio/                   # Fase 5: AudioTimeline, ducking, voice-sync (blocos) e acoustic-aligner (sem ASR)
+│   ├── templates/               # Fase 6: SafeZones, MainVisualArea, MascotLayer, ProgressIndicator e STORY/PUZZLE
+│   ├── qa/                      # Fase 6: Checklist automático vs humano e CritiqueScorecard (>= 8/10)
 │   ├── components-2d/           # CutawayFloorplan, RuleCard, KineticCounter, ClueDiagram, TapeHeaderHUD, Overlays
 │   ├── components-3d/           # Loader GLB local, FirstPersonRig, FaceSwapPlane e Ps1Stage3D
 │   ├── animations/              # Ações matemáticas: idleBreath, headTrack, walkBob (12 FPS), uncannyStretch
@@ -137,11 +140,14 @@ npm run voice:process -- voice-recordings/raw/BG001_s01_b01_take01.m4a BG001_s01
 npm run voice:inspect -- --manifest projects/BG001/manifests/voice-manifest.sample.json
 npm run voice:sync -- --manifest projects/BG001/manifests/voice-manifest.sample.json --out projects/BG001/manifests/timing-map.json
 
-# 4. Validar manifesto, extrair stills (1080x1920, 540x960, 360x640 + contact sheet) e renderizar MP4
+# 4. Validar manifesto, extrair stills/strips, gerar animatic, renderizar MP4, rodar QA e empacotar
 npm run cli -- validate BG001
 npm run cli -- stills BG001
+npm run cli -- frame-strips BG001
+npm run cli -- animatic BG001
 npm run cli -- render-draft BG001
 npm run cli -- render-final BG001
+npm run cli -- qa BG001
 npm run cli -- package BG001
 
 # 5. Provas automatizadas de determinismo (seek fora de ordem + duplo render MP4)

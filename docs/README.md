@@ -32,7 +32,12 @@ Toda a documentação do repositório está atualizada e organizada por domínio
 - [SPRINT-3.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-3.md) — Fase 3: motor `Tactical 2D`, `BeatManifest` e CLI (`concluída`).
 - [SPRINT-4.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-4.md) — Fase 4: motor `PS1 3D` procedural (`@remotion/three`) (`concluída`).
 - [SPRINT-4.5.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-4.5.md) — Dry-run vocal humano, direção PS1 e alinhamento do pipeline (`concluída`).
-- [SPRINT-5.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-5.md) — **Fase 5:** Legendas 16 idiomas (`src/captions/`), Pipeline de Áudio (`src/audio/`) e reorganização `src/`.
+- [SPRINT-5.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-5.md) — Fase 5: Legendas 16 idiomas (`src/captions/`), Pipeline de Áudio (`src/audio/`) e reorganização `src/` (`concluída`).
+- [SPRINT-6.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-6.md) — Fase 6: Template `BG-150` (`SafeZones`, `BG-150-STORY`, `BG-150-PUZZLE`), animatic, frame strips e QA Scorecard (`concluída`).
+- [SPRINT-7.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-7.md) — **Fase 7:** Vídeo 1 (`BG001 — The Door That Shouldn't Exist`) completo + 3 ciclos de crítica (`em execução`).
+- [SPRINT-7-MANUAL-GUIDE.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-7-MANUAL-GUIDE.md) — Guia manual passo a passo de gravação/revisão do `BG001` e plano de processamento da IA.
+- [SPRINT-8.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-8.md) — Fase 8: Estabilização da fábrica, validação *clean-room* e congelamento `factory-v1.0` (`pendente`).
+- [SPRINT-9.md](file:///home/christiandoramo/projects/bgvf/docs/sprints/SPRINT-9.md) — Fase 9: Vídeo 2 (`BG003 — Find the Object That Doesn't Belong`) + relatório comparativo de M0 (`pendente`).
 
 ## 5. Relatórios de Execução (`docs/reports/`)
 - [SPRINT-0-REPORT.md](file:///home/christiandoramo/projects/bgvf/docs/reports/SPRINT-0-REPORT.md)
@@ -42,3 +47,4 @@ Toda a documentação do repositório está atualizada e organizada por domínio
 - [SPRINT-4-REPORT.md](file:///home/christiandoramo/projects/bgvf/docs/reports/SPRINT-4-REPORT.md)
 - [SPRINT-4.5-REPORT.md](file:///home/christiandoramo/projects/bgvf/docs/reports/SPRINT-4.5-REPORT.md)
 - [SPRINT-5-REPORT.md](file:///home/christiandoramo/projects/bgvf/docs/reports/SPRINT-5-REPORT.md)
+- [SPRINT-6-REPORT.md](file:///home/christiandoramo/projects/bgvf/docs/reports/SPRINT-6-REPORT.md)

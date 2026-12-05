@@ -87,6 +87,27 @@ function dither(x, y, scale = 1.4) {
   return (BAYER_4X4[y & 3][x & 3] - 7.5) * scale;
 }
 
+// Deterministic integer hash noise (-1.0 .. +1.0) for PS1 grime/wear (PS1_STYLE_SPEC.md)
+function grimeHash(x, y, seed = 17) {
+  let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return ((h ^ (h >>> 16)) & 0xffff) / 32767.5 - 1.0;
+}
+
+function smoothGrime(x, y, scale = 8, seed = 17) {
+  const gx = Math.floor(x / scale);
+  const gy = Math.floor(y / scale);
+  const fx = (x % scale) / scale;
+  const fy = (y % scale) / scale;
+  const n00 = grimeHash(gx, gy, seed);
+  const n10 = grimeHash(gx + 1, gy, seed);
+  const n01 = grimeHash(gx, gy + 1, seed);
+  const n11 = grimeHash(gx + 1, gy + 1, seed);
+  const nx0 = n00 + (n10 - n00) * fx;
+  const nx1 = n01 + (n11 - n01) * fx;
+  return nx0 + (nx1 - nx0) * fy;
+}
+
 // 1. Official Brand Palette
 const palette = {
   paletteId: "branch_garden_ps1_tactical_v1",
@@ -114,126 +135,153 @@ writeFileSync(
   "utf8",
 );
 
-// 2. PS1 Surface Textures
+// 2. PS1 Surface Textures (ART-01: 128x128 / 128x256 with baked AO, grime & Bayer dithering)
 writeFileSync(
   join(texDir, "tex_wall_plaster_ps1.png"),
-  encodePngRgba(64, 64, (x, y) => {
-    const d = dither(x, y, 1.2);
-    if (y >= 56) {
-      // Dark wooden baseboard
-      return [42 + d, 32 + d, 38 + d, 255];
+  encodePngRgba(128, 128, (x, y) => {
+    const d = dither(x, y, 1.25);
+    const grime = smoothGrime(x, y, 12, 41) * 9 + grimeHash(x, y, 43) * 3;
+    // Baked vertical AO near ceiling (y < 14) and baseboard (y > 102)
+    const topAo = y < 14 ? -(14 - y) * 1.4 : 0;
+    const bottomDamp = y > 92 && y < 110 ? -(y - 92) * 0.9 : 0;
+
+    if (y >= 112) {
+      // Molded dark baseboard with trim highlight
+      const trim = y === 112 || y === 113 ? 14 : y >= 124 ? -10 : 0;
+      return [42 + trim + d, 31 + trim + d, 37 + trim + d, 255];
     }
-    if (y === 55) return [26, 22, 30, 255];
-    const streak = ((x * 7 + y * 3) % 11) - 5;
-    return [72 + d + streak, 71 + d + streak, 90 + d + streak, 255];
+    if (y === 111) return [20, 16, 24, 255];
+    const wallpaperSeam = x % 32 === 0 ? -7 : 0;
+    const v = topAo + bottomDamp + grime + wallpaperSeam + d;
+    return [74 + v, 72 + v, 91 + v, 255];
   }),
 );
 
 writeFileSync(
   join(texDir, "tex_door_anomaly_wood_ps1.png"),
-  encodePngRgba(64, 128, (x, y) => {
-    const d = dither(x, y, 1.1);
-    const grain = Math.sin(x * 0.9 + y * 0.08) * 5;
-    const inUpperPanel = x >= 12 && x <= 51 && y >= 14 && y <= 54;
-    const inLowerPanel = x >= 12 && x <= 51 && y >= 68 && y <= 112;
-    const onPanelBorder =
-      (inUpperPanel && (x === 12 || x === 51 || y === 14 || y === 54)) ||
-      (inLowerPanel && (x === 12 || x === 51 || y === 68 || y === 112));
-    if (onPanelBorder) return [20, 14, 18, 255];
-    const recess = inUpperPanel || inLowerPanel ? -8 : 0;
-    return [44 + recess + grain + d, 31 + recess + grain + d, 37 + recess + grain + d, 255];
+  encodePngRgba(128, 256, (x, y) => {
+    const d = dither(x, y, 1.15);
+    const woodGrain =
+      Math.sin(x * 0.55 + Math.sin(y * 0.06) * 2.2) * 6 + grimeHash(x, y >> 2, 71) * 3;
+    const edgeAo =
+      Math.min(x, 127 - x) < 10 ? -(10 - Math.min(x, 127 - x)) * 1.8 : 0;
+    // Grime smudge around doorknob region (right middle) and bottom kickplate
+    const knobWear = Math.hypot(x - 104, y - 132) < 18 ? -11 : 0;
+    const bottomWear = y > 234 ? -(y - 234) * 0.8 : 0;
+
+    const inUpperPanel = x >= 24 && x <= 103 && y >= 26 && y <= 108;
+    const inLowerPanel = x >= 24 && x <= 103 && y >= 138 && y <= 224;
+    const onBevelOuter =
+      (inUpperPanel && (x <= 26 || x >= 101 || y <= 28 || y >= 106)) ||
+      (inLowerPanel && (x <= 26 || x >= 101 || y <= 140 || y >= 222));
+
+    if (onBevelOuter) {
+      const topLight = y === 27 || y === 139 ? 10 : -16;
+      return [34 + topLight, 24 + topLight, 29 + topLight, 255];
+    }
+    const recess = inUpperPanel || inLowerPanel ? -9 : 0;
+    const v = recess + woodGrain + edgeAo + knobWear + bottomWear + d;
+    return [48 + v, 33 + v, 39 + v, 255];
   }),
 );
 
 writeFileSync(
   join(texDir, "tex_floor_carpet_runner_ps1.png"),
-  encodePngRgba(64, 64, (x, y) => {
+  encodePngRgba(128, 128, (x, y) => {
     const d = dither(x, y, 1.3);
-    if (x >= 16 && x <= 47) {
-      // Hallway woven runner
-      const border = x === 16 || x === 47 || x === 18 || x === 45;
-      if (border) return [196 + d, 152 + d, 68 + d, 255];
-      const pattern = ((x + y) & 3) === 0 ? 10 : 0;
-      return [92 + pattern + d, 34 + d, 44 + d, 255];
+    const wear = smoothGrime(x, y, 10, 97) * 7;
+    if (x >= 32 && x <= 95) {
+      // Hallway woven runner with brass trim border & worn center path
+      const border = x <= 35 || x >= 92;
+      if (border) return [188 + wear + d, 144 + wear + d, 64 + d, 255];
+      const innerLine = x === 38 || x === 89;
+      if (innerLine) return [42, 20, 28, 255];
+      const diamond = ((x + y) & 7) < 2 || ((x - y) & 7) === 0 ? 11 : 0;
+      const centerTread = -Math.max(0, 10 - Math.abs(x - 63.5) * 0.4);
+      return [94 + diamond + centerTread + wear + d, 34 + wear * 0.5 + d, 45 + wear * 0.5 + d, 255];
     }
-    // Dark wood floorboards
-    const plankEdge = x % 8 === 0 || y % 32 === 0 ? -12 : 0;
-    return [52 + plankEdge + d, 40 + plankEdge + d, 36 + plankEdge + d, 255];
+    // Weathered dark floorboards with nail & seam AO
+    const plankEdge = x % 16 === 0 || (y + Math.floor(x / 16) * 24) % 64 === 0 ? -15 : 0;
+    return [54 + plankEdge + wear + d, 41 + plankEdge + wear + d, 36 + plankEdge + wear + d, 255];
   }),
 );
 
 writeFileSync(
   join(texDir, "tex_closet_slats_ps1.png"),
-  encodePngRgba(64, 64, (x, y) => {
+  encodePngRgba(128, 128, (x, y) => {
     const d = dither(x, y, 1.0);
-    if (x < 6 || x > 57) return [48 + d, 36 + d, 34 + d, 255];
-    const row = y % 8;
-    if (row === 6 || row === 7) {
-      // Dark peek gap between slats
-      return [12, 12, 18, 255];
+    const grime = smoothGrime(x, y, 9, 131) * 5;
+    if (x < 12 || x > 115) return [48 + grime + d, 35 + grime + d, 33 + grime + d, 255];
+    const row = y % 16;
+    if (row >= 12) {
+      return [10, 10, 16, 255];
     }
-    const shade = row * 3;
-    return [66 - shade + d, 50 - shade + d, 44 - shade + d, 255];
+    const shade = row * 2.1;
+    return [68 - shade + grime + d, 51 - shade + grime + d, 45 - shade + grime + d, 255];
   }),
 );
 
 writeFileSync(
   join(texDir, "tex_exterior_brick_ps1.png"),
-  encodePngRgba(64, 64, (x, y) => {
-    const d = dither(x, y, 1.2);
-    const brickRow = Math.floor(y / 8);
-    const offset = (brickRow % 2) * 8;
-    const mortar = y % 8 === 0 || (x + offset) % 16 === 0;
-    if (mortar) return [34 + d, 34 + d, 44 + d, 255];
-    return [64 + d, 42 + d, 48 + d, 255];
+  encodePngRgba(128, 128, (x, y) => {
+    const d = dither(x, y, 1.25);
+    const soot = smoothGrime(x, y, 14, 181) * 10;
+    const brickRow = Math.floor(y / 12);
+    const offset = (brickRow % 2) * 14;
+    const mortar = y % 12 <= 1 || (x + offset) % 28 <= 1;
+    if (mortar) return [30 + soot * 0.5 + d, 31 + soot * 0.5 + d, 40 + soot * 0.5 + d, 255];
+    const brickTint = grimeHash(Math.floor((x + offset) / 28), brickRow, 199) * 8;
+    return [66 + brickTint + soot + d, 42 + brickTint * 0.6 + soot + d, 48 + brickTint * 0.6 + soot + d, 255];
   }),
 );
 
-// 3. FaceSwapPlane 5 Pixelated States (64x64)
+// 3. FaceSwapPlane 5 Pixelated States (128x128 with hooded AO & crisp pixel expression)
 function buildFaceTexture(mode) {
-  return encodePngRgba(64, 64, (x, y) => {
-    const d = dither(x, y, 0.9);
-    // Base hooded dark shadow oval
-    const dx = (x - 31.5) / 26;
-    const dy = (y - 31.5) / 28;
-    if (dx * dx + dy * dy > 1.0) return [0, 0, 0, 0];
+  return encodePngRgba(128, 128, (x, y) => {
+    const d = dither(x, y, 0.85);
+    const dx = (x - 63.5) / 52;
+    const dy = (y - 63.5) / 56;
+    const radial = dx * dx + dy * dy;
+    if (radial > 1.0) return [0, 0, 0, 0];
 
-    let r = 34 + d;
-    let g = 34 + d;
-    let b = 48 + d;
+    // Deep hood shadow rim (baked AO)
+    const hoodRim = radial > 0.68 ? -16 : 0;
+    const r = 30 + hoodRim + d;
+    const g = 30 + hoodRim + d;
+    const b = 44 + hoodRim + d;
 
-    const leftEyeDist = Math.hypot(x - 21, y - 25);
-    const rightEyeDist = Math.hypot(x - 43, y - 25);
+    const leftEyeDist = Math.hypot(x - 42, y - 50);
+    const rightEyeDist = Math.hypot(x - 86, y - 50);
 
     if (mode === "neutral") {
-      if (leftEyeDist <= 4 || rightEyeDist <= 4) return [236, 236, 244, 255];
-      if (leftEyeDist <= 2 || rightEyeDist <= 2) return [16, 16, 24, 255];
-      if (y >= 42 && y <= 44 && x >= 26 && x <= 38) return [154, 154, 178, 255];
+      if (leftEyeDist <= 3.5 || rightEyeDist <= 3.5) return [16, 16, 24, 255];
+      if (leftEyeDist <= 8 || rightEyeDist <= 8) return [236, 236, 244, 255];
+      if (y >= 84 && y <= 88 && x >= 52 && x <= 76) return [154, 154, 178, 255];
     } else if (mode === "wide_eyes") {
-      if (leftEyeDist <= 1.8 || rightEyeDist <= 1.8) return [16, 16, 24, 255];
-      if (leftEyeDist <= 7.2 || rightEyeDist <= 7.2) return [240, 240, 248, 255];
-      if (y >= 43 && y <= 45 && x >= 28 && x <= 36) return [16, 16, 24, 255];
+      if (leftEyeDist <= 3.5 || rightEyeDist <= 3.5) return [16, 16, 24, 255];
+      if (leftEyeDist <= 14 || rightEyeDist <= 14) return [242, 242, 250, 255];
+      if (y >= 86 && y <= 90 && x >= 56 && x <= 72) return [16, 16, 24, 255];
     } else if (mode === "fear") {
-      // Raised angled brows
-      if (y === Math.round(16 + (22 - x) * 0.35) && x >= 14 && x <= 26) return [236, 236, 244, 255];
-      if (y === Math.round(16 + (x - 42) * 0.35) && x >= 38 && x <= 50) return [236, 236, 244, 255];
-      if (leftEyeDist <= 2.0 || rightEyeDist <= 2.0) return [16, 16, 24, 255];
-      if (leftEyeDist <= 6.2 || rightEyeDist <= 6.2) return [236, 236, 244, 255];
-      // Trembling open oval mouth
-      if (Math.hypot((x - 32) / 6, (y - 45) / 5) <= 1.0) return [16, 16, 24, 255];
+      if (Math.abs(y - Math.round(32 + (44 - x) * 0.35)) <= 1 && x >= 28 && x <= 52) {
+        return [236, 236, 244, 255];
+      }
+      if (Math.abs(y - Math.round(32 + (x - 84) * 0.35)) <= 1 && x >= 76 && x <= 100) {
+        return [236, 236, 244, 255];
+      }
+      if (leftEyeDist <= 4 || rightEyeDist <= 4) return [16, 16, 24, 255];
+      if (leftEyeDist <= 12.4 || rightEyeDist <= 12.4) return [236, 236, 244, 255];
+      if (Math.hypot((x - 64) / 12, (y - 90) / 10) <= 1.0) return [12, 12, 18, 255];
     } else if (mode === "uncanny_smile") {
-      if (leftEyeDist <= 1.5 || rightEyeDist <= 1.5) return [240, 199, 94, 255];
-      if (leftEyeDist <= 5.5 || rightEyeDist <= 5.5) return [12, 12, 18, 255];
-      // Wide rigid smile curve
-      const curveY = 39 + Math.round(6 * (1 - Math.pow((x - 32) / 16, 2)));
-      if (x >= 16 && x <= 48 && Math.abs(y - curveY) <= 2) {
-        return x % 4 === 0 ? [120, 120, 140, 255] : [236, 236, 244, 255];
+      if (leftEyeDist <= 3.2 || rightEyeDist <= 3.2) return [240, 199, 94, 255];
+      if (leftEyeDist <= 11 || rightEyeDist <= 11) return [12, 12, 18, 255];
+      const curveY = 78 + Math.round(12 * (1 - Math.pow((x - 64) / 32, 2)));
+      if (x >= 32 && x <= 96 && Math.abs(y - curveY) <= 4) {
+        return x % 8 <= 1 ? [110, 108, 132, 255] : [236, 236, 244, 255];
       }
     } else if (mode === "wide_mouth") {
-      if (leftEyeDist <= 5.5 || rightEyeDist <= 5.5) return [10, 10, 14, 255];
-      if (leftEyeDist <= 1.8 || rightEyeDist <= 1.8) return [236, 236, 244, 255];
-      // Stretched vertical jaw opening
-      if (Math.hypot((x - 32) / 8, (y - 45) / 13) <= 1.0) return [8, 8, 12, 255];
+      if (leftEyeDist <= 3.6 || rightEyeDist <= 3.6) return [236, 236, 244, 255];
+      if (leftEyeDist <= 11 || rightEyeDist <= 11) return [10, 10, 14, 255];
+      if (Math.hypot((x - 64) / 16, (y - 90) / 25) <= 1.0) return [8, 8, 12, 255];
     }
 
     return [r, g, b, 255];

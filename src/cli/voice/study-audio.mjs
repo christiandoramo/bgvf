@@ -1,11 +1,15 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 import { VoiceManifestSchema } from "../../schemas/voice-manifest.ts";
 
+const defaultFullManifest = "projects/BG001/manifests/voice-manifest.json";
 const manifestArg =
-  process.argv[2] ?? "projects/BG001/manifests/voice-manifest.sample.json";
+  process.argv[2] ??
+  (existsSync(resolve(process.cwd(), defaultFullManifest))
+    ? defaultFullManifest
+    : "projects/BG001/manifests/voice-manifest.sample.json");
 const manifestPath = resolve(process.cwd(), manifestArg);
 const rawJson = JSON.parse(readFileSync(manifestPath, "utf8"));
 const manifest = VoiceManifestSchema.parse(rawJson);

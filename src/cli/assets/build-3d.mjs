@@ -29,7 +29,7 @@ globalThis.FileReader = class FileReader {
   }
 };
 
-function ps1Mat(name, hex, roughness = 0.92, metalness = 0.05, emissive = 0x000000) {
+function ps1Mat(name, hex, roughness = 0.96, metalness = 0.0, emissive = 0x000000) {
   const mat = new THREE.MeshStandardMaterial({
     name,
     color: hex,
@@ -59,69 +59,118 @@ function cyl(name, rt, rb, h, segs, mat, pos = [0, 0, 0], rot = [0, 0, 0]) {
   return mesh;
 }
 
-// 1. Mascot (Branch Garden hooded low-poly character + FaceSwapPlane quad)
+// 1. Mascot (ART-01 PS1 Style: faceted segmented limbs, mantle folds, belt & FaceSwapPlane)
 function buildMascotScene() {
   const scene = new THREE.Scene();
   scene.name = "char_mascot_bg_v1";
 
   const cloakMat = ps1Mat("mat_cloak_moss", 0x3b6e56);
-  const shadowMat = ps1Mat("mat_shadow_core", 0x191927);
+  const cloakFoldMat = ps1Mat("mat_cloak_fold_dark", 0x284d3c);
+  const beltMat = ps1Mat("mat_belt_leather", 0x2a1f24);
+  const buckleMat = ps1Mat("mat_belt_brass", 0xc89b42, 0.75, 0.25);
+  const shadowMat = ps1Mat("mat_shadow_core", 0x151520);
   const leafMat = ps1Mat("mat_sprout_leaf", 0x5ea880);
   const facePlaneMat = ps1Mat("mat_face_swap_slot", 0xececf4, 1.0, 0.0);
-  const bootMat = ps1Mat("mat_boots_dark", 0x24202c);
+  const bootMat = ps1Mat("mat_boots_dark", 0x201c28);
 
   const root = new THREE.Group();
   root.name = "mascot_root";
 
-  const torso = cyl("torso_cloak", 0.22, 0.36, 0.72, 6, cloakMat, [0, 0.56, 0]);
-  const legL = box("leg_left", 0.12, 0.24, 0.16, bootMat, [-0.11, 0.12, 0]);
-  const legR = box("leg_right", 0.12, 0.24, 0.16, bootMat, [0.11, 0.12, 0]);
+  // Faceted trapezoidal torso + shoulder mantle + belt + tapered hem (RE1 / DW2 silhouette)
+  const chest = cyl("torso_chest", 0.23, 0.19, 0.34, 8, cloakMat, [0, 0.77, 0]);
+  const shoulderMantle = cyl("shoulder_mantle", 0.27, 0.31, 0.16, 8, cloakFoldMat, [0, 0.88, 0]);
+  const waistBelt = cyl("waist_belt", 0.195, 0.205, 0.07, 8, beltMat, [0, 0.57, 0]);
+  const beltBuckle = box("belt_buckle", 0.07, 0.06, 0.04, buckleMat, [0, 0.57, 0.20]);
+  const skirtLower = cyl("torso_cloak_skirt", 0.20, 0.36, 0.34, 8, cloakMat, [0, 0.38, 0]);
+  const cloakFoldFront = box("cloak_fold_front", 0.09, 0.32, 0.05, cloakFoldMat, [0, 0.38, 0.26], [-0.22, 0, 0]);
+
+  // Segmented faceted legs (thigh + knee + boot + toe)
+  const legL = new THREE.Group();
+  legL.name = "leg_left";
+  legL.add(
+    cyl("thigh_left", 0.07, 0.06, 0.16, 6, cloakFoldMat, [-0.11, 0.23, 0]),
+    cyl("shin_left", 0.062, 0.055, 0.13, 6, bootMat, [-0.11, 0.11, 0]),
+    box("boot_left", 0.11, 0.08, 0.18, bootMat, [-0.11, 0.04, 0.025]),
+  );
+
+  const legR = new THREE.Group();
+  legR.name = "leg_right";
+  legR.add(
+    cyl("thigh_right", 0.07, 0.06, 0.16, 6, cloakFoldMat, [0.11, 0.23, 0]),
+    cyl("shin_right", 0.062, 0.055, 0.13, 6, bootMat, [0.11, 0.11, 0]),
+    box("boot_right", 0.11, 0.08, 0.18, bootMat, [0.11, 0.04, 0.025]),
+  );
 
   const headPivot = new THREE.Group();
   headPivot.name = "head_pivot";
   headPivot.position.set(0, 0.96, 0);
 
-  const hood = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.46, 6), cloakMat);
-  hood.name = "hood_cone";
-  hood.position.set(0, 0.18, -0.02);
+  const hoodBase = cyl("hood_cowl", 0.26, 0.22, 0.18, 8, cloakFoldMat, [0, 0.08, -0.01]);
+  const hoodPeak = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.42, 8), cloakMat);
+  hoodPeak.name = "hood_cone";
+  hoodPeak.position.set(0, 0.24, -0.03);
+  hoodPeak.rotation.x = -0.12;
 
-  const headCore = box("head_shadow_core", 0.30, 0.28, 0.28, shadowMat, [0, 0.12, 0.02]);
+  const headCore = box("head_shadow_core", 0.29, 0.27, 0.27, shadowMat, [0, 0.13, 0.02]);
 
   // Dedicated UV-mapped front quad for FaceSwapPlane (neutral/wide_eyes/fear/uncanny_smile/wide_mouth)
   const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.24), facePlaneMat);
   facePlane.name = "face_swap_plane";
-  facePlane.position.set(0, 0.12, 0.17);
+  facePlane.position.set(0, 0.13, 0.168);
 
-  const sproutStem = box("sprout_stem", 0.03, 0.12, 0.03, leafMat, [0, 0.44, 0]);
-  const sproutLeaf = box("sprout_leaf", 0.14, 0.04, 0.07, leafMat, [0.06, 0.49, 0], [0, 0, 0.28]);
+  const sproutStem = cyl("sprout_stem", 0.014, 0.02, 0.13, 5, leafMat, [0, 0.46, -0.02]);
+  const sproutLeafL = box("sprout_leaf_l", 0.13, 0.025, 0.065, leafMat, [0.06, 0.51, -0.02], [0, 0, 0.28]);
+  const sproutLeafR = box("sprout_leaf_r", 0.10, 0.022, 0.055, leafMat, [-0.05, 0.50, -0.02], [0, 0, -0.32]);
 
-  headPivot.add(hood, headCore, facePlane, sproutStem, sproutLeaf);
+  headPivot.add(hoodBase, hoodPeak, headCore, facePlane, sproutStem, sproutLeafL, sproutLeafR);
 
+  // Segmented articulated arms (upper arm + elbow cuff + forearm + mitten hand)
   const armLPivot = new THREE.Group();
   armLPivot.name = "arm_left_pivot";
-  armLPivot.position.set(-0.28, 0.84, 0);
-  armLPivot.add(box("arm_left_mesh", 0.11, 0.42, 0.11, cloakMat, [0, -0.18, 0]));
+  armLPivot.position.set(-0.27, 0.86, 0);
+  armLPivot.add(
+    cyl("upper_arm_l", 0.065, 0.055, 0.20, 6, cloakMat, [0, -0.10, 0], [0, 0, 0.08]),
+    cyl("forearm_l", 0.058, 0.072, 0.19, 6, cloakFoldMat, [-0.01, -0.27, 0.02], [0.14, 0, 0]),
+    box("hand_l", 0.07, 0.07, 0.08, bootMat, [-0.01, -0.38, 0.04]),
+  );
 
   const armRPivot = new THREE.Group();
   armRPivot.name = "arm_right_pivot";
-  armRPivot.position.set(0.28, 0.84, 0);
-  armRPivot.add(box("arm_right_mesh", 0.11, 0.42, 0.11, cloakMat, [0, -0.18, 0]));
+  armRPivot.position.set(0.27, 0.86, 0);
+  armRPivot.add(
+    cyl("upper_arm_r", 0.065, 0.055, 0.20, 6, cloakMat, [0, -0.10, 0], [0, 0, -0.08]),
+    cyl("forearm_r", 0.058, 0.072, 0.19, 6, cloakFoldMat, [0.01, -0.27, 0.02], [0.14, 0, 0]),
+    box("hand_r", 0.07, 0.07, 0.08, bootMat, [0.01, -0.38, 0.04]),
+  );
   const lanternSocket = new THREE.Group();
   lanternSocket.name = "lantern_socket";
-  lanternSocket.position.set(0, -0.38, 0.08);
+  lanternSocket.position.set(0.01, -0.39, 0.08);
   armRPivot.add(lanternSocket);
 
-  root.add(torso, legL, legR, headPivot, armLPivot, armRPivot);
+  root.add(
+    chest,
+    shoulderMantle,
+    waistBelt,
+    beltBuckle,
+    skirtLower,
+    cloakFoldFront,
+    legL,
+    legR,
+    headPivot,
+    armLPivot,
+    armRPivot,
+  );
   scene.add(root);
   return scene;
 }
 
-// 2. FirstPersonRig POV Hands
+// 2. FirstPersonRig POV Hands (ART-01: tapered sleeve, cuff & segmented low-poly fingers)
 function buildPovHandsScene() {
   const scene = new THREE.Scene();
   scene.name = "char_pov_hands_rig_v1";
 
-  const sleeveMat = ps1Mat("mat_pov_sleeve", 0x2c2c3e);
+  const sleeveMat = ps1Mat("mat_pov_sleeve", 0x26283a);
+  const cuffMat = ps1Mat("mat_pov_cuff", 0x3b6e56);
   const handMat = ps1Mat("mat_pov_hand", 0xc8a48e);
 
   const rig = new THREE.Group();
@@ -131,18 +180,22 @@ function buildPovHandsScene() {
   leftPivot.name = "hand_left_pivot";
   leftPivot.position.set(-0.24, -0.26, -0.42);
   leftPivot.add(
-    box("forearm_left", 0.09, 0.09, 0.28, sleeveMat, [0, -0.04, 0.14], [0.25, 0.12, 0]),
-    box("palm_left", 0.085, 0.045, 0.10, handMat, [0, 0, -0.02]),
-    box("thumb_left", 0.03, 0.03, 0.06, handMat, [0.05, 0, -0.02], [0, -0.35, 0]),
+    cyl("forearm_left", 0.046, 0.058, 0.28, 6, sleeveMat, [0, -0.04, 0.14], [Math.PI / 2 + 0.25, 0, -0.12]),
+    box("cuff_left", 0.098, 0.065, 0.05, cuffMat, [0, -0.005, 0.025]),
+    box("palm_left", 0.084, 0.042, 0.09, handMat, [0, 0, -0.025]),
+    box("fingers_left", 0.078, 0.032, 0.055, handMat, [0, -0.004, -0.085], [0.18, 0, 0]),
+    box("thumb_left", 0.028, 0.028, 0.06, handMat, [0.05, 0, -0.025], [0, -0.38, 0]),
   );
 
   const rightPivot = new THREE.Group();
   rightPivot.name = "hand_right_pivot";
   rightPivot.position.set(0.24, -0.26, -0.42);
   rightPivot.add(
-    box("forearm_right", 0.09, 0.09, 0.28, sleeveMat, [0, -0.04, 0.14], [0.25, -0.12, 0]),
-    box("palm_right", 0.085, 0.045, 0.10, handMat, [0, 0, -0.02]),
-    box("thumb_right", 0.03, 0.03, 0.06, handMat, [-0.05, 0, -0.02], [0, 0.35, 0]),
+    cyl("forearm_right", 0.046, 0.058, 0.28, 6, sleeveMat, [0, -0.04, 0.14], [Math.PI / 2 + 0.25, 0, 0.12]),
+    box("cuff_right", 0.098, 0.065, 0.05, cuffMat, [0, -0.005, 0.025]),
+    box("palm_right", 0.084, 0.042, 0.09, handMat, [0, 0, -0.025]),
+    box("fingers_right", 0.078, 0.032, 0.055, handMat, [0, -0.004, -0.085], [0.18, 0, 0]),
+    box("thumb_right", 0.028, 0.028, 0.06, handMat, [-0.05, 0, -0.025], [0, 0.38, 0]),
   );
 
   const gripSocket = new THREE.Group();

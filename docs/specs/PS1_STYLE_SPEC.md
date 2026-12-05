@@ -16,7 +16,7 @@ Este documento traduz as referências visuais clássicas colocadas pelo criador 
 
 ## 2. Regras Técnicas para Nossos Assets Originais (`BG001` e `BG003`)
 
-Ao criar ou refinar modelos procedurais em `scripts/assets/build-3d.mjs` e texturas em `scripts/assets/build-textures-svg.mjs`:
+Ao criar ou refinar modelos procedurais em `src/cli/assets/build-3d.mjs` e texturas em `src/cli/assets/build-textures-svg.mjs`:
 
 1. **Orçamento Poligonal Autêntico (PS1):**
    - **Props simples** (caixas, chaves, lanternas, telefones, maçanetas): `32–140 faces`.
@@ -32,5 +32,5 @@ Ao criar ou refinar modelos procedurais em `scripts/assets/build-3d.mjs` e textu
    - Base fria e sombria (ardósia, marinho profundo, ocre sujo, ferrugem, concreto manchado) contrastando com um único ponto focal quente ou ameaçador (`âmbar de fresta`, `vermelho de emergência`, `verde/ciano de CCTV`).
    - Neblina exponencial curta (`FogExp2`) nos corredores para fundir o fundo no escuro à moda *Silent Hill*.
 5. **Restrição Legal Absoluta (`D-024`):**
-   - Modelos e texturas de jogos comerciais em `asset-vault/inspiration and examples/` são **apenas estudo visual**. Todo `.glb` e `.png` usado nos vídeos finais deve ser 100% original (gerado por nossos scripts em `scripts/assets/`) ou possuir licença comercial explícita (`CC0`/`CC-BY` auditada) registrada em `asset-vault/registry/asset-registry.json`.
+   - Modelos e texturas de jogos comerciais em `asset-vault/inspiration and examples/` são **apenas estudo visual**. Todo `.glb` e `.png` usado nos vídeos finais deve ser 100% original (gerado por nossos scripts em `src/cli/assets/`) ou possuir licença comercial explícita (`CC0`/`CC-BY` auditada) registrada em `asset-vault/registry/asset-registry.json`.
 

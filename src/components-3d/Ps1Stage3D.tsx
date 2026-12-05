@@ -123,60 +123,82 @@ const ProceduralSceneGraph: FC<{
         group.add(hall);
       }
 
-      const backWallL = kit.getObjectByName("mod_wall_segment")?.clone(true);
-      const backWallR = kit.getObjectByName("mod_wall_segment")?.clone(true);
-      if (backWallL && backWallR) {
-        backWallL.scale.set(0.35, 1, 1);
-        backWallL.position.set(-0.78, 0, -1.96);
-        backWallR.scale.set(0.35, 1, 1);
-        backWallR.position.set(0.78, 0, -1.96);
-        group.add(backWallL, backWallR);
-      }
+      if (payload.sceneVariant === "interior_room") {
+        // Generic PS1 interior room without anomaly door (reusable for BG003 / puzzles / general interiors)
+        const solidBackWall = kit.getObjectByName("mod_wall_segment")?.clone(true);
+        if (solidBackWall) {
+          solidBackWall.scale.set(1.12, 1, 1);
+          solidBackWall.position.set(0, 0, -1.96);
+          solidBackWall.traverse((n) => {
+            if (n.name === "wall_body" && (n as THREE.Mesh).isMesh) {
+              ((n as THREE.Mesh).material as THREE.MeshStandardMaterial).map =
+                vault.surfaceTextures.wallPlaster;
+            }
+          });
+          group.add(solidBackWall);
+        }
 
-      const doorFrame = kit.getObjectByName("mod_door_frame")?.clone(true);
-      if (doorFrame) {
-        doorFrame.position.set(0, 0, -1.94);
-        group.add(doorFrame);
-      }
+        const closedWin = kit.getObjectByName("mod_window_closed")?.clone(true);
+        if (closedWin) {
+          closedWin.position.set(0, 0.05, -1.88);
+          group.add(closedWin);
+        }
+      } else {
+        const backWallL = kit.getObjectByName("mod_wall_segment")?.clone(true);
+        const backWallR = kit.getObjectByName("mod_wall_segment")?.clone(true);
+        if (backWallL && backWallR) {
+          backWallL.scale.set(0.35, 1, 1);
+          backWallL.position.set(-0.78, 0, -1.96);
+          backWallR.scale.set(0.35, 1, 1);
+          backWallR.position.set(0.78, 0, -1.96);
+          group.add(backWallL, backWallR);
+        }
 
-      // Anomaly Door + Brass Doorknob
-      const door = instantiateDeterministicGlb(
-        vault,
-        "prop_door_anomaly_v1",
-        localFrame,
-        fps,
-      );
-      door.position.set(0, 0, -1.92);
-      const doorSlab = door.getObjectByName("door_slab") as THREE.Mesh | undefined;
-      if (doorSlab?.isMesh) {
-        (doorSlab.material as THREE.MeshStandardMaterial).map =
-          vault.surfaceTextures.doorWood;
-      }
+        const doorFrame = kit.getObjectByName("mod_door_frame")?.clone(true);
+        if (doorFrame) {
+          doorFrame.position.set(0, 0, -1.94);
+          group.add(doorFrame);
+        }
 
-      const openAmount =
-        payload.doorOpenRange[0] +
-        (payload.doorOpenRange[1] - payload.doorOpenRange[0]) * progress;
-      const hinge = door.getObjectByName("door_hinge_pivot");
-      if (hinge) {
-        hinge.rotation.y = openAmount * 0.85;
-      }
+        // Anomaly Door + Brass Doorknob
+        const door = instantiateDeterministicGlb(
+          vault,
+          "prop_door_anomaly_v1",
+          localFrame,
+          fps,
+        );
+        door.position.set(0, 0, -1.92);
+        const doorSlab = door.getObjectByName("door_slab") as THREE.Mesh | undefined;
+        if (doorSlab?.isMesh) {
+          (doorSlab.material as THREE.MeshStandardMaterial).map =
+            vault.surfaceTextures.doorWood;
+        }
 
-      const knob = instantiateDeterministicGlb(
-        vault,
-        "prop_doorknob_brass_v1",
-        localFrame,
-        fps,
-      );
-      knob.position.set(0.76, 1.0, 0.035);
-      const knobTurnDeg =
-        payload.knobTurnDegRange[0] +
-        (payload.knobTurnDegRange[1] - payload.knobTurnDegRange[0]) * progress;
-      const knobPivot = knob.getObjectByName("knob_turn_pivot");
-      if (knobPivot) {
-        knobPivot.rotation.z = (knobTurnDeg * Math.PI) / 180;
+        const openAmount =
+          payload.doorOpenRange[0] +
+          (payload.doorOpenRange[1] - payload.doorOpenRange[0]) * progress;
+        const hinge = door.getObjectByName("door_hinge_pivot");
+        if (hinge) {
+          hinge.rotation.y = openAmount * 0.85;
+        }
+
+        const knob = instantiateDeterministicGlb(
+          vault,
+          "prop_doorknob_brass_v1",
+          localFrame,
+          fps,
+        );
+        knob.position.set(0.76, 1.0, 0.035);
+        const knobTurnDeg =
+          payload.knobTurnDegRange[0] +
+          (payload.knobTurnDegRange[1] - payload.knobTurnDegRange[0]) * progress;
+        const knobPivot = knob.getObjectByName("knob_turn_pivot");
+        if (knobPivot) {
+          knobPivot.rotation.z = (knobTurnDeg * Math.PI) / 180;
+        }
+        hinge?.add(knob);
+        group.add(door);
       }
-      hinge?.add(knob);
-      group.add(door);
 
       if (payload.showClueKeyOnFloor) {
         const key = instantiateDeterministicGlb(vault, "prop_clue_key_v1", localFrame, fps);
@@ -202,6 +224,25 @@ const ProceduralSceneGraph: FC<{
           group.add(closet);
         }
       }
+    }
+
+    // Declarative 3D Props from asset-vault (reusable across Story and Puzzle episodes)
+    for (const propSpec of payload.props) {
+      const propObj = instantiateDeterministicGlb(
+        vault,
+        propSpec.assetId,
+        localFrame,
+        fps,
+      );
+      propObj.name = `prop_${propSpec.propId}`;
+      propObj.position.set(...propSpec.position);
+      propObj.rotation.set(
+        (propSpec.rotationDeg[0] * Math.PI) / 180,
+        (propSpec.rotationDeg[1] * Math.PI) / 180,
+        (propSpec.rotationDeg[2] * Math.PI) / 180,
+      );
+      propObj.scale.setScalar(propSpec.scale);
+      group.add(propObj);
     }
 
     // Declarative Actors (Mascot / Entity with FaceSwapPlane + Procedural Actions)
